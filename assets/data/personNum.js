@@ -1,7 +1,7 @@
 export const personNum = [
     {
         num: 1,
-        reduced: "core",
+        reduced: 1,
         type: "core",
         title: "The Leader / Pioneer",
         keywords: ["Independence", "Leadership", "Innovation", "Initiative", "Courage"], 

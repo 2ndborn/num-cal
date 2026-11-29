@@ -62,16 +62,16 @@ const lifePath = () => {
     const dayTot = Array.from(day.value, Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
     const monthTotal = dayMonthReduce(mon.value); // reduces month except 11, 22
     const yearTotal = Array.from(year.value, Number).reduce((acc, num) => acc + num, 0);
-    const monSingle = reduceMinor(mon.value)
-    const yearSingle = reduceMinor(year.value)
+    const years = reduceMajor(year.value)
     const total = dayTotal + monthTotal + yearTotal;
         return {
         dayMajor: Number(day.value), 
         dayMinor: dayTot, 
         major: total, 
         minor: reduceMinor(total),
-        month: monSingle,
-        year: yearSingle
+        day: dayTotal,
+        month: monthTotal,
+        year: years
     }
 }
 
@@ -121,8 +121,12 @@ const personality = (input) => {
 }
 
 const maturityNumber = (lp, dn) => {
-    const total = lp.minor + dn.minor
-    return reduceMajor(total);
+    const life = reduceMajor(lp.major);
+    const destiny = reduceMajor(dn.major);
+    console.log("Mat:", `${life} and ${destiny}`)
+    const total = life + destiny
+    console.log("Mattotol:", total)
+    return reduceMajor(total)
 }
 
 const getTypeLabel = (type) => {
@@ -160,6 +164,7 @@ const getSuffix = (day) => {
 
 const pinnacleNumber = (day, mon, year) => {
     const one = day + mon;
+    console.log("pinone:", `${day} + ${mon}`)
     const two = day + year;
     const three = one + two;
     const four = mon + year;
@@ -172,10 +177,10 @@ const pinnacleNumber = (day, mon, year) => {
 }
 
 const challengeNumber = (day, mon, year) => {
-    const one = Math.abs(day - mon);
-    const two = Math.abs(day - year);
-    const three = Math.abs(one - two);
-    const four = Math.abs(mon - year);
+    const one = reduceMinor(Math.abs(day - mon));
+    const two = reduceMinor(Math.abs(day - year));
+    const three = reduceMinor(Math.abs(one - two));
+    const four = reduceMinor(Math.abs(mon - year));
     return {
         first: getResults(challengeData, one),
         second: getResults(challengeData, two),
@@ -219,6 +224,11 @@ const getResults = (data, num) => {
     )
 }
 
+const formatNumbers = (result) => {
+    return result.num !== result.reduced ?  
+    `${result.num}/${result.reduced}` : `${result.reduced}`
+}
+
 const allResults = () => {
     const ages = age()
     const lp = lifePath();
@@ -229,29 +239,31 @@ const allResults = () => {
     const destiny = getResults(destinyNum, dn.major, dn.minor);
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
-    const maturity = getResults(mature, mat);   
-    const pinnacle = pinnacleNumber(lp.dayMinor, lp.month, lp.year)
-    const challenge = challengeNumber(lp.dayMinor, lp.month, lp.year)
+    const maturity = getResults(mature, mat); 
+    console.log("Maturity:", maturity)  
+    const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
+    const challenge = challengeNumber(lp.day, lp.month, lp.year)
+    console.log("Challenge:", challenge)  
     results.innerHTML = `
         <h3>Name: ${nameInput.value}</h3>
         <h3>DoB: ${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}</h3>
         <h3>Age: ${ages}</h3>
-        <h2><span>Life Path Number: </span>${life.num}/${life.reduced} ${getTypeLabel(life.type)} - ${life?.title}</h2>
+        <h2><span>Life Path Number: </span>${formatNumbers(life)} ${getTypeLabel(life.type)} - ${life?.title}</h2>
         <h4>Keywords: ${life?.keywords.join(" | ")}</h4>
         <p>${life?.content}</p>
-        <h2><span>Birthday Number: </span>${lp.dayMajor === lp.dayMinor ? lp.dayMinor : `${lp.dayMajor}/${lp.dayMinor}`} ${getTypeLabel(birthDate.type)} - ${birthDate?.title}</h2>
+        <h2><span>Birthday Number: </span>${formatNumbers(birthDate)} ${getTypeLabel(birthDate.type)} - ${birthDate?.title}</h2>
         <h4>Keywords: ${birthDate?.keywords.join(" | ")}</h4>
         <p>${birthDate?.content}</p>
-        <h2><span>Destiny Number: </span>${dn.major === dn.minor ? dn.minor : `${dn.major}/${dn.minor}`} ${getTypeLabel(destiny.type)} - ${destiny?.title}</h2>
+        <h2><span>Destiny Number: </span>${formatNumbers(destiny)} ${getTypeLabel(destiny.type)} - ${destiny?.title}</h2>
         <h4>Keywords: ${destiny?.keywords.join(" | ")}</h4>
         <p>${destiny?.content}</p>
-        <h2><span>Soul Urge Number: </span>${dn.soulMajor === dn.soulU ? dn.soulU : dn.soulMajor/dn.soulU} ${getTypeLabel(soul.type)} - ${soul?.title}</h2>
+        <h2><span>Soul Urge Number: </span>${formatNumbers(soul)} ${getTypeLabel(soul.type)} - ${soul?.title}</h2>
         <h4>Keywords: ${soul?.keywords.join(" | ") || ""}</h4>
         <p>${soul?.content || "You have no vowels in your name."}</p>
-        <h2><span>Personality Number: </span>${dn.perso} - ${person?.title}</h2>
+        <h2><span>Personality Number: </span>${formatNumbers(person)} ${getTypeLabel(person.type)} - ${person?.title}</h2>
         <h4>Keywords: ${person.keywords.join(" | ")}</h4>
         <p>${person?.content}</p>
-        <h2><span>Maturity Number: </span>${mat} - ${maturity?.title}</h2>
+        <h2><span>Maturity Number: </span>${formatNumbers(maturity)} ${getTypeLabel(maturity.type)} - ${maturity?.title}</h2>
         <h4>Keywords: ${maturity.keywords.join(" | ")}</h4>
         <p>${maturity?.content}</p>
         
@@ -259,13 +271,13 @@ const allResults = () => {
         <p>Pinnacle numbers represent the four major seasons or "climates" of your 
         life, showing the overarching themes, external opportunities, and kinds of 
         growth you encounter during each phase.</p>
-        <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${pinnacle?.first?.num !== pinnacle.first.reduced ? `${pinnacle?.first.num} / ` : ""}${pinnacle?.first.reduced} ${getTypeLabel(pinnacle?.first?.type)}:</h3>
+        <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${formatNumbers(pinnacle?.first)} ${getTypeLabel(pinnacle?.first?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.first.keywords.join(" | ")}</h4>
         <p>${pinnacle?.first?.content}</p>
         <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${pinnacle?.second?.num !== pinnacle.second.reduced ? `${pinnacle?.second.num} / ` : ""}${pinnacle?.second.reduced} ${getTypeLabel(pinnacle?.second?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.second.keywords.join(" | ")}</h4>
         <p>${pinnacle?.second.content}</p>
-        <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${pinnacle?.third?.num !== pinnacle.third.reduced ? `${pinnacle?.third.num} / ` : ""}${pinnacle?.third.reduced} ${getTypeLabel(pinnacle?.third?.type)}:</h3>
+        <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${formatNumbers(pinnacle?.third)} ${getTypeLabel(pinnacle?.third?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.third.keywords.join(" | ")}</h4>
         <p>${pinnacle?.third.content}</p>
         <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${pinnacle?.fourth?.num !== pinnacle.fourth.reduced ? `${pinnacle?.fourth.num} / ` : ""}${pinnacle?.fourth.reduced} ${getTypeLabel(pinnacle?.fourth?.type)}:</h3>
