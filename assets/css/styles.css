@@ -55,6 +55,7 @@
     color: gray;
     transform: translate(-50%, -50%);
     transition: 0.5s;
+    pointer-events: none;
 }
 
 .dob input:focus + label,
@@ -82,6 +83,7 @@
     color: gray;
     transform: translateY(-50%);
     transition: 0.5s;
+    pointer-events: none;
 }
 
 .names input:focus + label,

@@ -274,13 +274,13 @@ const allResults = () => {
         <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${formatNumbers(pinnacle?.first)} ${getTypeLabel(pinnacle?.first?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.first.keywords.join(" | ")}</h4>
         <p>${pinnacle?.first?.content}</p>
-        <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${pinnacle?.second?.num !== pinnacle.second.reduced ? `${pinnacle?.second.num} / ` : ""}${pinnacle?.second.reduced} ${getTypeLabel(pinnacle?.second?.type)}:</h3>
+        <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${formatNumbers(pinnacle?.second)} ${getTypeLabel(pinnacle?.second?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.second.keywords.join(" | ")}</h4>
         <p>${pinnacle?.second.content}</p>
         <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${formatNumbers(pinnacle?.third)} ${getTypeLabel(pinnacle?.third?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.third.keywords.join(" | ")}</h4>
         <p>${pinnacle?.third.content}</p>
-        <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${pinnacle?.fourth?.num !== pinnacle.fourth.reduced ? `${pinnacle?.fourth.num} / ` : ""}${pinnacle?.fourth.reduced} ${getTypeLabel(pinnacle?.fourth?.type)}:</h3>
+        <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${formatNumbers(pinnacle?.fourth)} ${getTypeLabel(pinnacle?.fourth?.type)}:</h3>
         <h4>Keywords: ${pinnacle?.fourth?.keywords.join(" | ")}</h4>
         <p>${pinnacle?.fourth?.content}</p>
         
