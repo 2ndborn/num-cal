@@ -157,7 +157,7 @@ export const birthDay = [
     {
         num: 13, 
         reduced: 4,
-        type: "karmic debt",
+        type: "karmic",
         title: "The Craftsman / Transformer", 
         keywords: ["Focus", "Craftsmanship", "Perseverance", "Transformation"], 
         content: `The Birth Date represents a specific innate talent, habit, or 
@@ -170,7 +170,7 @@ export const birthDay = [
     {
         num: 14, 
         reduced: 5,
-        type: "karmic debt",
+        type: "karmic",
         title: "The Liberator / Strategist", 
         keywords: ["Balanced Freedom", "Self-Mastery", "Versatility", "Moderation"], 
         content: `The Birth Date represents a specific innate talent, habit, or 
@@ -194,7 +194,7 @@ export const birthDay = [
     {
         num: 16, 
         reduced: 7,
-        type: "karmic debt",
+        type: "karmic",
         title: "The Alchemist / Philosopher", 
         keywords: ["Spiritual Awakening", "Humility", "Renewal", "Inner Truth"], 
         content: `The Birth Date represents a specific innate talent, habit, or 
@@ -232,7 +232,7 @@ export const birthDay = [
     {
         num: 19, 
         reduced: 1,
-        type: "karmic debt",
+        type: "karmic",
         title: "The Sovereign / Torchbearer", 
         keywords: ["Humble Leadership", "Interdependence", "Resilience", "Self-Mastery"], 
         content: `The Birth Date represents a specific innate talent, habit, or 

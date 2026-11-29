@@ -28,7 +28,11 @@ day.addEventListener("input", () => {
 
 mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
-}) // moves to year input if max length is reached
+}) // moves to year input if max length is reached.
+
+year.addEventListener("input", () => {
+    if (year.value.length === year.maxLength) nameInput.focus();
+}) // moves to nameInput input if max length is reached
 
 const age = () => {
     const today = new Date();
@@ -81,8 +85,10 @@ const nameNumbers = () => {
     return {
         major: reduceMajor(total), 
         minor: reduceMinor(total),
+        soulMajor: reduceMajor(soul), 
         soulU: reduceMinor(soul),
-        perso: reduceMinor(person)
+        persoMajor: reduceMajor(person), 
+        perso: reduceMinor(person),
     }
 }
 
@@ -119,18 +125,11 @@ const maturityNumber = (lp, dn) => {
     return reduceMajor(total);
 }
 
-const getSpecialNumber = (num) => {
-    const karmic = [13, 14, 16, 19, 49, 58, 59];
-    const master = [11, 22, 33, 44];
-
-    if (karmic.includes(num)) {
-        return {value: num, message: "(Karmic Debt)"}
-    } else if (master.includes(num)) {
-        return {value: num, message: "(Master Number)"}
-    } else {
-        return null
-    }
-}
+const getTypeLabel = (type) => {
+    if (type === "master") return "(Master Number)";
+    if (type === "karmic") return "(Karmic Debt)";
+    return "";
+};
 
 const getMonth = (mon) => {
     const month = Number(mon)
@@ -160,36 +159,15 @@ const getSuffix = (day) => {
 }
 
 const pinnacleNumber = (day, mon, year) => {
-    const pinOne = reduceMinor(day + mon);
-    const pinTwo = reduceMinor(day + year);
-    const pinThree = reduceMinor(pinOne + pinTwo);
-    const pinFour = reduceMinor(mon + year)
-    const specOne = getSpecialNumber(day + mon)
-    const specTwo = getSpecialNumber(day + year)
-    const specThree = getSpecialNumber(pinOne + pinTwo)
-    const specFour = getSpecialNumber(day + mon)
+    const one = day + mon;
+    const two = day + year;
+    const three = one + two;
+    const four = mon + year;
     return {
-        one: 
-        {
-            result: getResults(pinnacleData, pinOne, specOne),
-            reduced: pinOne,
-            special: specOne,
-        },
-        two: {
-            result: getResults(pinnacleData, pinTwo, specTwo),
-            reduced: pinTwo,
-            special: specTwo,
-        },
-        three: {
-            result: getResults(pinnacleData, pinThree, specThree),
-            reduced: pinThree,
-            special: specThree,
-        },
-        four: {
-            result: getResults(pinnacleData, pinFour, specFour),
-            reduced: pinFour,
-            special: specFour,
-        }
+        first: getResults(pinnacleData, one),
+        second: getResults(pinnacleData, two),
+        third: getResults(pinnacleData, three),
+        fourth: getResults(pinnacleData, four)
     }
 }
 
@@ -233,20 +211,12 @@ const dayMonthReduce = (n) => {
     return n
 }
 
-const masterKarmic = (num) => {
-    if ([13, 14, 16, 19, 49, 58, 59].includes(num)) {
-        return "(Karmic Debt)"
-    } else if ([11, 22, 33, 44].includes(num)) {
-        return "(Master Number)"
-    }
-    return ""
-}
-
-const getResults = (data, major, special = null) => {
+const getResults = (data, num) => {
     // finds the content that matches the number
-    const specialMatch = data.find(item => item.num === special?.value)
-
-    return specialMatch || data.find(item => item.num === Number(major))
+    return (
+        data.find(item => item.num === Number(num)) || 
+        data.find(item => item.reduced === reduceMinor(num))
+    )
 }
 
 const allResults = () => {
@@ -254,32 +224,28 @@ const allResults = () => {
     const lp = lifePath();
     const dn = nameNumbers();
     const mat = maturityNumber(lp, dn);
-    const life = getResults(lifePathNum, lp.major, lp.minor)
-    const birthDate = getResults(birthDay, lp.dayMajor, lp.dayMinor)
+    const life = getResults(lifePathNum, lp.major)
+    const birthDate = getResults(birthDay, lp.dayMajor)
     const destiny = getResults(destinyNum, dn.major, dn.minor);
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
     const maturity = getResults(mature, mat);   
     const pinnacle = pinnacleNumber(lp.dayMinor, lp.month, lp.year)
     const challenge = challengeNumber(lp.dayMinor, lp.month, lp.year)
-    const dayKarmic = masterKarmic(lp.dayMajor); // Remember to change this....
-    const lifeKarmic = masterKarmic(lp.major);
-    console.log("Result:", soul)
-    console.log("soul:", dn.soulU)
     results.innerHTML = `
         <h3>Name: ${nameInput.value}</h3>
         <h3>DoB: ${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}</h3>
         <h3>Age: ${ages}</h3>
-        <h2><span>Life Path Number: </span>${lp.major}/${lp.minor} ${lifeKarmic} - ${life?.title}</h2>
+        <h2><span>Life Path Number: </span>${life.num}/${life.reduced} ${getTypeLabel(life.type)} - ${life?.title}</h2>
         <h4>Keywords: ${life?.keywords.join(" | ")}</h4>
         <p>${life?.content}</p>
-        <h2><span>Birthday Number: </span>${lp.dayMajor === lp.dayMinor ? lp.dayMinor : `${lp.dayMajor}/${lp.dayMinor} ${dayKarmic}`} - ${birthDate?.title}</h2>
+        <h2><span>Birthday Number: </span>${lp.dayMajor === lp.dayMinor ? lp.dayMinor : `${lp.dayMajor}/${lp.dayMinor}`} ${getTypeLabel(birthDate.type)} - ${birthDate?.title}</h2>
         <h4>Keywords: ${birthDate?.keywords.join(" | ")}</h4>
         <p>${birthDate?.content}</p>
-        <h2><span>Destiny Number: </span>${dn.major === dn.minor ? dn.minor : `${dn.major}/${dn.minor}`} - ${destiny?.title}</h2>
+        <h2><span>Destiny Number: </span>${dn.major === dn.minor ? dn.minor : `${dn.major}/${dn.minor}`} ${getTypeLabel(destiny.type)} - ${destiny?.title}</h2>
         <h4>Keywords: ${destiny?.keywords.join(" | ")}</h4>
         <p>${destiny?.content}</p>
-        <h2><span>Soul Urge Number: </span>${dn.soulU} - ${soul?.title}</h2>
+        <h2><span>Soul Urge Number: </span>${dn.soulMajor === dn.soulU ? dn.soulU : dn.soulMajor/dn.soulU} ${getTypeLabel(soul.type)} - ${soul?.title}</h2>
         <h4>Keywords: ${soul?.keywords.join(" | ") || ""}</h4>
         <p>${soul?.content || "You have no vowels in your name."}</p>
         <h2><span>Personality Number: </span>${dn.perso} - ${person?.title}</h2>
@@ -288,22 +254,24 @@ const allResults = () => {
         <h2><span>Maturity Number: </span>${mat} - ${maturity?.title}</h2>
         <h4>Keywords: ${maturity.keywords.join(" | ")}</h4>
         <p>${maturity?.content}</p>
+        
         <h2><span>Pinnacle Numbers: </span></h2>
         <p>Pinnacle numbers represent the four major seasons or "climates" of your 
         life, showing the overarching themes, external opportunities, and kinds of 
         growth you encounter during each phase.</p>
-        <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${pinnacle?.one?.special?.value ? `${pinnacle?.one?.special?.value} / ` : ""}${pinnacle?.one.reduced} ${pinnacle?.one?.special?.message ? `${pinnacle?.one?.special?.message}` : ""}:</h3>
-        <h4>Keywords: ${pinnacle?.one.result.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.one?.result?.content}</p>
-        <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${pinnacle?.two?.special?.value ? `${pinnacle?.two?.special?.value} / ` : ""}${pinnacle?.two.reduced} ${pinnacle?.two?.special?.message ? `${pinnacle?.two?.special?.message}` : ""}:</h3>
-        <h4>Keywords: ${pinnacle?.two.result.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.two?.result?.content}</p>
-        <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${pinnacle?.three?.special?.value ? `${pinnacle?.three?.special?.value} / ` : ""}${pinnacle?.three.reduced} ${pinnacle?.three?.special?.message ? `${pinnacle?.three?.special?.message}` : ""}:</h3>
-        <h4>Keywords: ${pinnacle?.three.result.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.three?.result?.content}</p>
-        <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${pinnacle?.four?.special?.value ? `${pinnacle?.four?.special?.value} / ` : ""}${pinnacle?.four.reduced} ${pinnacle?.four?.special?.message ? `${pinnacle?.four?.special?.message}` : ""}:</h3>
-        <h4>Keywords: ${pinnacle?.four.result.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.four?.result?.content}</p>
+        <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${pinnacle?.first?.num !== pinnacle.first.reduced ? `${pinnacle?.first.num} / ` : ""}${pinnacle?.first.reduced} ${getTypeLabel(pinnacle?.first?.type)}:</h3>
+        <h4>Keywords: ${pinnacle?.first.keywords.join(" | ")}</h4>
+        <p>${pinnacle?.first?.content}</p>
+        <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${pinnacle?.second?.num !== pinnacle.second.reduced ? `${pinnacle?.second.num} / ` : ""}${pinnacle?.second.reduced} ${getTypeLabel(pinnacle?.second?.type)}:</h3>
+        <h4>Keywords: ${pinnacle?.second.keywords.join(" | ")}</h4>
+        <p>${pinnacle?.second.content}</p>
+        <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${pinnacle?.third?.num !== pinnacle.third.reduced ? `${pinnacle?.third.num} / ` : ""}${pinnacle?.third.reduced} ${getTypeLabel(pinnacle?.third?.type)}:</h3>
+        <h4>Keywords: ${pinnacle?.third.keywords.join(" | ")}</h4>
+        <p>${pinnacle?.third.content}</p>
+        <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${pinnacle?.fourth?.num !== pinnacle.fourth.reduced ? `${pinnacle?.fourth.num} / ` : ""}${pinnacle?.fourth.reduced} ${getTypeLabel(pinnacle?.fourth?.type)}:</h3>
+        <h4>Keywords: ${pinnacle?.fourth?.keywords.join(" | ")}</h4>
+        <p>${pinnacle?.fourth?.content}</p>
+        
         <h2><span>Challenge Numbers: </span></h2>
         <p>Challenge numbers represent the internal lessons, blind spots, and personal 
         muscles you are asked to build during each of your four life chapters so you 
@@ -351,10 +319,22 @@ inputs.forEach(input => {
     input.addEventListener("input", validForm)
 })
 
-btn.addEventListener("click", () => {
-    allResults()
-    results.scrollIntoView({behavior: "smooth"})
-})
+const showResults = () => {
+    allResults();
+    results.scrollIntoView({
+        behavior: "smooth"
+    });
+};
+
+btn.addEventListener("click", showResults);
+
+inputs.forEach(input => {
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            showResults();
+        }
+    });
+});
 
 topBtn.addEventListener("click", () => {
     window.scrollTo({top: 0, behavior: "smooth"})
