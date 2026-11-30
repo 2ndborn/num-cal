@@ -229,6 +229,84 @@ const formatNumbers = (result) => {
     `${result.num}/${result.reduced}` : `${result.reduced}`
 }
 
+const nameFormat = (names) => {
+    return names.trim().split(" ")
+    .filter(Boolean).map(word =>
+        word.charAt(0).toUpperCase() +
+        word.slice(1).toLowerCase()
+    ).join(" ")
+} 
+
+const renderHeader = (name, lp, age) => `
+    <h3>Name: ${nameFormat(name.value)}</h3>
+    <h3>DoB: ${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}</h3>
+    <h3>Age: ${age} years old</h3>
+`
+
+const renderSection = (title, result) => `
+    <h2>
+        ${title}: ${formatNumbers(result)}
+        ${getTypeLabel(result.type)}
+        - ${result.title}
+    </h2>
+    <h4>
+        Keywords: ${result.keywords.join(" | ")}
+    </h4>
+    <p>${result.content}</p>
+`;
+
+const renderPinnacle = (label, pinnacle, start, end) => `
+    <h3>
+        ${label}
+        <i>(${start} to ${end})</i>
+        -
+        ${formatNumbers(pinnacle)}
+        ${getTypeLabel(pinnacle.type)}
+    </h3>
+    <h4>
+        Keywords: ${pinnacle.keywords.join(" | ")}
+    </h4>
+    <p>${pinnacle.content}</p>
+`;
+
+const renderChallenges = (label, challenge, start, end) => `
+    <h3>
+        ${label}
+        <i>(${start} to ${end})</i>
+        -
+        ${challenge.num}
+    </h3>
+    <h4>
+        Keywords: ${challenge.keywords.join(" | ")}
+    </h4>
+    <p>${challenge.content}</p>
+    <p><strong>Mastery</strong>: ${challenge.mastery}</p>
+`;
+
+const renderAllPinnacles = (pinnacles, lp) => {
+    const pinnaclePeriods = [
+        ["1st Pinnacle", pinnacles.first, "Birth", 36 - lp.minor],
+        ["2nd Pinnacle", pinnacles.second, 36 - lp.minor, 36 - lp.minor + 9],
+        ["3rd Pinnacle", pinnacles.third, 36 - lp.minor + 9, 36 - lp.minor + 18],
+        ["4th Pinnacle", pinnacles.fourth, 36 - lp.minor + 18, "Onward"]
+    ];
+
+    return pinnaclePeriods.map(([title, data, start, end]) => 
+        renderPinnacle(title, data, start, end)).join("")
+}
+
+const renderAllChallenges = (challenges, lp) => {
+    const challengePeriods = [
+        ["1st Challenge", challenges.first, "Birth", 36 - lp.minor],
+        ["2nd Challenge", challenges.second, 36 - lp.minor, 36 - lp.minor + 9],
+        ["3rd Challenge", challenges.third, 36 - lp.minor + 9, 36 - lp.minor + 18],
+        ["4th Challenge", challenges.fourth, 36 - lp.minor + 18, "Onward"]
+    ];
+
+    return challengePeriods.map(([title, data, start, end]) => 
+        renderChallenges(title, data, start, end)).join("")
+}
+
 const allResults = () => {
     const ages = age()
     const lp = lifePath();
@@ -242,68 +320,27 @@ const allResults = () => {
     const maturity = getResults(mature, mat); 
     console.log("Maturity:", maturity)  
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
+    console.log("pinnacles:", pinnacle)
     const challenge = challengeNumber(lp.day, lp.month, lp.year)
     console.log("Challenge:", challenge)  
     results.innerHTML = `
-        <h3>Name: ${nameInput.value}</h3>
-        <h3>DoB: ${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}</h3>
-        <h3>Age: ${ages}</h3>
-        <h2><span>Life Path Number: </span>${formatNumbers(life)} ${getTypeLabel(life.type)} - ${life?.title}</h2>
-        <h4>Keywords: ${life?.keywords.join(" | ")}</h4>
-        <p>${life?.content}</p>
-        <h2><span>Birthday Number: </span>${formatNumbers(birthDate)} ${getTypeLabel(birthDate.type)} - ${birthDate?.title}</h2>
-        <h4>Keywords: ${birthDate?.keywords.join(" | ")}</h4>
-        <p>${birthDate?.content}</p>
-        <h2><span>Destiny Number: </span>${formatNumbers(destiny)} ${getTypeLabel(destiny.type)} - ${destiny?.title}</h2>
-        <h4>Keywords: ${destiny?.keywords.join(" | ")}</h4>
-        <p>${destiny?.content}</p>
-        <h2><span>Soul Urge Number: </span>${formatNumbers(soul)} ${getTypeLabel(soul.type)} - ${soul?.title}</h2>
-        <h4>Keywords: ${soul?.keywords.join(" | ") || ""}</h4>
-        <p>${soul?.content || "You have no vowels in your name."}</p>
-        <h2><span>Personality Number: </span>${formatNumbers(person)} ${getTypeLabel(person.type)} - ${person?.title}</h2>
-        <h4>Keywords: ${person.keywords.join(" | ")}</h4>
-        <p>${person?.content}</p>
-        <h2><span>Maturity Number: </span>${formatNumbers(maturity)} ${getTypeLabel(maturity.type)} - ${maturity?.title}</h2>
-        <h4>Keywords: ${maturity.keywords.join(" | ")}</h4>
-        <p>${maturity?.content}</p>
-        
+        ${renderHeader(nameInput, lp, ages)}
+        ${renderSection("Life Path Number", life)}
+        ${renderSection("Birth Day Number", birthDate)}
+        ${renderSection("Destiny Number", destiny)}
+        ${renderSection("Soul Urge Number", soul)}
+        ${renderSection("Personality Number", person)}
+        ${renderSection("Maturity Number", maturity)}
         <h2><span>Pinnacle Numbers: </span></h2>
         <p>Pinnacle numbers represent the four major seasons or "climates" of your 
         life, showing the overarching themes, external opportunities, and kinds of 
         growth you encounter during each phase.</p>
-        <h3>1st Pinnacle <i>(from Birth to ${36 - lp.minor})</i> - ${formatNumbers(pinnacle?.first)} ${getTypeLabel(pinnacle?.first?.type)}:</h3>
-        <h4>Keywords: ${pinnacle?.first.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.first?.content}</p>
-        <h3>2nd Pinnacle <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${formatNumbers(pinnacle?.second)} ${getTypeLabel(pinnacle?.second?.type)}:</h3>
-        <h4>Keywords: ${pinnacle?.second.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.second.content}</p>
-        <h3>3rd Pinnacle <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${formatNumbers(pinnacle?.third)} ${getTypeLabel(pinnacle?.third?.type)}:</h3>
-        <h4>Keywords: ${pinnacle?.third.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.third.content}</p>
-        <h3>4th Pinnacle <i>(from ${36 - lp.minor + 18} onward)</i> - ${formatNumbers(pinnacle?.fourth)} ${getTypeLabel(pinnacle?.fourth?.type)}:</h3>
-        <h4>Keywords: ${pinnacle?.fourth?.keywords.join(" | ")}</h4>
-        <p>${pinnacle?.fourth?.content}</p>
-        
+        ${renderAllPinnacles(pinnacle, lp)}
         <h2><span>Challenge Numbers: </span></h2>
         <p>Challenge numbers represent the internal lessons, blind spots, and personal 
         muscles you are asked to build during each of your four life chapters so you 
         can make the most of the corresponding Pinnacle.</p>
-        <h3>1st Challenge <i>(from Birth  to ${36 - lp.minor})</i> - ${challenge?.first?.num}:</h3>
-        <h4>Keywords: ${challenge?.first?.keywords.join(" | ")}</h4>
-        <p>${challenge.first?.content}</p>
-        <p><strong>Mastery</strong>: ${challenge?.first?.mastery}</p>
-        <h4>2nd Challenge <i>(from ${36 - lp.minor} to ${36 - lp.minor + 9})</i> - ${challenge?.second.num}:</h4>
-        <h4>Keywords: ${challenge?.second?.keywords.join(" | ")}</h4>
-        <p>${challenge?.second?.content}</p>
-        <p><strong>Mastery</strong>: ${challenge?.second?.mastery}</p>
-        <h4>3rd Challenge <i>(from ${36 - lp.minor + 9} to ${36 - lp.minor + 18})</i> - ${challenge?.third.num}:</h4>
-        <h4>Keywords: ${challenge?.third?.keywords.join(" | ")}</h4>
-        <p>${challenge?.third?.content}</p>
-        <p><strong>Mastery</strong>: ${challenge?.third?.mastery}</p>
-        <h4>4th Challenge <i>(from ${36 - lp.minor + 18} onward)</i> - ${challenge?.fourth?.num}:</h4>
-        <h4>Keywords: ${challenge?.fourth?.keywords.join(" | ")}</h4>
-        <p>${challenge?.fourth?.content}</p>
-        <p><strong>Mastery</strong>: ${challenge?.fourth?.mastery}</p>
+        ${renderAllChallenges(challenge, lp)}
     `
 }
 
