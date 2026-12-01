@@ -169,6 +169,14 @@ nav a {
     padding: 1rem 0;
 }
 
+table, tr {
+    border: 1px solid #000;
+}
+
+table td:last-child {
+    text-align: center;
+}
+
 #results {
     height: 100vh;
 }

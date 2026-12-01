@@ -302,7 +302,18 @@ const renderAllChallenges = (challenges, lp) => {
         renderChallenges(title, data, start, end)).join("")
 }
 
+const summaryRender = (results) => {
+    
+    return results.map(r => `
+        <tr>
+            <td>${r.name}</td>
+            <td>${formatNumbers(r.result)}</td>
+        </tr>
+    `).join("");
+};
+
 const allResults = () => {
+    const table = document.getElementById("tables");
     const ages = age()
     const lp = lifePath();
     const dn = nameNumbers();
@@ -315,6 +326,18 @@ const allResults = () => {
     const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 
+    const results = [
+        {name: "Life Path Number", result: life, }, 
+        {name: "Birth Day Number", result: birthDate, }, 
+        {name: "Destiny Number", result: destiny, }, 
+        {name: "Soul Urge Number", result: soul, }, 
+        {name: "Personality Number", result: person, }, 
+        {name: "Maturity Number", result: maturity, }
+    ]
+
+    table.innerHTML = `${summaryRender(results)}`
+    console.log("table", table)
+
     results.innerHTML = `
         ${renderHeader(nameInput, lp, ages)}
         ${renderSection("Life Path Number", life)}
