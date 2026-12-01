@@ -8,7 +8,6 @@ import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
 
-const birth = document.getElementById("birthday");
 const day = document.getElementById("day");
 const mon = document.getElementById("mon");
 const year = document.getElementById("year");
@@ -19,7 +18,7 @@ const btn = document.getElementById("btn");
 const topBtn = document.getElementById("topBtn");
 
 document.addEventListener("DOMContentLoaded", () => {
-    day.focus();
+    nameInput.focus();
 })
 
 day.addEventListener("input", () => {
@@ -29,10 +28,6 @@ day.addEventListener("input", () => {
 mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }) // moves to year input if max length is reached.
-
-year.addEventListener("input", () => {
-    if (year.value.length === year.maxLength) nameInput.focus();
-}) // moves to nameInput input if max length is reached
 
 const age = () => {
     const today = new Date();
@@ -317,12 +312,9 @@ const allResults = () => {
     const destiny = getResults(destinyNum, dn.major, dn.minor);
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
-    const maturity = getResults(mature, mat); 
-    console.log("Maturity:", maturity)  
+    const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
-    console.log("pinnacles:", pinnacle)
-    const challenge = challengeNumber(lp.day, lp.month, lp.year)
-    console.log("Challenge:", challenge)  
+    const challenge = challengeNumber(lp.day, lp.month, lp.year) 
     results.innerHTML = `
         ${renderHeader(nameInput, lp, ages)}
         ${renderSection("Life Path Number", life)}

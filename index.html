@@ -7,27 +7,41 @@
     <title>Document</title>
 </head>
 <body>
+    <header>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
     <button id="topBtn">Top</button>
+
     <div class="home-container">
-        <div class="dob">
-            <div class="day">
-                <input type="text" id="day" inputmode="numeric" maxlength="2" required>
-                <label for="">DD</label>
-            </div>
-            <div class="month">
-                <input type="text" id="mon" inputmode="numeric" maxlength="2" required>
-                <label for="">MM</label>
-            </div>
-            <div class="year">
-                <input type="text" id="year" inputmode="numeric" maxlength="4" required>
-                <label for="">YYYY</label>
-            </div>
+        <div class="title">
+            <h1>Numerology Calculator</h1>
+            <h2>Explore who you are and what your purpose is.</h2>
         </div>
-        <div class="names">
-            <input type="text" id="name-input" required>
-            <label for="">Full Name</label>
+        <div class="calculator">
+            <div class="names">
+                <input type="text" id="name-input" required>
+                <label for="">Full Name</label>
+            </div>
+            <div class="dob">
+                <div class="day">
+                    <input type="text" id="day" inputmode="numeric" maxlength="2" required>
+                    <label for="">DD</label>
+                </div>
+                <div class="month">
+                    <input type="text" id="mon" inputmode="numeric" maxlength="2" required>
+                    <label for="">MM</label>
+                </div>
+                <div class="year">
+                    <input type="text" id="year" inputmode="numeric" maxlength="4" required>
+                    <label for="">YYYY</label>
+                </div>
+            </div>
+            <button id="btn" disabled>Calculate</button>
         </div>
-        <button id="btn" disabled>Calculate</button>
     </div>
     <div id="results">
         

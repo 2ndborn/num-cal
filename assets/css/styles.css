@@ -1,3 +1,8 @@
+body {
+    background-color: hsl(265, 100%, 98%);
+    color: #480355;
+}
+
 #topBtn {
     position: fixed;
     bottom: 20px;
@@ -8,18 +13,56 @@
     transition: all 0.5s ease;
 }
 
+header {
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0px 2px 4px hsl(265, 100%, 76%);
+    background-color: #E7D6FF;
+}
+
+nav {
+    text-align: right;
+}
+
+nav a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #480355;
+    font-size: 1.25rem;
+}
+
 #topBtn.show {
     visibility: visible;
     opacity: 1;
     transform: translateX(0);
 }
 
+.title {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.title h1 {
+    font-size: 4rem;
+}
+
+.title h2 {
+    color: hsl(265, 100%, 75%);
+}
+
 .home-container {
-    height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.calculator {
+    min-width: 300px;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px hsl(265, 100%, 76%);
+    background-color: #E7D6FF;
 }
 
 .dob, .names {
@@ -27,7 +70,7 @@
     justify-content: space-between;
     flex-direction: row;
     min-width: 250px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 .dob div,
@@ -41,6 +84,8 @@
     font-size: 16px;
     text-align: center;
     border-radius: 10px;
+    border: none;
+    outline: none;
 }
 
 .year input {
@@ -60,12 +105,16 @@
 
 .dob input:focus + label,
 .dob input:valid + label {
-    top: -4px;
+    top: -8px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 9px;
-    padding: 0 2px;
-    background-color: white;
+    font-weight: 600;
+    padding: 2px 4px;
+    color: #fff;
+    background-color: #480355;
+    border: #480355 solid 1px;
+    border-radius: 5px;
 }
 
 .names input {
@@ -74,6 +123,11 @@
     font-size: 16px;
     padding-left: 5px;
     border-radius: 10px;
+    border: none;
+}
+
+.names input:focus {
+    outline: #480355 solid 2px;
 }
 
 .names label {
@@ -88,15 +142,31 @@
 
 .names input:focus + label,
 .names input:valid + label {
-    top: 2px;
+    top: 0px;
     left: 10px;
     font-size: 9px;
-    padding: 0 2px;
-    background-color: white;
+    font-weight: 600;
+    padding: 2px 4px;
+    color: #fff;
+    background-color: #480355;
+    border: #480355 solid 1px;
+    border-radius: 5px;
 }
 
 .dob input:focus {
     text-align: center;
+    outline: #480355 solid 2px;
+}
+
+#btn {
+    width: 100%;
+    color: #fff;
+    background-color: #480355;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem 0;
 }
 
 #results {
