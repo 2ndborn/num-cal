@@ -13,9 +13,12 @@ const mon = document.getElementById("mon");
 const year = document.getElementById("year");
 const nameInput = document.getElementById("name-input");
 const inputs = [...document.querySelectorAll("input")]
-const results = document.getElementById("results");
+const result = document.getElementById("result");
 const btn = document.getElementById("btn");
 const topBtn = document.getElementById("topBtn");
+const cards = document.getElementById("cards");
+const summary = document.getElementById("summary");
+const coreNumbers = document.querySelector(".core-numbers");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -250,7 +253,51 @@ const renderSection = (title, result) => `
     <p>${result.content}</p>
 `;
 
+const renderCard = (result) => {
+    return `
+    <div class="card-header">
+        <div>
+            <p>${result.name}</p>
+            <p>${result.core.title}${getTypeLabel(result.core.type)}</p>
+        </div>
+        <div>
+            <span>${formatNumbers(result.core)}</span>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <h4>Keywords:</h4>
+        <p>${result.core.keywords.join(" | ")}</p>
+        <h4>Description:</h4>
+        <p>${result.core.content}</p>
+    </div>
+    `
+};
+
+const createCarousel = (results) => {
+    const prv = document.getElementById("prv");
+    const nxt = document.getElementById("nxt");
+    let index = 0
+
+    const showCard = () => {
+        cards.innerHTML = `${renderCard(results[index])}`
+    }
+
+    prv.addEventListener("click", () => {
+        index = (index - 1 + results.length) % results.length;
+        showCard()
+    })
+
+    nxt.addEventListener("click", () => {
+        index = (index + 1) % results.length;
+        showCard()
+    })
+
+    showCard();
+}
+
 const renderPinnacle = (label, pinnacle, start, end) => `
+   
     <h3>
         ${label}
         <i>(${start} to ${end})</i>
@@ -303,11 +350,11 @@ const renderAllChallenges = (challenges, lp) => {
 }
 
 const summaryRender = (results) => {
-    
     return results.map(r => `
         <tr>
             <td>${r.name}</td>
-            <td>${formatNumbers(r.result)}</td>
+            <td>${formatNumbers(r.core)}</td>
+            <td>${r.core.title}</td>
         </tr>
     `).join("");
 };
@@ -327,25 +374,33 @@ const allResults = () => {
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 
     const results = [
-        {name: "Life Path Number", result: life, }, 
-        {name: "Birth Day Number", result: birthDate, }, 
-        {name: "Destiny Number", result: destiny, }, 
-        {name: "Soul Urge Number", result: soul, }, 
-        {name: "Personality Number", result: person, }, 
-        {name: "Maturity Number", result: maturity, }
-    ]
+        {id: 0, name: "Life Path Number", core: life, }, 
+        {id: 1, name: "Birth Day Number", core: birthDate, }, 
+        {id: 2, name: "Destiny Number", core: destiny, }, 
+        {id: 3, name: "Soul Urge Number", core: soul, }, 
+        {id: 4, name: "Personality Number", core: person, }, 
+        {id: 5, name: "Maturity Number", core: maturity, }
+    ];
+    let index = 0;
+    console.log("res:", results)
+    const core = results.map(res => res.result)
+    console.log("Core Numbers:", core)
 
     table.innerHTML = `${summaryRender(results)}`
-    console.log("table", table)
+    console.log("table", table);
 
-    results.innerHTML = `
-        ${renderHeader(nameInput, lp, ages)}
-        ${renderSection("Life Path Number", life)}
-        ${renderSection("Birth Day Number", birthDate)}
-        ${renderSection("Destiny Number", destiny)}
-        ${renderSection("Soul Urge Number", soul)}
-        ${renderSection("Personality Number", person)}
-        ${renderSection("Maturity Number", maturity)}
+    // cards.innerHTML = `${renderCard(results[index])}`
+    createCarousel(results);
+
+    // ${renderHeader(nameInput, lp, ages)}
+    //     ${renderSection("Life Path Number", life)}
+    //     ${renderSection("Birth Day Number", birthDate)}
+    //     ${renderSection("Destiny Number", destiny)}
+    //     ${renderSection("Soul Urge Number", soul)}
+    //     ${renderSection("Personality Number", person)}
+    //     ${renderSection("Maturity Number", maturity)}
+
+    result.innerHTML = `
         <h2><span>Pinnacle Numbers: </span></h2>
         <p>Pinnacle numbers represent the four major seasons or "climates" of your 
         life, showing the overarching themes, external opportunities, and kinds of 
@@ -384,8 +439,19 @@ inputs.forEach(input => {
 })
 
 const showResults = () => {
+    summary.style.display = "flex";
+    coreNumbers.style.display = "flex";
+
+    setTimeout(() => {
+        summary.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+        coreNumbers.classList.add("show");
+    }, 10);
+
     allResults();
-    results.scrollIntoView({
+    result.scrollIntoView({
         behavior: "smooth"
     });
 };
