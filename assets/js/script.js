@@ -17,8 +17,18 @@ const result = document.getElementById("result");
 const btn = document.getElementById("btn");
 const topBtn = document.getElementById("topBtn");
 const cards = document.getElementById("cards");
+const pinCards = document.getElementById("pin-cards");
+const ChallengeCards = document.getElementById("challenge-cards");
+const prv = document.getElementById("prv");
+const nxt = document.getElementById("nxt");
+const pinPrv = document.getElementById("pin-prv");
+const pinNxt = document.getElementById("pin-nxt");
+const challengePrv = document.getElementById("challenge-prv");
+const challengeNxt = document.getElementById("challenge-nxt");
 const summary = document.getElementById("summary");
 const coreNumbers = document.querySelector(".core-numbers");
+const pinnacleNumbers = document.querySelector(".pinnacle-numbers");
+const challengeNumbers = document.querySelector(".challenge-numbers");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -253,7 +263,7 @@ const renderSection = (title, result) => `
     <p>${result.content}</p>
 `;
 
-const renderCard = (result) => {
+const renderCoreCard = (result) => {
     return `
     <div class="card-header">
         <div>
@@ -274,56 +284,78 @@ const renderCard = (result) => {
     `
 };
 
-const createCarousel = (results) => {
-    const prv = document.getElementById("prv");
-    const nxt = document.getElementById("nxt");
+const createCarousel = (container, data, renderer, prevBtn, nextBtn) => {
     let index = 0
 
     const showCard = () => {
-        cards.innerHTML = `${renderCard(results[index])}`
+        container.innerHTML = `${renderer(data[index])}`
     }
 
-    prv.addEventListener("click", () => {
-        index = (index - 1 + results.length) % results.length;
+    prevBtn.addEventListener("click", () => {
+        index = (index - 1 + data.length) % data.length;
         showCard()
     })
 
-    nxt.addEventListener("click", () => {
-        index = (index + 1) % results.length;
+    nextBtn.addEventListener("click", () => {
+        index = (index + 1) % data.length;
         showCard()
     })
 
     showCard();
 }
 
-const renderPinnacle = (label, pinnacle, start, end) => `
-   
-    <h3>
-        ${label}
-        <i>(${start} to ${end})</i>
-        -
-        ${formatNumbers(pinnacle)}
-        ${getTypeLabel(pinnacle.type)}
-    </h3>
-    <h4>
-        Keywords: ${pinnacle.keywords.join(" | ")}
-    </h4>
-    <p>${pinnacle.content}</p>
+const renderPinnacle = (slide) => `
+    <div class="card-header">
+        <div>
+            <p>${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
+            <p>${getTypeLabel(slide.data.type)}</p>
+        </div>
+        <div>
+            <span>${formatNumbers(slide.data)}</span>
+        </div>
+    </div>
+
+    <div class="card-body"> 
+        <h4>Keywords:</h4>
+        <p>${slide.data.keywords.join(" | ")}</p>
+        <h4>Description:</h4>
+        <p>${slide.data.content}</p>
+    </div>
 `;
 
-const renderChallenges = (label, challenge, start, end) => `
-    <h3>
-        ${label}
-        <i>(${start} to ${end})</i>
-        -
-        ${challenge.num}
-    </h3>
-    <h4>
-        Keywords: ${challenge.keywords.join(" | ")}
-    </h4>
-    <p>${challenge.content}</p>
-    <p><strong>Mastery</strong>: ${challenge.mastery}</p>
+const renderChallenge = (slide) => `
+    <div class="card-header">
+        <div>
+            <p>${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
+        </div>
+        <div>
+            <span>${slide.data.num}</span>
+        </div>
+    </div>
+
+    <div class="card-body"> 
+        <h4>Keywords:</h4>
+        <p>${slide.data.keywords.join(" | ")}</p>
+        <h4>Description:</h4>
+        <p>${slide.data.content}</p>
+        <h4>Mastery:</h4>
+        <p>${slide.data.mastery}</p>
+    </div>
 `;
+
+// const renderChallenges = (label, challenge, start, end) => `
+//     <h3>
+//         ${label}
+//         <i>(${start} to ${end})</i>
+//         -
+//         ${challenge.num}
+//     </h3>
+//     <h4>
+//         Keywords: ${challenge.keywords.join(" | ")}
+//     </h4>
+//     <p>${challenge.content}</p>
+//     <p><strong>Mastery</strong>: ${challenge.mastery}</p>
+// `;
 
 const renderAllPinnacles = (pinnacles, lp) => {
     const pinnaclePeriods = [
@@ -381,16 +413,30 @@ const allResults = () => {
         {id: 4, name: "Personality Number", core: person, }, 
         {id: 5, name: "Maturity Number", core: maturity, }
     ];
-    let index = 0;
-    console.log("res:", results)
-    const core = results.map(res => res.result)
-    console.log("Core Numbers:", core)
+
+    const pinnaclePeriods = [
+        {title: "1st Pinnacle", data: pinnacle.first, start: "Birth", end: 36 - lp.minor},
+        {title: "2nd Pinnacle", data: pinnacle.second, start: 36 - lp.minor, end: 36 - lp.minor + 9},
+        {title: "3rd Pinnacle", data: pinnacle.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18},
+        {title: "4th Pinnacle", data: pinnacle.fourth, start: 36 - lp.minor + 18, end: "Onward"}
+    ]
+
+    const challengePeriods = [
+        {title: "1st Challenge", data: challenge.first, start: "Birth", end: 36 - lp.minor},
+        {title: "2nd Challenge", data: challenge.second, start: 36 - lp.minor, end: 36 - lp.minor + 9},
+        {title: "3rd Challenge", data: challenge.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18},
+        {title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward"}
+    ];
+
+    console.log("data:", challengePeriods)
 
     table.innerHTML = `${summaryRender(results)}`
     console.log("table", table);
 
     // cards.innerHTML = `${renderCard(results[index])}`
-    createCarousel(results);
+    createCarousel(cards, results, renderCoreCard, prv, nxt);
+    createCarousel(pinCards, pinnaclePeriods, renderPinnacle, pinPrv, pinNxt);
+    createCarousel(ChallengeCards, challengePeriods, renderChallenge, challengePrv, challengeNxt);
 
     // ${renderHeader(nameInput, lp, ages)}
     //     ${renderSection("Life Path Number", life)}
@@ -441,6 +487,8 @@ inputs.forEach(input => {
 const showResults = () => {
     summary.style.display = "flex";
     coreNumbers.style.display = "flex";
+    pinnacleNumbers.style.display = "flex";
+    challengeNumbers.style.display = "flex"
 
     setTimeout(() => {
         summary.classList.add("show");
@@ -448,6 +496,14 @@ const showResults = () => {
 
     setTimeout(() => {
         coreNumbers.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+        pinnacleNumbers.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+        challengeNumbers.classList.add("show");
     }, 10);
 
     allResults();

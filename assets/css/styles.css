@@ -190,7 +190,9 @@ table td:nth-child(2) {
 }
 
 #summary,
-.core-numbers {
+.core-numbers,
+.pinnacle-numbers,
+.challenge-numbers {
     display: none;
     opacity: 0;
     transform: translateY(30px);
@@ -198,7 +200,9 @@ table td:nth-child(2) {
 }
 
 #summary.show,
-.core-numbers.show {
+.core-numbers.show,
+.pinnacle-numbers.show,
+.challenge-numbers.show {
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -207,7 +211,7 @@ table td:nth-child(2) {
     min-height: 75vh;
 }
 
-#cards {
+.cards {
     width: min(500px, 85vw);
     border: 1px solid #000;
     border-radius: 10px;
@@ -229,6 +233,11 @@ table td:nth-child(2) {
     width: 50px;
     border: #000 1px solid;
     border-radius: 10px;
+}
+
+.btns {
+    display: flex;
+
 }
 
 #result {
