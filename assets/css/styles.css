@@ -218,6 +218,18 @@ table td:nth-child(2) {
     padding: 0.75rem;
 }
 
+.core {
+    min-height: 400px;
+}
+
+.pin {
+    min-height: 335px;
+}
+
+.chal {
+    min-height: 440px;
+}
+
 .card-header {
     display: flex;
     justify-content: space-between;
@@ -235,9 +247,46 @@ table td:nth-child(2) {
     border-radius: 10px;
 }
 
+.card-header div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100px;
+}
+
+.slide-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.slide-header {
+    width: min(700px, 90%);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+}
+
 .btns {
     display: flex;
+}
 
+#core-dot, #pin-dot,
+#chal-dot {
+    display: flex;
+    margin: 10px 0;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    background-color: #000;
+    border-radius: 50%;
+    margin: 0 1px
+}
+
+.dot.active {
+    background-color: pink;
 }
 
 #result {

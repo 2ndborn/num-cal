@@ -29,6 +29,9 @@ const summary = document.getElementById("summary");
 const coreNumbers = document.querySelector(".core-numbers");
 const pinnacleNumbers = document.querySelector(".pinnacle-numbers");
 const challengeNumbers = document.querySelector(".challenge-numbers");
+const coreDot = document.getElementById("core-dot");
+const pinDot = document.getElementById("pin-dot");
+const chalDot = document.getElementById("chal-dot");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -251,24 +254,11 @@ const renderHeader = (name, lp, age) => `
     <h3>Age: ${age} years old</h3>
 `
 
-const renderSection = (title, result) => `
-    <h2>
-        ${title}: ${formatNumbers(result)}
-        ${getTypeLabel(result.type)}
-        - ${result.title}
-    </h2>
-    <h4>
-        Keywords: ${result.keywords.join(" | ")}
-    </h4>
-    <p>${result.content}</p>
-`;
-
-const renderCoreCard = (result) => {
-    return `
+const renderCoreCard = (result) => `
     <div class="card-header">
         <div>
-            <p>${result.name}</p>
-            <p>${result.core.title}${getTypeLabel(result.core.type)}</p>
+            <p class="slide-title">${result.name}</p>
+            <p>${result.core.title} ${getTypeLabel(result.core.type)}</p>
         </div>
         <div>
             <span>${formatNumbers(result.core)}</span>
@@ -282,32 +272,11 @@ const renderCoreCard = (result) => {
         <p>${result.core.content}</p>
     </div>
     `
-};
-
-const createCarousel = (container, data, renderer, prevBtn, nextBtn) => {
-    let index = 0
-
-    const showCard = () => {
-        container.innerHTML = `${renderer(data[index])}`
-    }
-
-    prevBtn.addEventListener("click", () => {
-        index = (index - 1 + data.length) % data.length;
-        showCard()
-    })
-
-    nextBtn.addEventListener("click", () => {
-        index = (index + 1) % data.length;
-        showCard()
-    })
-
-    showCard();
-}
 
 const renderPinnacle = (slide) => `
     <div class="card-header">
         <div>
-            <p>${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
+            <p class="slide-title">${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
             <p>${getTypeLabel(slide.data.type)}</p>
         </div>
         <div>
@@ -326,7 +295,7 @@ const renderPinnacle = (slide) => `
 const renderChallenge = (slide) => `
     <div class="card-header">
         <div>
-            <p>${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
+            <p class="slide-title">${slide.title} - <i>(${slide.start} to ${slide.end})</i></p>
         </div>
         <div>
             <span>${slide.data.num}</span>
@@ -343,42 +312,31 @@ const renderChallenge = (slide) => `
     </div>
 `;
 
-// const renderChallenges = (label, challenge, start, end) => `
-//     <h3>
-//         ${label}
-//         <i>(${start} to ${end})</i>
-//         -
-//         ${challenge.num}
-//     </h3>
-//     <h4>
-//         Keywords: ${challenge.keywords.join(" | ")}
-//     </h4>
-//     <p>${challenge.content}</p>
-//     <p><strong>Mastery</strong>: ${challenge.mastery}</p>
-// `;
+const createCarousel = (container, data, renderer, prevBtn, nextBtn, dots) => {
+    let index = 0
 
-const renderAllPinnacles = (pinnacles, lp) => {
-    const pinnaclePeriods = [
-        ["1st Pinnacle", pinnacles.first, "Birth", 36 - lp.minor],
-        ["2nd Pinnacle", pinnacles.second, 36 - lp.minor, 36 - lp.minor + 9],
-        ["3rd Pinnacle", pinnacles.third, 36 - lp.minor + 9, 36 - lp.minor + 18],
-        ["4th Pinnacle", pinnacles.fourth, 36 - lp.minor + 18, "Onward"]
-    ];
+    const renderDots = (data) => {
+    return data.map((_, i )=> `
+            <div class="dot ${i === index ? "active" : ""}"></div>
+        `).join("")
+    }
+    
+    const showCard = () => {
+        container.innerHTML = `${renderer(data[index])}`
+        dots.innerHTML = `${renderDots(data, index)}`
+    }
 
-    return pinnaclePeriods.map(([title, data, start, end]) => 
-        renderPinnacle(title, data, start, end)).join("")
-}
+    prevBtn.addEventListener("click", () => {
+        index = (index - 1 + data.length) % data.length;
+        showCard()
+    })
 
-const renderAllChallenges = (challenges, lp) => {
-    const challengePeriods = [
-        ["1st Challenge", challenges.first, "Birth", 36 - lp.minor],
-        ["2nd Challenge", challenges.second, 36 - lp.minor, 36 - lp.minor + 9],
-        ["3rd Challenge", challenges.third, 36 - lp.minor + 9, 36 - lp.minor + 18],
-        ["4th Challenge", challenges.fourth, 36 - lp.minor + 18, "Onward"]
-    ];
+    nextBtn.addEventListener("click", () => {
+        index = (index + 1) % data.length;
+        showCard()
+    })
 
-    return challengePeriods.map(([title, data, start, end]) => 
-        renderChallenges(title, data, start, end)).join("")
+    showCard();
 }
 
 const summaryRender = (results) => {
@@ -428,36 +386,10 @@ const allResults = () => {
         {title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward"}
     ];
 
-    console.log("data:", challengePeriods)
-
     table.innerHTML = `${summaryRender(results)}`
-    console.log("table", table);
-
-    // cards.innerHTML = `${renderCard(results[index])}`
-    createCarousel(cards, results, renderCoreCard, prv, nxt);
-    createCarousel(pinCards, pinnaclePeriods, renderPinnacle, pinPrv, pinNxt);
-    createCarousel(ChallengeCards, challengePeriods, renderChallenge, challengePrv, challengeNxt);
-
-    // ${renderHeader(nameInput, lp, ages)}
-    //     ${renderSection("Life Path Number", life)}
-    //     ${renderSection("Birth Day Number", birthDate)}
-    //     ${renderSection("Destiny Number", destiny)}
-    //     ${renderSection("Soul Urge Number", soul)}
-    //     ${renderSection("Personality Number", person)}
-    //     ${renderSection("Maturity Number", maturity)}
-
-    result.innerHTML = `
-        <h2><span>Pinnacle Numbers: </span></h2>
-        <p>Pinnacle numbers represent the four major seasons or "climates" of your 
-        life, showing the overarching themes, external opportunities, and kinds of 
-        growth you encounter during each phase.</p>
-        ${renderAllPinnacles(pinnacle, lp)}
-        <h2><span>Challenge Numbers: </span></h2>
-        <p>Challenge numbers represent the internal lessons, blind spots, and personal 
-        muscles you are asked to build during each of your four life chapters so you 
-        can make the most of the corresponding Pinnacle.</p>
-        ${renderAllChallenges(challenge, lp)}
-    `
+    createCarousel(cards, results, renderCoreCard, prv, nxt, coreDot);
+    createCarousel(pinCards, pinnaclePeriods, renderPinnacle, pinPrv, pinNxt, pinDot);
+    createCarousel(ChallengeCards, challengePeriods, renderChallenge, challengePrv, challengeNxt, chalDot);
 }
 
 const isDateValid = (day, month, year) => {
@@ -512,6 +444,12 @@ const showResults = () => {
     });
 };
 
+const renderDots = (data) => {
+    return data.map((_, i )=> `
+            <div class="dot ${i === index ? "active" : ""}"></div>
+        `).join("")
+}
+
 btn.addEventListener("click", showResults);
 
 inputs.forEach(input => {
@@ -531,3 +469,4 @@ window.addEventListener("scroll", () => {
     topBtn.classList.toggle("show", window.scrollY > 10)
     console.log(topBtn.className)
 })
+
