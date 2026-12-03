@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://kit.fontawesome.com/23e3b6457b.js" crossorigin="anonymous"></script>
     <title>Document</title>
 </head>
 <body>
@@ -14,7 +15,7 @@
             <a href="#">Contact</a>
         </nav>
     </header>
-    <button id="topBtn">Top</button>
+    <button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
 
     <div class="home-container">
         <div class="title">
@@ -47,15 +48,24 @@
         <h2>Summary</h2>
         <table id="tables"></table>
     </section>
+    <hr class="hr">
     <section class="core-numbers">
-        <h2>Core Numbers</h2>
+        <div class="slide-header">
+            <h2>Core Numbers</h2>
+            <p>
+                In numerology, the Core Numbers act like your personal operating
+                blueprint, split between what you were born into and who you are
+                becoming.
+            </p>
+        </div>
         <div id="cards" class="cards core"></div>
-        <div id="core-dot"></div>
         <div class="btns">
-            <button id="prv">Prev</button>
-            <button id="nxt">Next</button>
+            <button id="prv"><i class="fa-solid fa-angle-left"></i></button>
+            <div id="core-dot"></div>   
+            <button id="nxt"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </section>
+    <hr class="hr">
     <section class="pinnacle-numbers">
         <div class="slide-header">
             <h2>Pinnacle Numbers</h2>
@@ -64,12 +74,13 @@
                 growth you encounter during each phase.</p>
         </div>
         <div id="pin-cards" class="cards pin"></div>
-        <div id="pin-dot"></div>
         <div class="btns">
-            <button id="pin-prv">Prev</button>
-            <button id="pin-nxt">Next</button>
+            <button id="pin-prv"><i class="fa-solid fa-angle-left"></i></button>
+            <div id="pin-dot"></div>
+            <button id="pin-nxt"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </section>
+    <hr class="hr">
     <section class="challenge-numbers">
         <div class="slide-header">
             <h2>Challenge Numbers</h2>
@@ -78,15 +89,12 @@
                 can make the most of the corresponding Pinnacle.</p>
         </div>
         <div id="challenge-cards" class="cards chal"></div>
-        <div id="chal-dot"></div>
         <div class="btns">
-            <button id="challenge-prv">Prev</button>
-            <button id="challenge-nxt">Next</button>
+            <button id="challenge-prv"><i class="fa-solid fa-angle-left"></i></button>
+            <div id="chal-dot"></div>
+            <button id="challenge-nxt"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </section>
-    <div id="result">
-        
-    </div>
     <script type="module" src="assets/js/script.js"></script>
 </body>
 </html>

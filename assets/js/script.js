@@ -32,6 +32,7 @@ const challengeNumbers = document.querySelector(".challenge-numbers");
 const coreDot = document.getElementById("core-dot");
 const pinDot = document.getElementById("pin-dot");
 const chalDot = document.getElementById("chal-dot");
+const hr = [... document.querySelectorAll(".hr")];
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -264,10 +265,12 @@ const renderCoreCard = (result) => `
             <span>${formatNumbers(result.core)}</span>
         </div>
     </div>
-
     <div class="card-body">
-        <h4>Keywords:</h4>
-        <p>${result.core.keywords.join(" | ")}</p>
+        <div>
+            <h4>Keywords:</h4>
+            <p>${result.core.keywords.join(" | ")}</p>
+        </div>
+        
         <h4>Description:</h4>
         <p>${result.core.content}</p>
     </div>
@@ -283,10 +286,11 @@ const renderPinnacle = (slide) => `
             <span>${formatNumbers(slide.data)}</span>
         </div>
     </div>
-
-    <div class="card-body"> 
-        <h4>Keywords:</h4>
-        <p>${slide.data.keywords.join(" | ")}</p>
+    <div class="card-body">
+        <div>
+            <h4>Keywords:</h4>
+            <p>${slide.data.keywords.join(" | ")}</p>
+        </div>
         <h4>Description:</h4>
         <p>${slide.data.content}</p>
     </div>
@@ -301,12 +305,15 @@ const renderChallenge = (slide) => `
             <span>${slide.data.num}</span>
         </div>
     </div>
-
-    <div class="card-body"> 
-        <h4>Keywords:</h4>
-        <p>${slide.data.keywords.join(" | ")}</p>
-        <h4>Description:</h4>
-        <p>${slide.data.content}</p>
+    <div class="card-body">
+        <div>
+            <h4>Keywords:</h4>
+            <p>${slide.data.keywords.join(" | ")}</p>
+        </div> 
+        <div>
+            <h4>Description:</h4>
+            <p>${slide.data.content}</p>
+        </div>
         <h4>Mastery:</h4>
         <p>${slide.data.mastery}</p>
     </div>
@@ -420,7 +427,10 @@ const showResults = () => {
     summary.style.display = "flex";
     coreNumbers.style.display = "flex";
     pinnacleNumbers.style.display = "flex";
-    challengeNumbers.style.display = "flex"
+    challengeNumbers.style.display = "flex";
+    hr.forEach(line => {
+        line.style.display = "flex";
+    })
 
     setTimeout(() => {
         summary.classList.add("show");
@@ -439,16 +449,10 @@ const showResults = () => {
     }, 10);
 
     allResults();
-    result.scrollIntoView({
+    summary.scrollIntoView({
         behavior: "smooth"
     });
 };
-
-const renderDots = (data) => {
-    return data.map((_, i )=> `
-            <div class="dot ${i === index ? "active" : ""}"></div>
-        `).join("")
-}
 
 btn.addEventListener("click", showResults);
 
