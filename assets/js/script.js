@@ -25,14 +25,14 @@ const pinPrv = document.getElementById("pin-prv");
 const pinNxt = document.getElementById("pin-nxt");
 const challengePrv = document.getElementById("challenge-prv");
 const challengeNxt = document.getElementById("challenge-nxt");
-const summary = document.getElementById("summary");
-const coreNumbers = document.querySelector(".core-numbers");
-const pinnacleNumbers = document.querySelector(".pinnacle-numbers");
-const challengeNumbers = document.querySelector(".challenge-numbers");
+const sections = document.querySelectorAll(".results-section");
 const coreDot = document.getElementById("core-dot");
 const pinDot = document.getElementById("pin-dot");
 const chalDot = document.getElementById("chal-dot");
 const hr = [... document.querySelectorAll(".hr")];
+const hamBtn = document.getElementById("ham-bars");
+const screen = window.matchMedia("(max-width: 769px)");
+
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -424,32 +424,21 @@ inputs.forEach(input => {
 })
 
 const showResults = () => {
-    summary.style.display = "flex";
-    coreNumbers.style.display = "flex";
-    pinnacleNumbers.style.display = "flex";
-    challengeNumbers.style.display = "flex";
-    hr.forEach(line => {
-        line.style.display = "flex";
+    sections.forEach((section, i) => {
+        section.classList.add("visible")
+        setTimeout(() => {
+            section.classList.add("show")
+        }, i * 300)
     })
-
-    setTimeout(() => {
-        summary.classList.add("show");
-    }, 10);
-
-    setTimeout(() => {
-        coreNumbers.classList.add("show");
-    }, 10);
-
-    setTimeout(() => {
-        pinnacleNumbers.classList.add("show");
-    }, 10);
-
-    setTimeout(() => {
-        challengeNumbers.classList.add("show");
-    }, 10);
+    hr.forEach((line, i) => {
+        line.classList.add("visible");
+        setTimeout(() => {
+            section.classList.add("show")
+        }, i * 300)
+    });
 
     allResults();
-    summary.scrollIntoView({
+    sections[0].scrollIntoView({
         behavior: "smooth"
     });
 };
@@ -466,11 +455,25 @@ inputs.forEach(input => {
 
 topBtn.addEventListener("click", () => {
     window.scrollTo({top: 0, behavior: "smooth"})
-})
+});
 
 window.addEventListener("scroll", () => {
-    console.log(window.scrollY)
     topBtn.classList.toggle("show", window.scrollY > 10)
-    console.log(topBtn.className)
+});
+
+hamBtn.addEventListener("click", () => {
+    const menu = document.getElementById("menu");
+    hamBtn.classList.toggle("active")    
+    menu.classList.toggle("toggle");
+        console.log("clicked")
 })
 
+const media = () => {
+    // resets the menu state when returning to desktop
+    if (!screen.matches) {
+        menu.classList.remove("toggle");
+        hamBars.classList.remove("active");
+    }
+};
+
+screen.addEventListener("change", media);
