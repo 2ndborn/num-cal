@@ -7,13 +7,13 @@ import { mature } from "../data/mature.js";
 import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
+const { jsPDF } = window.jspdf;
 
 const day = document.getElementById("day");
 const mon = document.getElementById("mon");
 const year = document.getElementById("year");
 const nameInput = document.getElementById("name-input");
-const inputs = [...document.querySelectorAll("input")]
-const result = document.getElementById("result");
+const inputs = [...document.querySelectorAll("input")];
 const btn = document.getElementById("btn");
 const topBtn = document.getElementById("topBtn");
 const cards = document.getElementById("cards");
@@ -32,6 +32,8 @@ const chalDot = document.getElementById("chal-dot");
 const hr = [... document.querySelectorAll(".hr")];
 const hamBtn = document.getElementById("ham-bars");
 const screen = window.matchMedia("(max-width: 769px)");
+const save = document.getElementById("save");
+const table = document.getElementById("tables");
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -259,20 +261,20 @@ const renderCoreCard = (result) => `
     <div class="card-header">
         <div>
             <p class="slide-title">${result.name}</p>
-            <p>${result.core.title} ${getTypeLabel(result.core.type)}</p>
+            <p>${result.data.title} ${getTypeLabel(result.data.type)}</p>
         </div>
         <div>
-            <span>${formatNumbers(result.core)}</span>
+            <span>${formatNumbers(result.data)}</span>
         </div>
     </div>
     <div class="card-body">
         <div>
             <h4>Keywords:</h4>
-            <p>${result.core.keywords.join(" | ")}</p>
+            <p>${result.data.keywords.join(" | ")}</p>
         </div>
         
         <h4>Description:</h4>
-        <p>${result.core.content}</p>
+        <p>${result.data.content}</p>
     </div>
     `
 
@@ -350,15 +352,43 @@ const summaryRender = (results) => {
     return results.map(r => `
         <tr>
             <td>${r.name}</td>
-            <td>${formatNumbers(r.core)}</td>
-            <td>${r.core.title}</td>
+            <td>${formatNumbers(r.data)}</td>
+            <td>${r.data.title}</td>
         </tr>
     `).join("");
 };
 
-const allResults = () => {
-    const table = document.getElementById("tables");
-    const ages = age()
+const getCoreResults = (
+    life,
+    birthDate,
+    destiny,
+    soul,
+    person,
+    maturity
+) => [
+        { id: 0, name: "Life Path Number", data: life, },
+        { id: 1, name: "Birth Day Number", data: birthDate, },
+        { id: 2, name: "Destiny Number", data: destiny, },
+        { id: 3, name: "Soul Urge Number", data: soul, },
+        { id: 4, name: "Personality Number", data: person, },
+        { id: 5, name: "Maturity Number", data: maturity, }
+    ];
+
+const getPinnacleResults = (pinnacle, lp) => [
+    { title: "1st Pinnacle", data: pinnacle.first, start: "Birth", end: 36 - lp.minor },
+    { title: "2nd Pinnacle", data: pinnacle.second, start: 36 - lp.minor, end: 36 - lp.minor + 9 },
+    { title: "3rd Pinnacle", data: pinnacle.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18 },
+    { title: "4th Pinnacle", data: pinnacle.fourth, start: 36 - lp.minor + 18, end: "Onward" }
+];
+
+const getChallengeResults = (challenge, lp) => [
+    { title: "1st Challenge", data: challenge.first, start: "Birth", end: 36 - lp.minor },
+    { title: "2nd Challenge", data: challenge.second, start: 36 - lp.minor, end: 36 - lp.minor + 9 },
+    { title: "3rd Challenge", data: challenge.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18 },
+    { title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward" }
+];
+
+const buildReading = () => {
     const lp = lifePath();
     const dn = nameNumbers();
     const mat = maturityNumber(lp, dn);
@@ -370,33 +400,24 @@ const allResults = () => {
     const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 
-    const results = [
-        {id: 0, name: "Life Path Number", core: life, }, 
-        {id: 1, name: "Birth Day Number", core: birthDate, }, 
-        {id: 2, name: "Destiny Number", core: destiny, }, 
-        {id: 3, name: "Soul Urge Number", core: soul, }, 
-        {id: 4, name: "Personality Number", core: person, }, 
-        {id: 5, name: "Maturity Number", core: maturity, }
-    ];
 
-    const pinnaclePeriods = [
-        {title: "1st Pinnacle", data: pinnacle.first, start: "Birth", end: 36 - lp.minor},
-        {title: "2nd Pinnacle", data: pinnacle.second, start: 36 - lp.minor, end: 36 - lp.minor + 9},
-        {title: "3rd Pinnacle", data: pinnacle.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18},
-        {title: "4th Pinnacle", data: pinnacle.fourth, start: 36 - lp.minor + 18, end: "Onward"}
-    ]
+    return {
+        lp, dn, mat, life, birthDate, destiny,
+        soul, person, maturity, pinnacle, challenge
+    }
+}
 
-    const challengePeriods = [
-        {title: "1st Challenge", data: challenge.first, start: "Birth", end: 36 - lp.minor},
-        {title: "2nd Challenge", data: challenge.second, start: 36 - lp.minor, end: 36 - lp.minor + 9},
-        {title: "3rd Challenge", data: challenge.third, start: 36 - lp.minor + 9, end: 36 - lp.minor + 18},
-        {title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward"}
-    ];
+const allResults = () => {
+    const reading = buildReading();
+    
+    const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
+    const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
+    const challenges = getChallengeResults(reading.challenge, reading.lp);
 
-    table.innerHTML = `${summaryRender(results)}`
-    createCarousel(cards, results, renderCoreCard, prv, nxt, coreDot);
-    createCarousel(pinCards, pinnaclePeriods, renderPinnacle, pinPrv, pinNxt, pinDot);
-    createCarousel(ChallengeCards, challengePeriods, renderChallenge, challengePrv, challengeNxt, chalDot);
+    table.innerHTML = `${summaryRender(cores)}`
+    createCarousel(cards, cores, renderCoreCard, prv, nxt, coreDot);
+    createCarousel(pinCards, pinnacles, renderPinnacle, pinPrv, pinNxt, pinDot);
+    createCarousel(ChallengeCards, challenges, renderChallenge, challengePrv, challengeNxt, chalDot);
 }
 
 const isDateValid = (day, month, year) => {
@@ -433,7 +454,7 @@ const showResults = () => {
     hr.forEach((line, i) => {
         line.classList.add("visible");
         setTimeout(() => {
-            section.classList.add("show")
+            line.classList.add("show")
         }, i * 300)
     });
 
@@ -477,3 +498,107 @@ const media = () => {
 };
 
 screen.addEventListener("change", media);
+
+const createPDF = (
+    name,
+    age,
+    cores,
+    pinnacles,
+    challenges
+) => {
+    const doc = new jsPDF();
+
+    let y = 20;
+
+    doc.setFontSize(20);
+    doc.text("Numerology Reading", 20, y);
+
+    y += 15
+
+    doc.setFontSize(12);
+    doc.text(`Name: ${name}`, 20, y);
+
+    y += 10
+
+    doc.text(`Age: ${age}`, 20, y);
+
+    y += 20;
+
+    doc.setFontSize(16);
+    doc.text("Core Numbers", 20, y);
+
+    y += 10
+
+    cores.forEach(core => {
+        doc.setFontSize(14);
+        doc.text(`${core.name}: ${formatNumbers(core.data)}`, 20, y);
+
+        y += 8;
+
+        // Measures the length of the text and splits them into arrays
+        const text = doc.splitTextToSize(`${core.data.content}`, 170);
+
+        doc.text(text, 20, y);
+
+        // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
+        y += text.length * 5 + 10;
+    });
+
+    doc.addPage();
+
+    y = 20;
+
+    doc.setFontSize(18);
+    doc.text("Pinnacle Numbers", 20, y);
+
+    y += 15;
+
+    pinnacles.forEach(pin => {
+        doc.setFontSize(14);
+        doc.text(`${pin.title}: (${pin.start} - ${pin.end})`, 20, y)
+
+        y += 8;
+
+        // Measures the length of the text and splits them into arrays
+        const text = doc.splitTextToSize(`${pin.data.content}`, 170);
+
+        doc.text(text, 20, y);
+
+        // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
+        y += text.length * 5 + 10;
+    });
+    
+    y += 15
+
+    challenges.forEach(chall => {
+        doc.setFontSize(14);
+        doc.text(`${chall.title}: (${chall.start} - ${chall.end})`, 20, y)
+
+        y += 8;
+
+        // Measures the length of the text and splits them into arrays
+        const text = doc.splitTextToSize(`${chall.data.content}`, 170);
+
+        doc.text(text, 20, y);
+
+        // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
+        y += text.length * 5 + 10;
+    });
+
+    doc.save(`${name}-numerology-report-pdf`)
+}
+
+save.addEventListener("click", () => {
+    const reading = buildReading();
+    
+    const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
+    const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
+    const challenges = getChallengeResults(reading.challenge, reading.lp);
+    createPDF(
+        nameFormat(nameInput.value),
+        age(),
+        cores,
+        pinnacles,
+        challenges
+    )
+})

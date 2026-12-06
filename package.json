@@ -19,5 +19,8 @@
   "homepage": "https://github.com/2ndborn/num-cal#readme",
   "devDependencies": {
     "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1"
   }
 }
