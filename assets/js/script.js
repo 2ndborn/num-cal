@@ -509,9 +509,14 @@ screen.addEventListener("change", media);
 const ensurePageSpace = (doc, y, heightNeeded) => {
     // Find the height of the pdf document.
     const pageHeight = doc.internal.pageSize.height;
-    console.log("Page height:", pageHeight)
+    console.log({
+        y, heightNeeded,
+        limit: pageHeight - 20,
+        total: y + heightNeeded
+    })
 
     if(y + heightNeeded > pageHeight - 20) {
+        console.log("New Page")
         doc.addPage();
         return 20
     }
@@ -535,31 +540,46 @@ const createPDF = (
     let y = 20;
 
     doc.setFontSize(20);
+    doc.setFont("helvetica", "bold");
     doc.text("Numerology Reading", 20, y);
 
     y += 15
 
     doc.setFontSize(12);
-    doc.text(`Name: ${name}`, 20, y);
+    doc.setFont("helvetica", "bold");
+    doc.text(`Name:`, 20, y);
+
+    doc.setFont("helvetica", "normal");
+    doc.text(`${name}`, 50, y);
 
     y += 10;
 
-    doc.setFontSize(12);
-    doc.text(`DoB: ${dob}`, 20, y);
+    doc.setFont("helvetica", "bold");
+    doc.text(`DoB:`, 20, y);
+    doc.setFont("helvetica", "normal");
+    doc.text(`${dob}`, 50, y);
 
     y += 10
 
-    doc.text(`Age: ${age}`, 20, y);
+    doc.setFont("helvetica", "bold");
+    doc.text(`Age:`, 20, y);    
+    doc.setFont("helvetica", "normal");
+    doc.text(`${age}`, 50, y);
 
     y += 20;
 
-    doc.setFontSize(16);
+    doc.setFontSize(18);
+    doc.setFont("helvetica", "bold");
     doc.text("Core Numbers", 20, y);
 
     y += 10
 
     cores.forEach(core => {
+        doc.setFont("helvetica", "bold");
         doc.setFontSize(14);
+
+        const heading = `${core.name}:`;
+        const width = doc.getTextWidth(heading);
         
         // Measures the length of the text and splits them into arrays
         const text = doc.splitTextToSize(`${cleanText(core.data.content)}`, 170);
@@ -570,12 +590,13 @@ const createPDF = (
         y = ensurePageSpace(doc, y, blockHeight);
         console.log("Current y:", y)
 
-        doc.text(`${core.name}: ${formatNumbers(core.data)}`, 20, y);
+        doc.text(heading, 20, y);
+        doc.text(`${formatNumbers(core.data)}`, 25 + width, y);
 
         y += 8;
 
+        doc.setFont("times", "normal");
         doc.text(text, 20, y);
-        console.log(text);
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += blockHeight;
     });
@@ -585,36 +606,68 @@ const createPDF = (
     y = 20;
 
     doc.setFontSize(18);
+    doc.setFont("helvetica", "bold");
     doc.text("Pinnacle Numbers", 20, y);
 
     y += 15;
 
     pinnacles.forEach(pin => {
+        doc.setFont("helvetica", "bold");
         doc.setFontSize(14);
-        doc.text(`${pin.title}: (Age: ${pin.start} - ${pin.end})`, 20, y)
 
-        y += 8;
+        const heading = `${pin.title} - ${formatNumbers(pin.data)}:`;
+        const width = doc.getTextWidth(heading);
+        console.log("Width:", width)
 
         // Measures the length of the text and splits them into arrays
         const text = doc.splitTextToSize(`${cleanText(pin.data.content)}`, 170);
 
+        const blockHeight = getBlockHeight(text);
+        y = ensurePageSpace(doc, y, blockHeight);
+        
+        doc.text(heading, 20, y);
+        doc.setFont("helvetica", "bolditalic")
+        doc.text(`(Age: ${pin.start} - ${pin.end})`, 25 + width, y);
+
+        y += 8;
+
+        doc.setFont("times", "normal");
         doc.text(text, 20, y);
 
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += text.length * 5 + 10;
     });
     
+    doc.addPage();
+
+    y = 20;
+
+    doc.setFontSize(18);
+    doc.setFont("helvetica", "bold");
+    doc.text("Challenge Numbers", 20, y);
+    
     y += 15
 
     challenges.forEach(chall => {
+        doc.setFont("helvetica", "bold");
         doc.setFontSize(14);
-        doc.text(`${chall.title}: (${chall.start} - ${chall.end})`, 20, y)
 
-        y += 8;
+        const heading = `${chall.title} - ${chall.data.num}:`;
+        const width = doc.getTextWidth(heading);
 
         // Measures the length of the text and splits them into arrays
         const text = doc.splitTextToSize(`${cleanText(chall.data.content)}`, 170);
+        const blockHeight = getBlockHeight(text);
+        
+        y = ensurePageSpace(doc, y, blockHeight);
+        
+        doc.text(heading, 20, y);
+        doc.setFont("helvetica", "bolditalic")
+        doc.text(`(Age: ${chall.start} - ${chall.end})`, 25 + width, y);
 
+        y += 8;
+
+        doc.setFont("times", "normal");
         doc.text(text, 20, y);
 
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
