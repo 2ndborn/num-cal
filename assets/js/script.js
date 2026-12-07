@@ -48,6 +48,11 @@ mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }) // moves to year input if max length is reached.
 
+const cleanText = (text) => {
+    return text
+    .replace(/\s+/g, " ").trim()
+}
+
 const age = () => {
     const today = new Date();
     
@@ -390,6 +395,8 @@ const getChallengeResults = (challenge, lp) => [
 
 const buildReading = () => {
     const lp = lifePath();
+    const dob = `${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}`
+    console.log("DOB:", dob)
     const dn = nameNumbers();
     const mat = maturityNumber(lp, dn);
     const life = getResults(lifePathNum, lp.major)
@@ -402,7 +409,7 @@ const buildReading = () => {
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 
 
     return {
-        lp, dn, mat, life, birthDate, destiny,
+        lp, dn, mat, life, birthDate, destiny, dob,
         soul, person, maturity, pinnacle, challenge
     }
 }
@@ -499,8 +506,25 @@ const media = () => {
 
 screen.addEventListener("change", media);
 
+const ensurePageSpace = (doc, y, heightNeeded) => {
+    // Find the height of the pdf document.
+    const pageHeight = doc.internal.pageSize.height;
+    console.log("Page height:", pageHeight)
+
+    if(y + heightNeeded > pageHeight - 20) {
+        doc.addPage();
+        return 20
+    }
+    return y
+}
+
+const getBlockHeight = (text) => {
+    return 8 + (text.length * 5) + 10;
+}
+
 const createPDF = (
     name,
+    dob,
     age,
     cores,
     pinnacles,
@@ -518,6 +542,11 @@ const createPDF = (
     doc.setFontSize(12);
     doc.text(`Name: ${name}`, 20, y);
 
+    y += 10;
+
+    doc.setFontSize(12);
+    doc.text(`DoB: ${dob}`, 20, y);
+
     y += 10
 
     doc.text(`Age: ${age}`, 20, y);
@@ -531,17 +560,24 @@ const createPDF = (
 
     cores.forEach(core => {
         doc.setFontSize(14);
+        
+        // Measures the length of the text and splits them into arrays
+        const text = doc.splitTextToSize(`${cleanText(core.data.content)}`, 170);
+
+        const blockHeight = getBlockHeight(text);
+        console.log("Block height:", blockHeight)
+
+        y = ensurePageSpace(doc, y, blockHeight);
+        console.log("Current y:", y)
+
         doc.text(`${core.name}: ${formatNumbers(core.data)}`, 20, y);
 
         y += 8;
 
-        // Measures the length of the text and splits them into arrays
-        const text = doc.splitTextToSize(`${core.data.content}`, 170);
-
         doc.text(text, 20, y);
-
+        console.log(text);
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
-        y += text.length * 5 + 10;
+        y += blockHeight;
     });
 
     doc.addPage();
@@ -555,12 +591,12 @@ const createPDF = (
 
     pinnacles.forEach(pin => {
         doc.setFontSize(14);
-        doc.text(`${pin.title}: (${pin.start} - ${pin.end})`, 20, y)
+        doc.text(`${pin.title}: (Age: ${pin.start} - ${pin.end})`, 20, y)
 
         y += 8;
 
         // Measures the length of the text and splits them into arrays
-        const text = doc.splitTextToSize(`${pin.data.content}`, 170);
+        const text = doc.splitTextToSize(`${cleanText(pin.data.content)}`, 170);
 
         doc.text(text, 20, y);
 
@@ -577,7 +613,7 @@ const createPDF = (
         y += 8;
 
         // Measures the length of the text and splits them into arrays
-        const text = doc.splitTextToSize(`${chall.data.content}`, 170);
+        const text = doc.splitTextToSize(`${cleanText(chall.data.content)}`, 170);
 
         doc.text(text, 20, y);
 
@@ -594,8 +630,10 @@ save.addEventListener("click", () => {
     const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
+    const birthday = reading.dob;
     createPDF(
         nameFormat(nameInput.value),
+        birthday,
         age(),
         cores,
         pinnacles,
