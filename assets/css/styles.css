@@ -1,5 +1,5 @@
 body {
-    background-color: hsl(265, 100%, 98%);
+    background-color: #f9f5ff;
     color: #480355;
     font-family: "inter", sans-serif;
 }
@@ -28,7 +28,7 @@ h1, h2, nav {
 #topBtn:hover, #btn:hover,
 .btns button:hover,
 .save button:hover {
-    background-color: rgba(72, 3, 85, 0.7);
+    background-color: #480355b3;
 }
 
 header {
