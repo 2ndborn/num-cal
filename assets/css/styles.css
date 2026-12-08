@@ -54,7 +54,8 @@ nav ul {
     margin: 0;
 }
 
-nav li, #menu li {
+nav li, #menu li,
+.core-list li {
     list-style: none;
 }
 
@@ -90,7 +91,7 @@ nav a {
     color: #480355;
 }
 
-#menu li {
+#menu li, .core-list li {
     margin-bottom: 10px;
 }
 
@@ -356,12 +357,14 @@ table td:nth-child(2) {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(83px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 2px;
 }
 
 .grid div {
-    border: #480355 solid 1px;
+    text-align: center;
+    border: #9a869e solid 1px;
+    padding: 0.25rem;
 }
 
 .core {
@@ -471,4 +474,19 @@ table td:nth-child(2) {
     color: #fff;
     padding: 0.75rem 1rem;
     cursor: pointer;
+}
+
+.about-sections {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-content {
+    width: min(750px, 85vw);
+}
+
+.about-sections:nth-last-of-type(2) p {
+    margin-bottom: 2rem;
 }

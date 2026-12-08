@@ -7,6 +7,7 @@ import { mature } from "../data/mature.js";
 import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
+import { initMobileMenu } from "../ui/mobileMenu.js";
 import { formatNumbers } from "../utils/formatters.js";
 const { jsPDF } = window.jspdf;
 
@@ -34,6 +35,7 @@ const hr = [... document.querySelectorAll(".hr")];
 const hamBtn = document.getElementById("ham-bars");
 const screen = window.matchMedia("(max-width: 769px)");
 const save = document.getElementById("save");
+const menu = document.getElementById("menu");
 const table = document.getElementById("tables");
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -484,12 +486,7 @@ window.addEventListener("scroll", () => {
     topBtn.classList.toggle("show", window.scrollY > 10)
 });
 
-hamBtn.addEventListener("click", () => {
-    const menu = document.getElementById("menu");
-    hamBtn.classList.toggle("active")    
-    menu.classList.toggle("toggle");
-        console.log("clicked")
-})
+initMobileMenu(hamBtn, menu);
 
 const media = () => {
     // resets the menu state when returning to desktop
