@@ -354,6 +354,16 @@ table td:nth-child(2) {
     box-shadow: 0px 2px 8px hsl(265, 100%, 76%);
 }
 
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(83px, 1fr));
+    gap: 10px;
+}
+
+.grid div {
+    border: #480355 solid 1px;
+}
+
 .core {
     min-height: 400px;
 }

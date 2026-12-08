@@ -7,6 +7,7 @@ import { mature } from "../data/mature.js";
 import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
+import { formatNumbers } from "../utils/formatters.js";
 const { jsPDF } = window.jspdf;
 
 const day = document.getElementById("day");
@@ -34,7 +35,6 @@ const hamBtn = document.getElementById("ham-bars");
 const screen = window.matchMedia("(max-width: 769px)");
 const save = document.getElementById("save");
 const table = document.getElementById("tables");
-
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -115,7 +115,7 @@ const destiny = (input) => {
     const find = input.map(arr => alphabet.find(a => a.name === arr));
     // Maps through the object to find letters that match letters in arr
     console.log("value:", find)
-    const mp = find.map(f => f.number)
+    const mp = find.map(f => f.num)
     // Maps those objects to create an array with number values
     console.log("map:", mp)
     const total = mp.reduce((acc, num) => acc + num, 0)
@@ -124,7 +124,7 @@ const destiny = (input) => {
 
 const soulUrge = (input) => {
     const vowels = input.map(arr => alphabet.find(a => a.name === arr))
-    .filter(obj => obj && obj.vowel).map(v => v.number);
+    .filter(obj => obj && obj.vowel).map(v => v.num);
     console.log("urge:", vowels)
     const total = vowels.reduce((a, b) => a + b, 0);
     return total
@@ -132,7 +132,7 @@ const soulUrge = (input) => {
 
 const personality = (input) => {
     const consonants = input.map(arr => alphabet.find(a => a.name === arr))
-    .filter(obj => obj && !obj.vowel).map(v => v.number);
+    .filter(obj => obj && !obj.vowel).map(v => v.num);
     console.log("personality:", consonants)
     const total = consonants.reduce((a, b) => a + b, 0);
     console.log("num:", total)
@@ -241,11 +241,6 @@ const getResults = (data, num) => {
         data.find(item => item.num === Number(num)) || 
         data.find(item => item.reduced === reduceMinor(num))
     )
-}
-
-const formatNumbers = (result) => {
-    return result.num !== result.reduced ?  
-    `${result.num}/${result.reduced}` : `${result.reduced}`
 }
 
 const nameFormat = (names) => {
@@ -692,4 +687,4 @@ save.addEventListener("click", () => {
         pinnacles,
         challenges
     )
-})
+});
