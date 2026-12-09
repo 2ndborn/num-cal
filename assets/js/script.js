@@ -8,7 +8,7 @@ import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
-import { formatNumbers } from "../utils/formatters.js";
+import { formatNumbers, nameFormat } from "../utils/formatters.js";
 const { jsPDF } = window.jspdf;
 
 const day = document.getElementById("day");
@@ -244,14 +244,6 @@ const getResults = (data, num) => {
         data.find(item => item.reduced === reduceMinor(num))
     )
 }
-
-const nameFormat = (names) => {
-    return names.trim().split(" ")
-    .filter(Boolean).map(word =>
-        word.charAt(0).toUpperCase() +
-        word.slice(1).toLowerCase()
-    ).join(" ")
-} 
 
 const renderHeader = (name, lp, age) => `
     <h3>Name: ${nameFormat(name.value)}</h3>
