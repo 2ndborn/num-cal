@@ -8,7 +8,9 @@ import { personNum } from "../data/personNum.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 import { soulResults } from "../data/soulUrge.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
+import { age, getSuffix } from "../utils/dateHelpers.js";
 import { formatNumbers, nameFormat } from "../utils/formatters.js";
+import { cleanText, ensurePageSpace, getBlockHeight } from "../utils/pdfHelpers.js";
 const { jsPDF } = window.jspdf;
 
 const day = document.getElementById("day");
@@ -49,34 +51,6 @@ day.addEventListener("input", () => {
 mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }) // moves to year input if max length is reached.
-
-const cleanText = (text) => {
-    return text
-    .replace(/\s+/g, " ").trim()
-}
-
-const age = () => {
-    const today = new Date();
-    
-    let age = today.getFullYear() - Number(year.value);
-
-    const birthdayPassed = 
-        today.getMonth() + 1 > Number(mon.value) ||
-        // If the month has passed then 1st condition is true
-        (
-            today.getMonth() + 1 === Number(mon.value) &&
-            today.getDate() >= Number(day.value)
-            // If the month is equal and the date is equal or passed 
-            // then this condition is true
-        )
-
-    if (!birthdayPassed) {
-        age--
-        // if birthday not passed reduce age.
-    }
-
-    return age
-}
 
 const lifePath = () => {
     const dayTotal = dayMonthReduce(day.value)// reduces day except 11, 22
@@ -164,23 +138,6 @@ const getMonth = (mon) => {
     "September", "October", "November", "December"] 
 
     return months[month -1]
-}
-
-const getSuffix = (day) => {
-    day = Number(day)
-    const first = [1, 21, 31];
-    const second = [2, 22];
-    const third = [3, 23];
-
-    if (first.includes(day)) {
-        return "st"
-    } else if (second.includes(day)) {
-        return "nd"
-    } else if (third.includes(day)) {
-        return "rd"
-    } else {
-        return "th"
-    }
 }
 
 const pinnacleNumber = (day, mon, year) => {
@@ -490,26 +447,7 @@ const media = () => {
 
 screen.addEventListener("change", media);
 
-const ensurePageSpace = (doc, y, heightNeeded) => {
-    // Find the height of the pdf document.
-    const pageHeight = doc.internal.pageSize.height;
-    console.log({
-        y, heightNeeded,
-        limit: pageHeight - 20,
-        total: y + heightNeeded
-    })
 
-    if(y + heightNeeded > pageHeight - 20) {
-        console.log("New Page")
-        doc.addPage();
-        return 20
-    }
-    return y
-}
-
-const getBlockHeight = (text) => {
-    return 8 + (text.length * 5) + 10;
-}
 
 const createPDF = (
     name,
