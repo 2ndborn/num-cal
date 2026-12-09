@@ -82,7 +82,6 @@ nav a:hover {
     display: none;
     justify-content: center;
     align-items: center;
-    font-size: 1.1rem;
     text-decoration: none;
     background-color: #fff;
     font-family: "EB Garamond", sans-serif;
@@ -94,7 +93,7 @@ nav a:hover {
 
 #menu a {
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: 2rem;
     color: #480355;
 }
 
@@ -104,7 +103,7 @@ nav a:hover {
 
 #menu a.active-page {
     color: #9d59aa;
-    font-size: 1.2rem;
+    font-size: 1.7rem;
 }
 
 #menu li, .core-list li {
@@ -141,10 +140,6 @@ nav a:hover {
     margin: 5px 0;
     border-radius: 10px;
     transition: 0.7s;
-}
-
-#ham-bars:hover {
-    background-color: #9d59aa;
 }
 
 #ham-bars.active span:nth-child(1) {
