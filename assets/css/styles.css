@@ -488,6 +488,11 @@ table td:nth-child(2) {
     width: min(750px, 85vw);
 }
 
-.about-sections:nth-last-of-type(2) p {
-    margin-bottom: 2rem;
+.header {
+    width: min(750px, 85vw);
+    text-align: left;
 }
+
+/* .systems {
+    margin-bottom: 2rem;
+} */
