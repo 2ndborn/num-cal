@@ -493,6 +493,15 @@ table td:nth-child(2) {
     text-align: left;
 }
 
+.header hr {
+    border: 1px solid rgba(132, 78, 143, 0.3);
+}
+
+.header h1 {
+    margin-bottom: 30px;
+}
+
+
 /* .systems {
     margin-bottom: 2rem;
 } */
