@@ -2,8 +2,6 @@ import { alphabet } from "../data/alphabet.js";
 import { challengeData } from "../data/challengeData.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 
-const nameInput = document.getElementById("name-input");
-
 export const reduceMinor = (n) => {
     n = Number(n); 
     
@@ -39,15 +37,15 @@ export const getResults = (data, num) => {
     )
 }
 
-export const lifePath = () => {
-    const dayTotal = dayMonthReduce(day.value)// reduces day except 11, 22
-    const dayTot = Array.from(day.value, Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
-    const monthTotal = dayMonthReduce(mon.value); // reduces month except 11, 22
-    const yearTotal = Array.from(year.value, Number).reduce((acc, num) => acc + num, 0);
-    const years = reduceMajor(year.value)
+export const lifePath = (day, month, year) => {
+    const dayTotal = dayMonthReduce(day)// reduces day except 11, 22
+    const dayTot = Array.from(day, Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
+    const monthTotal = dayMonthReduce(month); // reduces month except 11, 22
+    const yearTotal = Array.from(year, Number).reduce((acc, num) => acc + num, 0);
+    const years = reduceMajor(year)
     const total = dayTotal + monthTotal + yearTotal;
         return {
-        dayMajor: Number(day.value), 
+        dayMajor: Number(day), 
         dayMinor: dayTot, 
         major: total, 
         minor: reduceMinor(total),
@@ -57,8 +55,8 @@ export const lifePath = () => {
     }
 }
 
-export const nameNumbers = () => {
-    const spaces = nameInput.value.trim().toLowerCase().replace(/\s+/g, "")
+export const nameNumbers = (name) => {
+    const spaces = name.trim().toLowerCase().replace(/\s+/g, "")
     const array = Array.from(spaces); // changes input to ["a","b"]
     console.log("array:", array)
     const total = destiny(array);

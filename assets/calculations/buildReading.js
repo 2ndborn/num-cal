@@ -37,11 +37,11 @@ export const getChallengeResults = (challenge, lp) => [
     { title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward" }
 ];
 
-export const buildReading = () => {
-    const lp = lifePath();
+export const buildReading = (name, day, month, year) => {
+    const lp = lifePath(day, month, year);
     const dob = `${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}`
     console.log("DOB:", dob)
-    const dn = nameNumbers();
+    const dn = nameNumbers(name);
     const mat = maturityNumber(lp, dn);
     const life = getResults(lifePathNum, lp.major)
     const birthDate = getResults(birthDay, lp.dayMajor)

@@ -132,7 +132,10 @@ const summaryRender = (results) => {
 };
 
 const allResults = () => {
-    const reading = buildReading();
+    const reading = buildReading(
+        nameInput.value, day.value,
+        mon.value, year.value
+    );
     
     const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
@@ -214,7 +217,9 @@ const media = () => {
 screen.addEventListener("change", media);
 
 save.addEventListener("click", () => {
-    const reading = buildReading();
+    const reading = buildReading(
+        nameInput.value, day.value, 
+        mon.value, year.value);
     
     const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
