@@ -28,7 +28,8 @@ h1, h2, nav {
 
 #topBtn:hover, #btn:hover,
 .btns button:hover,
-.save button:hover {
+.save button:hover,
+.contact-btn:hover {
     background-color: #480355b3;
 }
 
@@ -61,7 +62,7 @@ nav li, #menu li,
 }
 
 nav a {
-    margin-left: 10px;
+    margin-left: 20px;
     text-decoration: none;
     color: #480355;
     font-size: 1.5rem;
@@ -493,7 +494,8 @@ table td:nth-child(2) {
     align-items: center;
 }
 
-.save button {
+.save button,
+.contact-btn {
     font-weight: 600;
     border: none;
     border-radius: 10px;
@@ -503,11 +505,20 @@ table td:nth-child(2) {
     cursor: pointer;
 }
 
-.about-sections {
+.contact-btn i {
+    margin-right: 5px;
+}
+
+.about-sections,
+.contact-sections {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.contact-sections {
+    height: 30vh;
 }
 
 .about-content {
@@ -527,7 +538,14 @@ table td:nth-child(2) {
     margin-bottom: 30px;
 }
 
+.contact-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: min(750px, 85vw);
+}
 
-/* .systems {
-    margin-bottom: 2rem;
-} */
+.contact-content:nth-of-type(2) {
+    margin-top: 30px;
+}
