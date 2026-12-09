@@ -64,6 +64,7 @@ nav a {
     text-decoration: none;
     color: #480355;
     font-size: 1.25rem;
+    font-weight: 400;
 }
 
 #menu {
@@ -89,6 +90,11 @@ nav a {
     text-decoration: none;
     font-size: 1.5rem;
     color: #480355;
+}
+
+#menu a.active-page {
+    color: #9d59aa;
+    font-size: 1.2rem;
 }
 
 #menu li, .core-list li {
@@ -147,6 +153,10 @@ nav a {
     #ham, #menu {
         display: flex;
     }
+}
+
+.active-page {
+    color: #9d59aa;
 }
 
 #topBtn.show {
