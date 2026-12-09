@@ -64,8 +64,12 @@ nav a {
     margin-left: 10px;
     text-decoration: none;
     color: #480355;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 400;
+}
+
+nav a:hover {
+    color: #9d59aa;
 }
 
 #menu {
@@ -91,6 +95,10 @@ nav a {
     text-decoration: none;
     font-size: 1.5rem;
     color: #480355;
+}
+
+#menu a:hover {
+    color: #9d59aa;
 }
 
 #menu a.active-page {
@@ -134,6 +142,10 @@ nav a {
     transition: 0.7s;
 }
 
+#ham-bars:hover {
+    background-color: #9d59aa;
+}
+
 #ham-bars.active span:nth-child(1) {
     transform: rotate(405deg) translate(8px, 5px);
 }
@@ -158,6 +170,7 @@ nav a {
 
 .active-page {
     color: #9d59aa;
+    font-size: 1.48rem;
 }
 
 #topBtn.show {
