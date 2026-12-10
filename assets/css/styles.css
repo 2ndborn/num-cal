@@ -489,8 +489,18 @@ table td:nth-child(2) {
     align-items: center;
 }
 
-.save button,
+.save button {
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background-color: #480355;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+}
+
 .contact-btn {
+    width: min(300px, 100%);
     font-weight: 600;
     border: none;
     border-radius: 10px;
@@ -516,7 +526,8 @@ table td:nth-child(2) {
     height: 30vh;
 }
 
-.about-content {
+.about-content,
+.disclaimer-content {
     width: min(750px, 85vw);
 }
 
@@ -542,5 +553,18 @@ table td:nth-child(2) {
 }
 
 .contact-content:nth-of-type(2) {
+    justify-content: space-evenly;
     margin-top: 30px;
+}
+@media (max-width: 500px) {
+    .header {
+        text-align: center;
+    }
+
+    .contact-content:nth-of-type(2) {
+        flex-direction: column;    }
+
+    .contact-btn {
+        margin-bottom: 10px;
+    }
 }
