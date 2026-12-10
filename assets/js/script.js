@@ -3,7 +3,7 @@ import { createPDF } from "../pdf/pdfGenerator.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { revealBtn, scrollToTop } from "../ui/scrollBtn.js";
-import { age, getSuffix } from "../utils/dateHelpers.js";
+import { age, getSuffix, yearToDate } from "../utils/dateHelpers.js";
 import { formatNumbers, nameFormat } from "../utils/formatters.js";
 
 const day = document.getElementById("day");
@@ -32,6 +32,7 @@ const screen = window.matchMedia("(max-width: 769px)");
 const save = document.getElementById("save");
 const menu = document.getElementById("menu");
 const table = document.getElementById("tables");
+const est = document.getElementById("est");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -203,6 +204,7 @@ inputs.forEach(input => {
 
 revealBtn(topBtn);
 scrollToTop(topBtn);
+est.innerHTML = yearToDate()
 
 initMobileMenu(hamBtn, menu);
 

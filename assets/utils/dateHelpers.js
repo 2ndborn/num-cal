@@ -47,3 +47,9 @@ export const getSuffix = (day) => {
         return "th"
     }
 }
+
+export const yearToDate = () => {
+    const current = new Date();
+    const year = current.getFullYear();
+    return year;
+}
