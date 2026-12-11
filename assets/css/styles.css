@@ -164,6 +164,12 @@ nav a:hover {
     #ham, #menu {
         display: flex;
     }
+    
+    .title {
+        text-align: center;
+        padding: 2rem 0;
+        margin: 50px 0;
+    }
 }
 
 .active-page {
@@ -192,10 +198,9 @@ nav a:hover {
 }
 
 .home-container {
-    min-height: 100vh;
+    min-height: 95vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 }
 
@@ -525,6 +530,10 @@ nav a:hover {
     align-items: center;
 }
 
+.last-section {
+    margin-bottom: 35px;
+}
+
 .contact-sections {
     height: 30vh;
 }
@@ -548,7 +557,9 @@ nav a:hover {
 }
 
 footer {
-    border: red solid 1px;
+    background-color: #E7D6FF;
+    box-shadow: 0px 2px 4px hsl(265, 100%, 76%);
+    border-radius: 10px;
     padding: 2rem 1rem;
 }
 
@@ -558,7 +569,7 @@ footer {
 
 .footer-one div {
     width: 90%;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 30px auto;
 }
 
 .footer-table {
@@ -571,6 +582,7 @@ footer {
 
 .footer-two {
     width: min(600px, 85vw);
+    font-size: 0.75rem;
     text-align: center;
     margin: auto;
 }
@@ -602,5 +614,11 @@ footer {
 
     .footer-one {
         flex-direction: column;
+    }
+}
+
+@media (max-height: 500px) {
+    .calculator {
+        margin-bottom: 35px;
     }
 }
