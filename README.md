@@ -166,7 +166,7 @@ This improvement significantly enhances the readability and professional appeara
 
 ## TESTING
 
-Please click [here]() to view application testing.
+Please click [here](TESTING.md) to view application testing.
 
 ## LOCAL DEVELOPMENT
 

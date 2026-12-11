@@ -23,7 +23,10 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
             <div id="ham">
-                <button id="ham-bars">
+                <button 
+                    id="ham-bars"
+                    aria-label="Open navigation menu"
+                >
                     <span></span>
                     <span></span>
                     <span></span>
@@ -39,7 +42,9 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </div>
-    <button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
+    <button id="topBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <div class="home-container">
         <div class="title header">
@@ -126,7 +131,15 @@
                         <td>07900 121 454</td>
                     </tr>
                     <tr>
-                        <td><i class="fa-brands fa-github"></i></td>
+                        <td>
+                            <a 
+                            href="https://github.com/2ndborn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Visit my GitHub profile"
+                            ></a>
+                            <i class="fa-brands fa-github"></i>
+                        </td>
                         <td>github/2ndborn</td>
                     </tr>
                 </table>

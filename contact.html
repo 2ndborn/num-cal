@@ -23,7 +23,10 @@
                 <li><a href="contact.html" class="active-page">Contact</a></li>
             </ul>
             <div id="ham">
-                <button id="ham-bars">
+                <button 
+                    id="ham-bars"
+                    aria-label="Open navigation menu"
+                >
                     <span></span>
                     <span></span>
                     <span></span>
@@ -39,7 +42,9 @@
             <li><a href="contact.html" class="active-page">Contact</a></li>
         </ul>
     </div>
-    <button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
+    <button id="topBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <div class="home-container">
         <div class="title header">
@@ -54,12 +59,23 @@
                 </h2>
             </div>
             <div class="contact-content">
-                <button class="contact-btn">
-                    <i class="fa-solid fa-envelope"></i>Email
-                </button>
-                <button class="contact-btn">
-                    <i class="fa-brands fa-whatsapp"></i>Whatsapp
-                </button>
+                <a
+                 class="contact-btn"
+                 href="mailto:mfrancisr@hotmail.com?subject=Enquiry&body=Hi"
+                 target="_blank"
+                 aria-label="Contact me via Email"
+                >
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>Email
+                </a>
+                <a 
+                    class="contact-btn"
+                    href="https://wa.me/447958774171?text=Hi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="chat via Whatsapp"
+                >
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Whatsapp
+                </a>
             </div>
         </section>
     </div>
@@ -86,7 +102,15 @@
                         <td>07900 121 454</td>
                     </tr>
                     <tr>
-                        <td><i class="fa-brands fa-github"></i></td>
+                        <td>
+                            <a 
+                            href="https://github.com/2ndborn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Visit my GitHub profile"
+                            ></a>
+                            <i class="fa-brands fa-github"></i>
+                        </td>
                         <td>github/2ndborn</td>
                     </tr>
                 </table>
