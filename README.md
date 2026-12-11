@@ -44,6 +44,8 @@ As a returning user, I want the option to purchase more detailed readings and pe
 |Lavender Mist - #e8e8e8|-|-|-|✅|
 |White - #FFF|✅|-|-|-|
 
+![Colour scheme](./readme_assets/images/num_cal_colors.webp)
+
 ### `Fonts`
 ||h1, h2, nav|Body|
 |-|-|-|
