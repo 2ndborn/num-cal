@@ -52,9 +52,9 @@ As a returning user, I want the option to purchase more detailed readings and pe
 
 ## Wireframes
 
-| Home | About me | Portfolio |
-|---|---|---|
-|![Home](./docs/assets/home.webp)|![About](./docs/assets/about.webp)|![Portfolio](./docs/assets/portfolio.webp)|
+| Home | About | Disclaimer | Contact |
+|---|---|---| --- |
+|![Home](./readme_assets/images/num_home_wf.webp)|![About](./readme_assets/images/num_about_wf.webp)|![Disclaimer](./readme_assets/images/num_disc_wf.webp)|![Contact](./readme_assets/images/num_contact_wf.webp)|
 
 ## Technologies
 
