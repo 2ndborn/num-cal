@@ -197,6 +197,10 @@ nav a:hover {
     color: hsl(265, 100%, 75%);
 }
 
+.title span {
+    color: rgba(72, 3, 85, 0.7);
+}
+
 .home-container {
     min-height: 95vh;
     display: flex;
