@@ -25,11 +25,11 @@ Visit the deployed site: https://2ndborn.github.io/amelia-quiz/
 
 [W3C](https://validator.w3.org/) was used to validate the HTML on all pages of the website. It was also used to validate the CSS.
 
-* [index.html](images)
-* [about.html]()
-* [disclaimer.html]()
-* [contact.html]()
-* [styles.css]()
+* [index.html](./readme_assets/images/numcal_home_valid.webp)
+* [about.html](./readme_assets/images/numcal_about_valid.webp)
+* [disclaimer.html](./readme_assets/images/numcal_disclaimer_valid.webp)
+* [contact.html](./readme_assets/images/numcal_contact_valid.webp)
+* [styles.css](./readme_assets/images/jigsaw.w3.org_css-validator_validator(Surface%20Pro%2010).webp)
 - - -
 ### **Performance & Accessibility Testing**
 
