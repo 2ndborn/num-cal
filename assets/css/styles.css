@@ -632,7 +632,7 @@ footer {
 }
 
 @media (max-height: 500px) {
-    .calculator {
+    .calculator, .last-section {
         margin-bottom: 35px;
     }
 }

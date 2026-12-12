@@ -50,7 +50,7 @@ This project was evaluated using **Google Lighthouse** to ensure strong performa
 | :--- | :--- | :--- |
 | I want to enter my name and date of birth, so that I can generate a numerology reading.| The user enters their name and date of birth, then selects the Calculate button to generate a personalised numerology reading. | [Full Report](./readme_assets/images/full_report.webp) |
 | I want to be able to view my results with a description of what it means, so I can study them.| The generated reading displays a summary table together with detailed interpretations of the user's Core, Pinnacle, and Challenge Numbers. | see above |
-| I want to be able to download a copy of my results, so I can   study and refer back to at my convenience.| Selecting the Save button downloads a PDF copy of the generated reading. | ![Report.pdf](./readme_assets/images/John%20Smith-numerology-report-pdf.pdf) |
+| I want to be able to download a copy of my results, so I can   study and refer back to at my convenience.| Selecting the Save button downloads a PDF copy of the generated reading. | [Report.pdf](./readme_assets/images/John%20Smith-numerology-report-pdf.pdf) |
 
 `About`
 
