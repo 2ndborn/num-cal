@@ -216,100 +216,100 @@ nav a:hover {
     background-color: #E7D6FF;
 }
 
-.dob, .names {
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
-    min-width: 250px;
-    margin-bottom: 20px;
-}
+    .dob, .names {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        min-width: 250px;
+        margin-bottom: 20px;
+    }
 
-.dob div,
-.names {
-    position: relative;
-}
+    .dob div,
+    .names {
+        position: relative;
+    }
 
-.dob input {
-    width: 50px;
-    height: 50px;
-    font-size: 16px;
-    color: #480355;
-    text-align: center;
-    border-radius: 10px;
-    border: none;
-    outline: none;
-}
+    .dob input {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+        color: #480355;
+        text-align: center;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+    }
 
-.year input {
-    width: 60px;
-    border-radius: 10px;
-}
+    .year input {
+        width: 60px;
+        border-radius: 10px;
+    }
 
-.dob label {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    color: gray;
-    transform: translate(-50%, -50%);
-    transition: 0.5s;
-    pointer-events: none;
-}
+    .dob label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: gray;
+        transform: translate(-50%, -50%);
+        transition: 0.5s;
+        pointer-events: none;
+    }
 
-.dob input:focus + label,
-.dob input:valid + label {
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 9px;
-    font-weight: 600;
-    padding: 2px 4px;
-    color: #fff;
-    background-color: #480355;
-    border: #480355 solid 1px;
-    border-radius: 5px;
-}
+    .dob input:focus + label,
+    .dob input:valid + label {
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 9px;
+        font-weight: 600;
+        padding: 2px 4px;
+        color: #fff;
+        background-color: #480355;
+        border: #480355 solid 1px;
+        border-radius: 5px;
+    }
 
-.names input {
-    width: 100%;
-    height: 50px;
-    font-size: 16px;
-    color: #480355;
-    padding-left: 5px;
-    border-radius: 10px;
-    border: none;
-}
+    .names input {
+        width: 100%;
+        height: 50px;
+        font-size: 16px;
+        color: #480355;
+        padding-left: 5px;
+        border-radius: 10px;
+        border: none;
+    }
 
-.names input:focus {
-    outline: #480355 solid 2px;
-}
+    .names input:focus {
+        outline: #480355 solid 2px;
+    }
 
-.names label {
-    position: absolute;
-    top: 50%;
-    left: 10px;
-    color: gray;
-    transform: translateY(-50%);
-    transition: 0.5s;
-    pointer-events: none;
-}
+    .names label {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        color: gray;
+        transform: translateY(-50%);
+        transition: 0.5s;
+        pointer-events: none;
+    }
 
-.names input:focus + label,
-.names input:valid + label {
-    top: 0px;
-    left: 10px;
-    font-size: 9px;
-    font-weight: 600;
-    padding: 2px 4px;
-    color: #fff;
-    background-color: #480355;
-    border: #480355 solid 1px;
-    border-radius: 5px;
-}
+    .names input:focus + label,
+    .names input:valid + label {
+        top: 0px;
+        left: 10px;
+        font-size: 9px;
+        font-weight: 600;
+        padding: 2px 4px;
+        color: #fff;
+        background-color: #480355;
+        border: #480355 solid 1px;
+        border-radius: 5px;
+    }
 
-.dob input:focus {
-    text-align: center;
-    outline: #480355 solid 2px;
-}
+    .dob input:focus {
+        text-align: center;
+        outline: #480355 solid 2px;
+    }
 
 #btn {
     width: 100%;
@@ -574,6 +574,11 @@ footer {
 .footer-one div {
     width: 90%;
     margin: 0 auto 30px auto;
+}
+
+.footer-one p:not(:nth-last-of-type(3)) {
+    font-weight: 600;
+    font-size: 1.1rem;
 }
 
 .footer-table {

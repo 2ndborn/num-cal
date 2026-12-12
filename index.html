@@ -54,20 +54,20 @@
         <div class="calculator">
             <div class="names">
                 <input type="text" id="name-input" required>
-                <label for="">Full Name</label>
+                <label for="name-input">Full Name</label>
             </div>
             <div class="dob">
                 <div class="day">
                     <input type="text" id="day" inputmode="numeric" maxlength="2" required>
-                    <label for="">DD</label>
+                    <label for="day">DD</label>
                 </div>
                 <div class="month">
                     <input type="text" id="mon" inputmode="numeric" maxlength="2" required>
-                    <label for="">MM</label>
+                    <label for="mon">MM</label>
                 </div>
                 <div class="year">
                     <input type="text" id="year" inputmode="numeric" maxlength="4" required>
-                    <label for="">YYYY</label>
+                    <label for="year">YYYY</label>
                 </div>
             </div>
             <button id="btn" disabled>Calculate</button>
@@ -124,15 +124,15 @@
             <button id="challenge-nxt"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </section>
-    <section class="save-section results-section">
+    <div class="save-section results-section">
         <div class="save">
             <button id="save">Save my results</button>
         </div>
-    </section>
+    </div>
     <footer>
         <div class="footer-one">
             <div>
-                <h4>Menu</h4>
+                <p>Menu</p>
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -141,7 +141,7 @@
                 </ul>
             </div>
             <div>
-                <h4>Contact</h4>
+                <p>Contact</p>
                 <table class="footer-table">
                     <tr>
                         <td><i class="fa-solid fa-envelope"></i></td>
@@ -168,7 +168,7 @@
         </div>
         <div class="footer-two">
             <p>
-                &copy <span id="est"></span> Numerology Calculator. All rights reversed
+                &copy; <span id="est"></span> Numerology Calculator. All rights reversed
                 Numerology is for entertainment and self-exploration purposes only. Not
                 professional advice.
             </p>
