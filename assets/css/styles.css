@@ -323,6 +323,11 @@ nav a:hover {
     cursor: pointer;
 }
 
+#btn:disabled {
+    background-color: #480355b3;
+    cursor: not-allowed;
+}
+
 .summary-table {
     padding: 1.5rem;
     min-width: 300px;

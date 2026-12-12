@@ -187,7 +187,7 @@ Please click [here](TESTING.md) to view application testing.
 </div>
 
 ## Deployment
-1. Go to the project repository [GitHub - 2ndborn/num-cal · GitHub](https://github.com/2ndborn/num-cal)
+1. Go to the project repository [GitHub - 2ndborn/num-cal · GitHub](https://2ndborn.github.io/num-cal/)
 2. Go to settings, located at the top.
 3. Go to pages, located on the left under **Code and automation.**
 4. Under **Branch** switch from **None** to **Main**, then save.
