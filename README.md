@@ -1,4 +1,6 @@
 # Numerology Calculator
+![Am I Responsive](./readme_assets/images/responsive.webp)
+
 ## Missions Statement
 A numerology application that generates personalized readings based on a user's name and date of birth, providing detailed interpretations and downloadable reports.
 ## User Stories

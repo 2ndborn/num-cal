@@ -1,6 +1,8 @@
 # Num-Cal Testing
 Visit the deployed site: https://2ndborn.github.io/num-cal/
 
+![Am I Responsive](./readme_assets/images/responsive.webp)
+
 ---
 
 ## CONTENTS
@@ -74,7 +76,7 @@ This project was evaluated using **Google Lighthouse** to ensure strong performa
 
 | Goal | How is this achieved | Evidence |
 | --- | --- | --- |
-|I want the application to be responsive on mobile, tablet, and desktop devices so that I can use it comfortably on any screen size.|The layout adapts to mobile, tablet, and desktop screen sizes using responsive CSS layouts and media queries.|![Image of various picture]()|
+|I want the application to be responsive on mobile, tablet, and desktop devices so that I can use it comfortably on any screen size.|The layout adapts to mobile, tablet, and desktop screen sizes using responsive CSS layouts and media queries.|[Image of various picture](./readme_assets/images/responsive.webp)|
 |I want the calculate button to remain usable until the user has entered their name and date of birth.|The Calculate button remains disabled until the user enters a name and a valid date of birth.|image of the home page|
 
 - - -
