@@ -79,7 +79,7 @@ https://youtu.be/gdrijbq9oUA?si=WZFYZ2QcLRpcl6yI
 * [Min-Max-Value Interpolation](https://min-max-calculator.9elements.com/?16,24,320,1200)
 * [The W3C Markup Validation Service](https://validator.w3.org/)
 * [JSHint, a JavaScript Code Quality Tool](https://jshint.com/)
-* [gh-pages - npm](https://www.npmjs.com/package/gh-pages)
+* [Jest-dom - Testing library](https://www.npmjs.com/package/@testing-library/jest-dom)
 
 ## Fixed bugs
 ### Fixed ES Module Loading Issue

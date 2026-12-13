@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/2ndborn/num-cal#readme",
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
     "live-server": "^1.2.2"
   },
   "dependencies": {
