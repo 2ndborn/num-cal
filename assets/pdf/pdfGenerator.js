@@ -18,7 +18,7 @@ export const createPDF = (
     doc.setFont("helvetica", "bold");
     doc.text("Numerology Reading", 20, y);
 
-    y += 15
+    y += 15;
 
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
@@ -34,7 +34,7 @@ export const createPDF = (
     doc.setFont("helvetica", "normal");
     doc.text(`${dob}`, 50, y);
 
-    y += 10
+    y += 10;
 
     doc.setFont("helvetica", "bold");
     doc.text(`Age:`, 20, y);    
@@ -47,7 +47,7 @@ export const createPDF = (
     doc.setFont("helvetica", "bold");
     doc.text("Core Numbers", 20, y);
 
-    y += 10
+    y += 10;
 
     cores.forEach(core => {
         doc.setFont("helvetica", "bold");
@@ -60,10 +60,10 @@ export const createPDF = (
         const text = doc.splitTextToSize(`${cleanText(core.data.content)}`, 170);
 
         const blockHeight = getBlockHeight(text);
-        console.log("Block height:", blockHeight)
+        console.log("Block height:", blockHeight);
 
         y = ensurePageSpace(doc, y, blockHeight);
-        console.log("Current y:", y)
+        console.log("Current y:", y);
 
         doc.text(heading, 20, y);
         doc.text(`${formatNumbers(core.data)}`, 25 + width, y);
@@ -92,7 +92,7 @@ export const createPDF = (
 
         const heading = `${pin.title} - ${formatNumbers(pin.data)}:`;
         const width = doc.getTextWidth(heading);
-        console.log("Width:", width)
+        console.log("Width:", width);
 
         // Measures the length of the text and splits them into arrays
         const text = doc.splitTextToSize(`${cleanText(pin.data.content)}`, 170);
@@ -101,7 +101,7 @@ export const createPDF = (
         y = ensurePageSpace(doc, y, blockHeight);
         
         doc.text(heading, 20, y);
-        doc.setFont("helvetica", "bolditalic")
+        doc.setFont("helvetica", "bolditalic");
         doc.text(`(Age: ${pin.start} - ${pin.end})`, 25 + width, y);
 
         y += 8;
@@ -121,7 +121,7 @@ export const createPDF = (
     doc.setFont("helvetica", "bold");
     doc.text("Challenge Numbers", 20, y);
     
-    y += 15
+    y += 15;
 
     challenges.forEach(chall => {
         doc.setFont("helvetica", "bold");
@@ -137,7 +137,7 @@ export const createPDF = (
         y = ensurePageSpace(doc, y, blockHeight);
         
         doc.text(heading, 20, y);
-        doc.setFont("helvetica", "bolditalic")
+        doc.setFont("helvetica", "bolditalic");
         doc.text(`(Age: ${chall.start} - ${chall.end})`, 25 + width, y);
 
         y += 8;
@@ -149,5 +149,5 @@ export const createPDF = (
         y += text.length * 5 + 10;
     });
 
-    doc.save(`${name}-numerology-report-pdf`)
+    doc.save(`${name}-numerology-report-pdf`);
 };

@@ -3,7 +3,7 @@ import { createPDF } from "../pdf/pdfGenerator.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { revealBtn, scrollToTop } from "../ui/scrollBtn.js";
-import { age, getSuffix, yearToDate } from "../utils/dateHelpers.js";
+import { age, yearToDate } from "../utils/dateHelpers.js";
 import { formatNumbers, nameFormat } from "../utils/formatters.js";
 
 const day = document.getElementById("day");
@@ -28,7 +28,7 @@ const pinDot = document.getElementById("pin-dot");
 const chalDot = document.getElementById("chal-dot");
 const hr = [... document.querySelectorAll(".hr")];
 const hamBtn = document.getElementById("ham-bars");
-const screen = window.matchMedia("(max-width: 769px)");
+const mediaQuery = window.matchMedia("(max-width: 769px)");
 const save = document.getElementById("save");
 const menu = document.getElementById("menu");
 const table = document.getElementById("tables");
@@ -36,27 +36,21 @@ const est = document.getElementById("est");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
-})
+});
 
 day.addEventListener("input", () => {
     if (day.value.length === day.maxLength) mon.focus();
-}) // moves to month input if max length is reached
+}); // moves to month input if max length is reached
 
 mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
-}) // moves to year input if max length is reached.
+}); // moves to year input if max length is reached.
 
 const getTypeLabel = (type) => {
     if (type === "master") return "(Master Number)";
     if (type === "karmic") return "(Karmic Debt)";
     return "";
 };  
-
-const renderHeader = (name, lp, age) => `
-    <h3>Name: ${nameFormat(name.value)}</h3>
-    <h3>DoB: ${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}</h3>
-    <h3>Age: ${age} years old</h3>
-`
 
 const renderCoreCard = (result) => `
     <div class="card-header">
@@ -77,7 +71,7 @@ const renderCoreCard = (result) => `
         <h4>Description:</h4>
         <p>${result.data.content}</p>
     </div>
-    `
+    `;
 
 const renderPinnacle = (slide) => `
     <div class="card-header">
@@ -138,52 +132,59 @@ const allResults = () => {
         mon.value, year.value
     );
     
-    const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
+    const cores = getCoreResults(
+        reading.life, reading.birthDate, reading.destiny, reading.soul, 
+        reading.person, reading.maturity
+    );
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
 
-    table.innerHTML = `${summaryRender(cores)}`
+    table.innerHTML = `${summaryRender(cores)}`;
     createCarousel(cards, cores, renderCoreCard, prv, nxt, coreDot);
     createCarousel(pinCards, pinnacles, renderPinnacle, pinPrv, pinNxt, pinDot);
-    createCarousel(ChallengeCards, challenges, renderChallenge, challengePrv, challengeNxt, chalDot);
-}
+    createCarousel(
+        ChallengeCards, challenges, renderChallenge, challengePrv, challengeNxt, 
+        chalDot
+    );
+};
 
 const isDateValid = (day, month, year) => {
     const date = new Date(
         Number(year), 
         Number(month) - 1, 
         Number(day)
-    )
+    );
 
     return (
         date.getFullYear() === Number(year) &&
         date.getMonth() === Number(month) - 1 &&
         date.getDate() === Number(day)
-    )
-}
+    );
+};
 
 const validForm = () => {
     const valid = isDateValid(day.value, mon.value, year.value) &&
-    nameInput.value.trim()
-    btn.disabled = !valid
-}
+    nameInput.value.trim();
+    btn .disabled = !valid;
+};
 
 inputs.forEach(input => {
-    input.addEventListener("input", validForm)
-})
+    input.addEventListener("input", validForm);
+});
 
 const showResults = () => {
     sections.forEach((section, i) => {
-        section.classList.add("visible")
+        section.classList.add("visible");
         setTimeout(() => {
-            section.classList.add("show")
-        }, i * 300)
-    })
+            section.classList.add("show");
+        }, i * 300);
+    });
+
     hr.forEach((line, i) => {
         line.classList.add("visible");
         setTimeout(() => {
-            line.classList.add("show")
-        }, i * 300)
+            line.classList.add("show");
+        }, i * 300);
     });
 
     allResults();
@@ -204,7 +205,7 @@ inputs.forEach(input => {
 
 revealBtn(topBtn);
 scrollToTop(topBtn);
-est.innerHTML = yearToDate()
+est.innerHTML = yearToDate();
 
 initMobileMenu(hamBtn, menu);
 
@@ -212,18 +213,21 @@ const media = () => {
     // resets the menu state when returning to desktop
     if (!screen.matches) {
         menu.classList.remove("toggle");
-        hamBars.classList.remove("active");
+        hamBtn.classList.remove("active");
     }
 };
 
-screen.addEventListener("change", media);
+mediaQuery.addEventListener("change", media);
 
 save.addEventListener("click", () => {
     const reading = buildReading(
         nameInput.value, day.value, 
         mon.value, year.value);
     
-    const cores = getCoreResults(reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, reading.maturity);
+    const cores = getCoreResults(
+        reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, 
+        reading.maturity
+    );
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
     const birthday = reading.dob;
@@ -234,5 +238,5 @@ save.addEventListener("click", () => {
         cores,
         pinnacles,
         challenges
-    )
+    );
 });

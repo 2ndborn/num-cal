@@ -1,6 +1,6 @@
 export const formatNumbers = (result) => {
     return result.num !== result.reduced ?  
-    `${result.num}/${result.reduced}` : `${result.reduced}`
+    `${result.num}/${result.reduced}` : `${result.reduced}`;
 };
 
 export const nameFormat = (names) => {
@@ -8,5 +8,5 @@ export const nameFormat = (names) => {
     .filter(Boolean).map(word =>
         word.charAt(0).toUpperCase() +
         word.slice(1).toLowerCase()
-    ).join(" ")
-} 
+    ).join(" ");
+};

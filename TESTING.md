@@ -33,6 +33,20 @@ Visit the deployed site: https://2ndborn.github.io/num-cal/
 * [contact.html](./readme_assets/images/numcal_contact_valid.webp)
 * [styles.css](./readme_assets/images/jigsaw.w3.org_css-validator_validator(Surface%20Pro%2010).webp)
 - - -
+### JavaScript Validator
+JSHint identified several ES6 syntax warnings relating to imports, arrow functions, template literals, and const declarations. These warnings were resolved by configuring JSHint to analyse the project using ES6+ syntax. One warning concerning a redefinition of `screen` was addressed by renaming the variable to a more specific identifier.
+* [script.js](./readme_assets/images/script.webp)
+* [about.js](./readme_assets/images/about.webp)
+* [disclaimer.js](./readme_assets/images/disclaimer.webp)
+* [contact.js](./readme_assets/images/contact.webp)
+* [pdfGenerator.js](./readme_assets/images/pdfGenerator.webp)
+* [carousel.js](./readme_assets/images/carousel.webp)
+* [mobileMenu.js](./readme_assets/images/mobileMenu.webp)
+* [scrollBtn.js](./readme_assets/images/scrollBtn.webp)
+* [dateHelpers.js](./readme_assets/images/dateHelper.webp)
+* [formatters.js](./readme_assets/images/formatters.webp)
+* [pdfHelpers.js](./readme_assets/images/pdfHelper.webp)
+---
 ### **Performance & Accessibility Testing**
 
 This project was evaluated using **Google Lighthouse** to ensure strong performance, accessibility, best practices, and SEO. The site achieved high scores across all categories, confirming that it is fast, accessible, and built following modern web standards.
@@ -76,7 +90,7 @@ This project was evaluated using **Google Lighthouse** to ensure strong performa
 
 | Goal | How is this achieved | Evidence |
 | --- | --- | --- |
-|I want the application to be responsive on mobile, tablet, and desktop devices so that I can use it comfortably on any screen size.|The layout adapts to mobile, tablet, and desktop screen sizes using responsive CSS layouts and media queries.|[Image of various picture](./readme_assets/images/responsive.webp)|
+|I want the application to be responsive on mobile, tablet, and desktop devices so that I can use it comfortably on any screen size.|The layout adapts to mobile, tablet, and desktop screen sizes using responsive CSS layouts and media queries.|[Am I Responsive](./readme_assets/images/responsive.webp)|
 |I want the calculate button to remain usable until the user has entered their name and date of birth.|The Calculate button remains disabled until the user enters a name and a valid date of birth.|image of the home page|
 
 - - -

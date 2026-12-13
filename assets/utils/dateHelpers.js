@@ -1,14 +1,14 @@
 export const getMonth = (mon) => {
-    const month = Number(mon)
+    const month = Number(mon);
 
     const months = ["January", "February", "March", "April",
     "May", "June", "July", "August",
-    "September", "October", "November", "December"] 
+    "September", "October", "November", "December"];
 
-    return months[month -1]
-}
+    return months[month -1];
+};
 
-export const age = () => {
+export const age = (day, mon, year) => {
     const today = new Date();
     
     let age = today.getFullYear() - Number(year.value);
@@ -21,35 +21,35 @@ export const age = () => {
             today.getDate() >= Number(day.value)
             // If the month is equal and the date is equal or passed 
             // then this condition is true
-        )
+        );
 
     if (!birthdayPassed) {
-        age--
+        age--;
         // if birthday not passed reduce age.
     }
 
-    return age
-}
+    return age;
+};
 
 export const getSuffix = (day) => {
-    day = Number(day)
+    day = Number(day);
     const first = [1, 21, 31];
     const second = [2, 22];
     const third = [3, 23];
 
     if (first.includes(day)) {
-        return "st"
+        return "st";
     } else if (second.includes(day)) {
-        return "nd"
+        return "nd";
     } else if (third.includes(day)) {
-        return "rd"
+        return "rd";
     } else {
-        return "th"
+        return "th";
     }
-}
+};
 
 export const yearToDate = () => {
     const current = new Date();
     const year = current.getFullYear();
     return year;
-}
+};

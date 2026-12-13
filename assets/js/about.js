@@ -16,6 +16,16 @@ const alphabetValues = () => {
     return alphabet.map(a => `
         <div>${a.name.toUpperCase()} = ${formatNumbers(a)}</div>`
     ).join("");
-}
-console.log(alphabetValues())
+};
+
 grid.innerHTML = alphabetValues();
+
+const media = () => {
+    // resets the menu state when returning to desktop
+    if (!screen.matches) {
+        menu.classList.remove("toggle");
+        hamBtn.classList.remove("active");
+    }
+};
+
+screen.addEventListener("change", media);
