@@ -71,7 +71,8 @@ nav a {
     font-weight: 400;
 }
 
-nav a:hover {
+nav a:hover,
+footer a:hover {
     color: #9d59aa;
 }
 
@@ -572,6 +573,14 @@ footer {
     padding: 2rem 1rem;
 }
 
+footer li {
+    margin-bottom: 5px;
+}
+
+footer a {
+    color: #480355;
+}
+
 .footer-one {
     display: flex;
 }
@@ -592,6 +601,7 @@ footer {
 
 .footer-table td {
     min-width: 25px;
+    height: 25px;
 }
 
 .footer-two {
