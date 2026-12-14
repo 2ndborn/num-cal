@@ -168,6 +168,51 @@ Each content block is measured before rendering. If insufficient space remains o
 
 This improvement significantly enhances the readability and professional appearance of generated reports.
 
+#### Life Path calculation failed during Jest testing
+
+**Issue**
+
+When writing unit tests for the `lifePath()` function, the test unexpectedly returned a major value of `7` instead of the expected `26`.
+
+```
+const result = lifePath(24, 10, 1981);
+```
+
+Investigation showed that the function had originally been written to accept form input values, which are returned as strings:
+
+```
+"24"
+"10"
+"1981"
+```
+
+However, the Jest test passed numbers:
+
+```
+24
+10
+1981
+```
+
+The function relied on:
+```
+Array.from(day, Number)
+```
+
+which only behaves correctly when the value is a string.
+
+**Fix**
+
+The function was updated to explicitly convert values using `String()` before applying `Array.from()`, making the calculation work correctly with both strings and numbers.
+
+```
+Array.from(String(day), Number)
+```
+
+**Outcome**
+
+The Life Path calculation now produces consistent results regardless of whether values originate from form inputs or unit tests.
+
 ## TESTING
 
 Please click [here](TESTING.md) to view application testing.

@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom'
-import { dayMonthReduce, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, lifePath, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { formatNumbers, nameFormat } from '../assets/utils/formatters.js';
+import { getSuffix } from '../assets/utils/dateHelpers.js';
 
 test('reduces 28 to 1', () => {
     expect(reduceMinor(28)).toBe(1);
@@ -54,4 +55,32 @@ test('returns a single digit when equal', () => {
         num: 8,
         reduced: 8
     })).toBe("8");
+});
+
+test('should return st for 1', () => {
+    expect(getSuffix(1)).toBe("st");
+});
+
+test('should return nd for 2', () => {
+    expect(getSuffix(2)).toBe("nd");
+});
+
+test('should return rd for 3', () => {
+    expect(getSuffix(3)).toBe("rd");
+});
+
+test('should return th for 4', () => {
+    expect(getSuffix(4)).toBe("th");
+});
+
+test('calculate life path total to 26/8', () => {
+    const results = lifePath("24", "10", "1981");
+    expect(results.major).toBe(26);
+    expect(results.minor).toBe(8);
+});
+
+test('calculate life path total to 26/8 with integers', () => {
+    const results = lifePath(24, 10, 1981);
+    expect(results.major).toBe(26);
+    expect(results.minor).toBe(8);
 });

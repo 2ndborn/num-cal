@@ -39,9 +39,9 @@ export const getResults = (data, num) => {
 
 export const lifePath = (day, month, year) => {
     const dayTotal = dayMonthReduce(day)// reduces day except 11, 22
-    const dayTot = Array.from(day, Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
+    const dayTot = Array.from(String(day), Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
     const monthTotal = dayMonthReduce(month); // reduces month except 11, 22
-    const yearTotal = Array.from(year, Number).reduce((acc, num) => acc + num, 0);
+    const yearTotal = Array.from(String(year), Number).reduce((acc, num) => acc + num, 0);
     const years = reduceMajor(year)
     const total = dayTotal + monthTotal + yearTotal;
         return {
