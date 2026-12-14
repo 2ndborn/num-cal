@@ -213,6 +213,46 @@ Array.from(String(day), Number)
 
 The Life Path calculation now produces consistent results regardless of whether values originate from form inputs or unit tests.
 
+### Age Calculation Returned `NaN` After Refactoring
+
+#### Issue
+During unit testing with Jest, the `age()` function returned `NaN` instead of the expected age value.
+```
+expect(age(24, 10, 1981)).toBe(45);
+```
+Investigation showed that the function had been refactored to accept arguments:
+```
+age(day, month, year)
+```
+but still referenced form input properties internally:
+```
+Number(year.value)
+Number(month.value)
+Number(day.value)
+```
+Because the unit test passed primitive values rather than DOM elements, `.value` returned `undefined`, causing the calculation to evaluate to `NaN`.
+#### Fix
+The function was updated to work directly with the supplied arguments:
+```
+Number(year)
+Number(month)
+Number(day)
+```
+instead of:
+```
+Number(year.value)
+Number(month.value)
+Number(day.value)
+```
+#### Outcome
+
+The function no longer depends on browser form inputs and can be used consistently throughout the application and during testing.
+
+```
+expect(age(24, 10, 1981)).toBe(45);
+```
+The bug was identified through Jest unit testing and resolved by fully decoupling the function from the DOM.
+
 ## TESTING
 
 Please click [here](TESTING.md) to view application testing.

@@ -8,17 +8,16 @@ export const getMonth = (mon) => {
     return months[month -1];
 };
 
-export const age = (day, mon, year) => {
-    const today = new Date();
+export const age = (day, mon, year, today = new Date()) => {
     
-    let age = today.getFullYear() - Number(year.value);
+    let age = today.getFullYear() - Number(year);
 
     const birthdayPassed = 
-        today.getMonth() + 1 > Number(mon.value) ||
+        today.getMonth() + 1 > Number(mon) ||
         // If the month has passed then 1st condition is true
         (
-            today.getMonth() + 1 === Number(mon.value) &&
-            today.getDate() >= Number(day.value)
+            today.getMonth() + 1 === Number(mon) &&
+            today.getDate() >= Number(day)
             // If the month is equal and the date is equal or passed 
             // then this condition is true
         );
