@@ -13,6 +13,8 @@ Visit the deployed site: https://2ndborn.github.io/num-cal/
 
 * ESLint is installed as a [JavaScript Validator](#javascript-validator)
 
+* [Jest](#jest-setup)
+
 * [MANUAL TESTING](#manual-testing)
 
 * [Testing User Stories](#testing-user-stories)
@@ -47,6 +49,82 @@ JSHint identified several ES6 syntax warnings relating to imports, arrow functio
 * [formatters.js](./readme_assets/images/formatters.webp)
 * [pdfHelpers.js](./readme_assets/images/pdfHelper.webp)
 ---
+
+### Jest Setup
+#### 1. Install Jest
+
+Run:
+```
+	npm install --save-dev jest
+```
+----------
+
+#### 2. Update package.json
+
+Add:
+
+"type": "module"
+
+and update the test script:
+```
+{
+	"type": "module",
+	"scripts": {
+		"test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+	}
+}
+```
+Your package.json is already configured correctly.
+
+----------
+
+#### 3. Create a test folder
+```
+num-cal/
+├─ assets/
+├─ tests/
+│ 	└─ numerology.test.js
+├─ package.json
+├─ jest.config.js
+```
+----------
+
+#### 4. Create jest.config.js
+```
+In the project root (same level as package.json):
+
+export default {
+	testEnvironment: "node"
+};
+```
+----------
+
+#### 5. Write a test
+
+Example:
+```
+import { reduceMinor } from "../assets/js/calculations/numerology.js";
+
+test("reduces 26 to 8", () => {
+
+	expect(reduceMinor(26)).toBe(8);
+
+});
+```
+----------
+
+#### 6. Run tests
+```
+	npm test
+```
+----------
+
+#### 7. Run tests automatically
+
+Useful while developing:
+```
+	npm test -- --watch
+```
 ### **Performance & Accessibility Testing**
 
 This project was evaluated using **Google Lighthouse** to ensure strong performance, accessibility, best practices, and SEO. The site achieved high scores across all categories, confirming that it is fast, accessible, and built following modern web standards.
