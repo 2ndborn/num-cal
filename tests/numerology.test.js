@@ -10,6 +10,14 @@ describe("reduceMinor", () => {
     test('reduces 15 to 6', () => { 
         expect(reduceMinor(15)).toBe(6);
     });
+
+    test("returns single digit unchanged", () => {
+        expect(reduceMinor(8)).toBe(8);
+    });
+
+    test("reduces large numbers repeatedly", () => {
+        expect(reduceMinor(999)).toBe(9);
+    });
 });
 
 describe("reduceMajor", () => {
@@ -51,7 +59,7 @@ describe("lifePath", () => {
         expect(results.minor).toBe(8);
     });
     
-    test('calculates life path 26/8 from numeric inputs', () => {
+    test('calculates life path 26/8 from numeric inputs ', () => {
         const results = lifePath(24, 10, 1981);
         expect(results.major).toBe(26);
         expect(results.minor).toBe(8);
