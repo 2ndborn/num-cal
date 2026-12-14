@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom'
-import { dayMonthReduce, lifePath, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { formatNumbers, nameFormat } from '../assets/utils/formatters.js';
 import { getSuffix } from '../assets/utils/dateHelpers.js';
 
@@ -84,3 +84,22 @@ test('calculate life path total to 26/8 with integers', () => {
     expect(results.major).toBe(26);
     expect(results.minor).toBe(8);
 });
+
+test('calculates all core name numbers for John Smith', () => {
+    expect(nameNumbers("John Smith")).toEqual({
+        major: 8,
+        minor: 8,
+        soulU: 6,
+        soulMajor: 6,
+        perso: 2,
+        persoMajor: 11
+    });
+});
+
+test('ignores spacing and capitalization', () => {
+    expect(nameNumbers("JOHN    SMITH"))
+    .toEqual(nameNumbers("John Smith"))
+
+    expect(nameNumbers("John Smith"))
+    .toEqual(nameNumbers("John Smith"))
+})
