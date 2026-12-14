@@ -11,7 +11,7 @@ Visit the deployed site: https://2ndborn.github.io/num-cal/
 
 * [W3C Validator](#w3c-validator) for CSS
 
-* ESLint is installed as a JavaScript Validator
+* ESLint is installed as a [JavaScript Validator](#javascript-validator)
 
 * [MANUAL TESTING](#manual-testing)
 
@@ -72,19 +72,19 @@ This project was evaluated using **Google Lighthouse** to ensure strong performa
 
 | Goal | How is this achieved | Evidence |
 | --- | --- | --- |
-|I want to learn more about numerology and the purpose of the website, so that I can understand how the readings are generated.|The About page explains the purpose of the website, the Pythagorean numerology system used by the calculator, and how readings are generated.|![Image of various picture]()|
+|I want to learn more about numerology and the purpose of the website, so that I can understand how the readings are generated.|The About page explains the purpose of the website, the Pythagorean numerology system used by the calculator, and how readings are generated.|![Image of various picture](./readme_assets/images/about_page.webp)|
 
 `Disclaimer`
 
 | Goal | How is this achieved | Evidence |
 | --- | --- | --- |
-|I want to view a disclaimer, so that I understand that numerology readings are intended for entertainment and personal reflection purposes.|The Disclaimer page explains that the readings are intended for self-reflection and entertainment purposes and should not be considered professional advice.|![Image of various picture]()|
+|I want to view a disclaimer, so that I understand that numerology readings are intended for entertainment and personal reflection purposes.|The Disclaimer page explains that the readings are intended for self-reflection and entertainment purposes and should not be considered professional advice.|![Image of various picture](./readme_assets/images/disclaimer_page.webp)|
 
 `Contact`
 
 | Goal | How is this achieved | Evidence |
 | --- | --- | --- |
-|I want access to contact information, so that I can get in touch with the site owner.|The Contact page provides contact methods that users can use to reach the site owner.|![Image of various picture]()|
+|I want access to contact information, so that I can get in touch with the site owner.|The Contact page provides contact methods that users can use to reach the site owner.|![Image of various picture](./readme_assets/images/contact_page.webp)|
 
 `General`
 
