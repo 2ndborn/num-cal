@@ -2,7 +2,7 @@ import { buildReading, getChallengeResults, getCoreResults, getPinnacleResults }
 import { createPDF } from "../pdf/pdfGenerator.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
-import { revealBtn, scrollToTop } from "../ui/scrollBtn.js";
+import { refresh, revealBtn, scrollToTop } from "../ui/scrollBtn.js";
 import { age, yearToDate } from "../utils/dateHelpers.js";
 import { formatNumbers, nameFormat } from "../utils/formatters.js";
 
@@ -33,6 +33,8 @@ const save = document.getElementById("save");
 const menu = document.getElementById("menu");
 const table = document.getElementById("tables");
 const est = document.getElementById("est");
+const tryAgain = document.getElementById("try");
+const share = document.getElementById("share-result");
 
 document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
@@ -46,6 +48,41 @@ mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }); // moves to year input if max length is reached.
 
+tryAgain.addEventListener("click", refresh);
+
+const shares = async () => {
+    const reading = buildReading(
+        nameInput.value,
+        day.value,
+        mon.value,
+        year.value
+    );
+
+    const message = `
+    ${nameFormat(nameInput.value)}
+
+    Life Path: ${reading.life.num} - ${reading.life.title}
+    Birthday: ${reading.birthDate.num} - ${reading.birthDate.title}
+    Destiny: ${reading.destiny.num} - ${reading.destiny.title}
+    Soul Urge: ${reading.soul.num} - ${reading.soul.title}
+    Personality: ${reading.person.num} - ${reading.person.title}
+
+    Calculate yours at: ${window.location.href}
+    `;
+
+    if (navigator.share) {
+        await navigator.share({
+            title: "Numerology reading",
+            text: message
+        })
+    } else {
+        await navigator.clipboard.writeText(message);
+        alert("Results copied to clipboard");
+    }
+};
+
+share.addEventListener("click", shares);
+
 const getTypeLabel = (type) => {
     if (type === "master") return "(Master Number)";
     if (type === "karmic") return "(Karmic Debt)";
@@ -55,7 +92,7 @@ const getTypeLabel = (type) => {
 const renderCoreCard = (result) => `
     <div class="card-header">
         <div>
-            <p class="slide-title">${result?.name || "You don't have any vowels in your name."}</p>
+            <p class="slide-title">${result?.name}</p>
             <p>${result.data.title} ${getTypeLabel(result.data.type)}</p>
         </div>
         <div>
@@ -197,7 +234,7 @@ btn.addEventListener("click", showResults);
 
 inputs.forEach(input => {
     input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && validForm()) {
             showResults();
         }
     });

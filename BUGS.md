@@ -43,7 +43,7 @@ import { soulResults } from "../data/soulUrge.js";
 -   Enabled scalable imports for additional result datasets such as Life Path, Destiny Number, Personality Number, and Maturity Number interpretations.
 StackEdit stores your files in your browser, which means all your files are automatically saved locally and are accessible **offline!**
 
-#### Fix 3: PDF Text Formatting and Whitespace Cleanup
+#### PDF Text Formatting and Whitespace Cleanup
 
 While implementing PDF exports with jsPDF, long-form descriptions contained unwanted indentation and inconsistent spacing. This occurred because the content was stored using template literals, preserving line breaks and leading spaces from the source data. A text-cleaning utility was introduced to normalize whitespace before rendering, ensuring paragraphs are formatted consistently within the PDF.
 
@@ -58,7 +58,7 @@ const cleanText = (text) => {
 ```
 This removes indentation artifacts while preserving readability and allowing `splitTextToSize()` to wrap text correctly.
 
-#### Fix 4: Automatic PDF Page Breaks for Long Content
+#### Automatic PDF Page Breaks for Long Content
 
 Long descriptions occasionally overflowed the bottom of a page, causing headings to appear on one page while their associated content was rendered on the next. To prevent orphaned headings and clipped content, a page-space detection helper was implemented.
 
@@ -86,7 +86,7 @@ Each content block is measured before rendering. If insufficient space remains o
 
 This improvement significantly enhances the readability and professional appearance of generated reports.
 
-#### Fix 5: Life Path calculation failed during Jest testing
+#### Life Path calculation failed during Jest testing
 
 **Issue**
 
@@ -131,7 +131,7 @@ Array.from(String(day), Number)
 
 The Life Path calculation now produces consistent results regardless of whether values originate from form inputs or unit tests.
 
-### Fix 6: Age Calculation Returned `NaN` After Refactoring
+### Age Calculation Returned `NaN` After Refactoring
 
 #### Issue
 During unit testing with Jest, the `age()` function returned `NaN` instead of the expected age value.
@@ -171,7 +171,7 @@ expect(age(24, 10, 1981)).toBe(45);
 ```
 The bug was identified through Jest unit testing and resolved by fully decoupling the function from the DOM.
 
-### Fix 7: Soul Urge Calculation Failed for Names Without Vowels
+### Soul Urge Calculation Failed for Names Without Vowels
 #### Issue
 During testing, it was discovered that entering a name without any vowels, such as:
 ```
@@ -203,3 +203,19 @@ When no vowels are present, the calculation now returns `0`, allowing the lookup
 Names without vowels no longer cause the application to crash. Instead, a meaningful message is displayed to the user explaining why a Soul Urge Number could not be calculated.
 
 This bug was identified through manual testing of edge cases and highlighted the importance of handling unusual user inputs rather than assuming all names contain vowels.
+
+Enter Key Bypassed Form Validation
+
+Issue
+
+Pressing Enter while focused on an input field triggered the calculation function even when the entered date was invalid. This could result in undefined lookup values and cause rendering errors.
+
+Fix
+
+The Enter key handler was updated to respect the same validation rules used by the Calculate button, preventing result generation until a valid name and date of birth have been entered.
+
+Outcome
+
+Users can no longer bypass form validation using the keyboard, ensuring consistent behaviour regardless of whether the calculation is triggered by clicking the button or pressing Enter.
+
+Honestly, that's exactly the sort of edge case that tends to get found through real-world usage rather than initial development.

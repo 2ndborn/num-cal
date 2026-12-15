@@ -525,6 +525,25 @@ footer a:hover {
     cursor: pointer;
 }
 
+.refresh-share {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.refresh-share button {
+    border: none;
+    background-color: transparent;
+    color: #480355;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.refresh-share button:hover {
+    color: #480355b3;
+}
+
 .contact-btn {
     width: min(300px, 100%);
     font-weight: 600;

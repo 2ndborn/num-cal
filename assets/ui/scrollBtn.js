@@ -10,3 +10,16 @@ export const scrollToTop = (btn) => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 };
+
+export const refresh = () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+        setTimeout(() => {
+            location.reload();
+        }, 500);
+    });
+};
