@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom'
 import { jest } from "@jest/globals";
-import { dayMonthReduce, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, getResults, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { soulResults } from '../assets/data/soulUrge.js';
 
 describe("reduceMinor", () => {
     test('reduces 28 to 1', () => {
@@ -81,8 +82,19 @@ describe("nameNumbers", () => {
     test('ignores spacing and capitalization', () => {
         expect(nameNumbers("JOHN SMITH"))
         .toEqual(nameNumbers("John Smith"))
-    
+
         expect(nameNumbers(" John   Smith  "))
-        .toEqual(nameNumbers("John Smith"))
+            .toEqual(nameNumbers("John Smith"))
+    });
+
+    test("returns fallback Soul Urge data when no vowels exist", () => {
+        const result = nameNumbers("MC");
+        expect(result.soulU).toBe(0);
+        expect(result.soulMajor).toBe(0);
+    });
+    test("returns Not Available for names without vowels", () => {
+        const result = getResults(soulResults, 0);
+    
+        expect(result.title).toBe("Not Available");
     });
 });

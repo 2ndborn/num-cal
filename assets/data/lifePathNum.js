@@ -380,7 +380,7 @@ export const lifePathNum = [
         title: "The Creative Scholar",
         keywords: ["Creative Scholarship", "Methodical Insight", "Curiosity", "Study"], 
         content: `The Life Path number represents your overarching journey, major life lessons, 
-        and terrain you walk through. • You pair creative curiosity with serious, methodical 
+        and terrain you walk through. You pair creative curiosity with serious, methodical 
         study to uncover grounded wisdom. Your hurdle is honoring both your playful side and 
         your need for quiet, focused research.`
     },
