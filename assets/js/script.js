@@ -55,7 +55,7 @@ const getTypeLabel = (type) => {
 const renderCoreCard = (result) => `
     <div class="card-header">
         <div>
-            <p class="slide-title">${result.name}</p>
+            <p class="slide-title">${result?.name || "You don't have any vowels in your name."}</p>
             <p>${result.data.title} ${getTypeLabel(result.data.type)}</p>
         </div>
         <div>

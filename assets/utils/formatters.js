@@ -1,4 +1,7 @@
 export const formatNumbers = (result) => {
+    if(!result) {
+        return "N/A";
+    }
     return result.num !== result.reduced ?  
     `${result.num}/${result.reduced}` : `${result.reduced}`;
 };

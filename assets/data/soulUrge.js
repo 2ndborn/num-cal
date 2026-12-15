@@ -1,5 +1,14 @@
 export const soulResults = [
     {
+        num: 0,
+        reduced: 0,
+        type: "core", 
+        title: "Not Available",
+        keywords: [], 
+        content: `A Soul Urge Number could not be calculated because no vowels were 
+        found in the supplied name.`
+    },
+    {
         num: 1,
         reduced: 1,
         type: "core", 
