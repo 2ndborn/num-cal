@@ -186,6 +186,10 @@ const allResults = () => {
 };
 
 const isDateValid = (day, month, year) => {
+    if (year.length !== 4) {
+        return false
+    }
+    
     const date = new Date(
         Number(year), 
         Number(month) - 1, 
@@ -202,6 +206,7 @@ const isDateValid = (day, month, year) => {
 const validForm = () => {
     const valid = isDateValid(day.value, mon.value, year.value) &&
     nameInput.value.trim();
+    console.log(isDateValid(day.value, mon.value, year.value))
     btn .disabled = !valid;
 };
 
@@ -234,7 +239,7 @@ btn.addEventListener("click", showResults);
 
 inputs.forEach(input => {
     input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && validForm()) {
+        if (e.key === "Enter" && !btn.disabled) {
             showResults();
         }
     });
