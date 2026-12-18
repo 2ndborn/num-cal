@@ -205,6 +205,8 @@ Additional testing was taken by friends and family on a variety of devices and s
 | Active Navigation Link | The current page link is highlighted to indicate the active page. | Visited each page and observed the navigation menu.|The active page was displayed in a different color from the other navigation links.| ✅ |
 | Footer Links | Clicking a footer link loads the corresponding page. | Clicked all footer links.|The correct page was rendered.| ✅ |
 | Hamburger Menu| The navigation collapses into a hamburger menu at tablet and mobile screen sizes. | Tested the site below 769px. | The hamburger menu replaced the desktop navigation links.| ✅ |
+|Toggling the hamburger menu| Clicking the hamburger menu button reveals the menu card.|clicked the hamburger menu button.| The hamburger menu was revealed.| ✅ |
+|Closing the hamburger menu| Clicking outside the hamburger menu closes the menu.|clicked outside of the menu.| The hamburger menu closed.| ✅ |
 | --- | --- | --- | --- | --- |
 |**`Contact page`**|
 | Email button| Clicking the email button opens the user's email client. |Clicked the email button.| The default email application opened with the recipient address populated.| ✅ |
