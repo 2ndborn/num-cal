@@ -136,6 +136,7 @@ footer a:hover {
     box-shadow: 0px 2px 4px hsl(265, 100%, 76%);
     border: none;
     border-radius: 3px;
+    cursor: pointer;
 }
 
 #ham-bars span {
@@ -472,6 +473,16 @@ footer a:hover {
     font-size: 1.1rem;
     margin-bottom: 3rem;
     margin-top: 3rem;
+}
+
+.carousel-container {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.carousel-container:active {
+  cursor: grabbing;
 }
 
 .btns {
