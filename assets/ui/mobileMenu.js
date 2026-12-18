@@ -21,4 +21,10 @@ export const initMobileMenu = (button, menu) => {
     document.addEventListener("click", (e) => {
     console.log(!menu.contains(e.target), !button.contains(e.target));
     });
+
+    document.body.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeMenu();
+        }
+    })
 };
