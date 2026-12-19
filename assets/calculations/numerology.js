@@ -60,8 +60,9 @@ export const nameNumbers = (name) => {
     const array = Array.from(spaces); // changes input to ["a","b"]
     console.log("array:", array)
     const total = destiny(array);
-    const soul = soulUrge(array)
-    const person = personality(array)
+    const soul = soulUrge(array);
+    const person = personality(array);
+    const karmic = karmicNumber(array);
     return {
         major: reduceMajor(total), 
         minor: reduceMinor(total),
@@ -69,6 +70,7 @@ export const nameNumbers = (name) => {
         soulU: reduceMinor(soul),
         persoMajor: reduceMajor(person), 
         perso: reduceMinor(person),
+        karmic
     }
 }
 
@@ -99,6 +101,16 @@ export const personality = (input) => {
     console.log("num:", total)
     return total
 }
+
+export const karmicNumber = (input) => {
+    // find all the letters in the name and their reduced value
+    const present = input.map(
+        arr => alphabet.find(a => a.name === arr)?.reduced
+    );
+    const number = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const missing = number.filter(num => !present.includes(num))
+    return missing;
+};  
 
 export const maturityNumber = (lp, dn) => {
     const life = reduceMajor(lp.major);

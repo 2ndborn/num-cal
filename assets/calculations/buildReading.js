@@ -48,12 +48,13 @@ export const buildReading = (name, day, month, year) => {
     const destiny = getResults(destinyNum, dn.major, dn.minor);
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
+    const karmic = getResults(personNum, dn.karmic);
     const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 
 
     return {
         lp, dn, mat, life, birthDate, destiny, dob,
-        soul, person, maturity, pinnacle, challenge
+        soul, person, maturity, pinnacle, challenge, karmic
     }
 }

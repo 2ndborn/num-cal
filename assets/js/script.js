@@ -171,7 +171,7 @@ const allResults = () => {
     
     const cores = getCoreResults(
         reading.life, reading.birthDate, reading.destiny, reading.soul, 
-        reading.person, reading.maturity
+        reading.person, reading.maturity, reading.karmic
     );
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
