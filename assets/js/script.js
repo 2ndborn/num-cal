@@ -121,13 +121,16 @@ const renderKarmicCard = (result) => `
             <p>${result.title}</p>
         </div>
         <div>
-            <span>${result.num}</span>
+            <span>${result.num === 0 ? "N/A" : result.num}</span>
         </div>
     </div>
     <div class="card-body">
         <div>
-            <h4>Keywords:</h4>
+        ${result.keywords.length ?
+            `<h4>Keywords:</h4>
             <p>${result.keywords.join(" | ")}</p>
+            ` : ""
+        }  
         </div>
         
         <h4>Description:</h4>

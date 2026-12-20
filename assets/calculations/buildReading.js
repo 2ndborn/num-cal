@@ -39,17 +39,20 @@ export const getChallengeResults = (challenge, lp) => [
 ];
 
 export const getKarmicResults = (result) => {
+    if (result.length === 0) {
+        return [karmicData.find(item => item.num === 0)]
+    }
+
     return (
         result.map(
             num => karmicData.find(
                 item => item.num === num))
     )
-}
+};
 
 export const buildReading = (name, day, month, year) => {
     const lp = lifePath(day, month, year);
     const dob = `${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year}`
-    console.log("DOB:", dob)
     const dn = nameNumbers(name);
     const mat = maturityNumber(lp, dn);
     const life = getResults(lifePathNum, lp.major)
@@ -58,7 +61,6 @@ export const buildReading = (name, day, month, year) => {
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
     const karmic = dn.karmic;
-    console.log("karmic:", karmic)
     const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 

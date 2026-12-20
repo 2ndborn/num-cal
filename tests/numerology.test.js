@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
-import { jest } from "@jest/globals";
-import { dayMonthReduce, getResults, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { describe, expect, jest } from "@jest/globals";
+import { dayMonthReduce, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { soulResults } from '../assets/data/soulUrge.js';
 
 describe("reduceMinor", () => {
@@ -75,7 +75,8 @@ describe("nameNumbers", () => {
             soulU: 6,
             soulMajor: 6,
             perso: 2,
-            persoMajor: 11
+            persoMajor: 11,
+            karmic: [3, 7]
         });
     });
     
@@ -96,5 +97,37 @@ describe("nameNumbers", () => {
         const result = getResults(soulResults, 0);
     
         expect(result.title).toBe("Not Available");
+    });
+});
+
+describe("karmic lesson", () => {
+    test("identifies missing Karmic Lesson numbers", () => {
+        const result = nameNumbers("mc");
+
+        expect(result.karmic).toEqual([1, 2, 5, 6, 7, 8, 9]);
+    })
+
+    test("returns empty array when all numbers are present", () => {
+        const result = karmicNumber(
+            ["a", "b", "c", "d", "e", "f", "g", "h", "i"]
+        );
+
+        expect(result).toEqual([]);
+    })
+
+    test("does not duplicate missing numbers", () => {
+        const result = karmicNumber(["a", "a", "b"]);
+
+        expect(result).toEqual([3, 4, 5, 6, 7, 8, 9]);
+    });
+})
+
+describe("getKarmicResults", () => {
+    test("returns fallback when no Karmic Lessons are missing", () => {
+        const result = getKarmicResults([]);
+
+        expect(result).toHaveLength(1);
+        expect(result[0].number).toBe(0);
+        expect(result[0].title).toBe("Not Available");
     });
 });

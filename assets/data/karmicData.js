@@ -1,5 +1,12 @@
 export const karmicData = [
     {
+        num: 0,
+        title: "Not Available",
+        keywords: [], 
+        content: `You have no Karmic Lessons because your name 
+        contains every numerical value from 1 to 9.`
+    },
+    {
         num: 1,
         title: "Independence & Self-Belief",
         keywords: [

@@ -11,6 +11,11 @@ export const createCarousel = (container, data, renderer, prevBtn, nextBtn, dots
     };
     
     const showCard = () => {
+        if (data.length === 0) {
+            container.innerHTML = "";
+            dots.innerHTML = "";
+            return;
+        }
         container.innerHTML = `${renderer(data[index])}`;
         dots.innerHTML = `${renderDots(data, index)}`;
     };
@@ -24,6 +29,15 @@ export const createCarousel = (container, data, renderer, prevBtn, nextBtn, dots
         index = (index + 1) % data.length;
         showCard();
     }
+
+    const updateNavigation = () => {
+        const hide = data.length <= 1;
+
+        prevBtn.style.display = hide ? "none": "";
+        nextBtn.style.display = hide ? "none": "";
+        dots.style.display = hide ? "none": "";
+    }
+
 
     prevBtn.addEventListener("click", prv);
     nextBtn.addEventListener("click", nxt);
@@ -84,4 +98,5 @@ export const createCarousel = (container, data, renderer, prevBtn, nextBtn, dots
     });
 
     showCard();
+    updateNavigation();
 };
