@@ -4,7 +4,7 @@ body {
     font-family: "inter", sans-serif;
 }
 
-h1, h2, nav {
+h1, h2, nav, .logo {
     font-family: "EB Garamond", sans-serif;
 }
 
@@ -34,11 +34,20 @@ h1, h2, nav {
 }
 
 header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     height: 25px;
     padding: 1rem 2rem;
     border-radius: 10px;
     box-shadow: 0px 2px 4px hsl(265, 100%, 76%);
     background-color: #E7D6FF;
+}
+
+.logo {
+    color: #480355;
+    font-size: 1.5rem;
+    font-weight: 500;
 }
 
 nav {
@@ -207,7 +216,8 @@ footer a:hover {
     color: rgba(72, 3, 85, 0.7);
 }
 
-.title span {
+.title span,
+.logo span {
     color: rgba(72, 3, 85, 0.7);
 }
 
@@ -543,7 +553,12 @@ footer a:hover {
     margin-top: 10px;
 }
 
-.refresh-share button {
+main > button {
+    margin-top: 10px;
+}
+
+.refresh-share button,
+main > button {
     border: none;
     background-color: transparent;
     color: #480355;
