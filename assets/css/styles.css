@@ -44,10 +44,19 @@ header {
     background-color: #E7D6FF;
 }
 
-.logo {
-    color: #480355;
-    font-size: 1.5rem;
-    font-weight: 500;
+.logo-container {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+}
+
+.logo img{
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 nav {
@@ -132,7 +141,7 @@ footer a:hover {
     display: none;
     position: absolute;
     right: -10px;
-    top: -9px;
+    top: -20px;
     justify-content: end;
     border-radius: 5px;
     z-index: 3;
