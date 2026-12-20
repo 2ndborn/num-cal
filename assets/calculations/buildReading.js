@@ -1,5 +1,6 @@
 import { birthDay } from "../data/birthDay.js";
 import { destinyNum } from "../data/destinyNum.js";
+import { karmicData } from "../data/karmicData.js";
 import { lifePathNum } from "../data/lifePathNum.js";
 import { mature } from "../data/mature.js";
 import { personNum } from "../data/personNum.js";
@@ -37,9 +38,17 @@ export const getChallengeResults = (challenge, lp) => [
     { title: "4th Challenge", data: challenge.fourth, start: 36 - lp.minor + 18, end: "Onward" }
 ];
 
+export const getKarmicResults = (result) => {
+    return (
+        result.map(
+            num => karmicData.find(
+                item => item.num === num))
+    )
+}
+
 export const buildReading = (name, day, month, year) => {
     const lp = lifePath(day, month, year);
-    const dob = `${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year.value}`
+    const dob = `${lp.dayMajor}${getSuffix(day.value)} ${getMonth(mon.value)} ${year}`
     console.log("DOB:", dob)
     const dn = nameNumbers(name);
     const mat = maturityNumber(lp, dn);
@@ -48,7 +57,8 @@ export const buildReading = (name, day, month, year) => {
     const destiny = getResults(destinyNum, dn.major, dn.minor);
     const soul = getResults(soulResults, dn.soulU);
     const person = getResults(personNum, dn.perso);
-    const karmic = getResults(personNum, dn.karmic);
+    const karmic = dn.karmic;
+    console.log("karmic:", karmic)
     const maturity = getResults(mature, mat);
     const pinnacle = pinnacleNumber(lp.day, lp.month, lp.year)
     const challenge = challengeNumber(lp.day, lp.month, lp.year) 

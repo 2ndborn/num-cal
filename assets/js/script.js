@@ -1,4 +1,4 @@
-import { buildReading, getChallengeResults, getCoreResults, getPinnacleResults } from "../calculations/buildReading.js";
+import { buildReading, getChallengeResults, getCoreResults, getKarmicResults, getPinnacleResults } from "../calculations/buildReading.js";
 import { createPDF } from "../pdf/pdfGenerator.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
@@ -14,16 +14,20 @@ const inputs = [...document.querySelectorAll("input")];
 const btn = document.getElementById("btn");
 const topBtn = document.getElementById("topBtn");
 const cards = document.getElementById("cards");
+const karCards = document.getElementById("kar-cards");
 const pinCards = document.getElementById("pin-cards");
 const ChallengeCards = document.getElementById("challenge-cards");
 const prv = document.getElementById("prv");
 const nxt = document.getElementById("nxt");
+const karprv = document.getElementById("kar-prv");
+const karNxt = document.getElementById("kar-nxt");
 const pinPrv = document.getElementById("pin-prv");
 const pinNxt = document.getElementById("pin-nxt");
 const challengePrv = document.getElementById("challenge-prv");
 const challengeNxt = document.getElementById("challenge-nxt");
 const sections = document.querySelectorAll(".results-section");
 const coreDot = document.getElementById("core-dot");
+const karDot = document.getElementById("kar-dot");
 const pinDot = document.getElementById("pin-dot");
 const chalDot = document.getElementById("chal-dot");
 const hr = [... document.querySelectorAll(".hr")];
@@ -110,6 +114,27 @@ const renderCoreCard = (result) => `
     </div>
     `;
 
+const renderKarmicCard = (result) => `
+    <div class="card-header">
+        <div>
+            <p class="slide-title">Karmic Lesson Number</p>
+            <p>${result.title}</p>
+        </div>
+        <div>
+            <span>${result.num}</span>
+        </div>
+    </div>
+    <div class="card-body">
+        <div>
+            <h4>Keywords:</h4>
+            <p>${result.keywords.join(" | ")}</p>
+        </div>
+        
+        <h4>Description:</h4>
+        <p>${result.content}</p>
+    </div>
+    `;
+
 const renderPinnacle = (slide) => `
     <div class="card-header">
         <div>
@@ -171,13 +196,15 @@ const allResults = () => {
     
     const cores = getCoreResults(
         reading.life, reading.birthDate, reading.destiny, reading.soul, 
-        reading.person, reading.maturity, reading.karmic
+        reading.person, reading.maturity
     );
+    const karmics = getKarmicResults(reading.karmic);
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
 
     table.innerHTML = `${summaryRender(cores)}`;
     createCarousel(cards, cores, renderCoreCard, prv, nxt, coreDot);
+    createCarousel(karCards, karmics, renderKarmicCard, karprv, karNxt, karDot);
     createCarousel(pinCards, pinnacles, renderPinnacle, pinPrv, pinNxt, pinDot);
     createCarousel(
         ChallengeCards, challenges, renderChallenge, challengePrv, challengeNxt, 
@@ -270,14 +297,16 @@ save.addEventListener("click", () => {
         reading.life, reading.birthDate, reading.destiny, reading.soul, reading.person, 
         reading.maturity
     );
+    const karmics = getKarmicResults(reading.karmic);
     const pinnacles = getPinnacleResults(reading.pinnacle, reading.lp);
     const challenges = getChallengeResults(reading.challenge, reading.lp);
     const birthday = reading.dob;
     createPDF(
         nameFormat(nameInput.value),
         birthday,
-        age(),
+        age(day.value, mon.value, year.value),
         cores,
+        karmics,
         pinnacles,
         challenges
     );

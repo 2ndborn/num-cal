@@ -24,3 +24,21 @@ export const cleanText = (text) => {
     return text
     .replace(/\s+/g, " ").trim();
 };
+
+export const renderIntroduction = (doc, text, y) => {
+    doc.setFontSize(14);
+    doc.setFont("times", "normal");
+
+    const lines = doc.splitTextToSize(
+        cleanText(text),
+        170
+    );
+
+    const height = getBlockHeight(lines);
+
+    // y = ensurePageSpace(doc, y , height);
+
+    doc.text(lines, 20, y);
+
+    return y + height
+}

@@ -62,7 +62,7 @@ export const nameNumbers = (name) => {
     const total = destiny(array);
     const soul = soulUrge(array);
     const person = personality(array);
-    const karmic = karmicNumber(array);
+    const karmicResult = karmicNumber(array);
     return {
         major: reduceMajor(total), 
         minor: reduceMinor(total),
@@ -70,7 +70,7 @@ export const nameNumbers = (name) => {
         soulU: reduceMinor(soul),
         persoMajor: reduceMajor(person), 
         perso: reduceMinor(person),
-        karmic
+        karmic: karmicResult
     }
 }
 
