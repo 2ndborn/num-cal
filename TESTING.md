@@ -200,6 +200,7 @@ Additional testing was taken by friends and family on a variety of devices and s
 | Feature | Expected Outcome | Testing Performed | Result | Pass/Fail |
 | --- | --- | --- | --- | --- |
 |**`Navigation`**|
+| Logo navigation link |Clicking a logo  loads the home page. |Clicked the logo on each page.|The home page was rendered.| ✅ |
 | Navigation links |Clicking a navigation link loads the corresponding page. |Clicked each navigation link.|The correct page was rendered.| ✅ |
 |Navigation Hover State|Navigation links visually respond when hovered. |Hovered over all navigation links.|The link colour changed on hover.| ✅ |
 | Active Navigation Link | The current page link is highlighted to indicate the active page. | Visited each page and observed the navigation menu.|The active page was displayed in a different color from the other navigation links.| ✅ |
