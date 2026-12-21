@@ -32,40 +32,40 @@ export const createPDF = (
         can make the most of the corresponding Pinnacle.`
     };
 
-    let y = 20;
+    let y = 30;
 
     doc.setFontSize(20);
     doc.setFont("helvetica", "bold");
-    doc.text("Numerology Reading", 20, y);
+    doc.text("Numerology Reading", 30, y);
 
     y += 15;
 
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
-    doc.text(`Name:`, 20, y);
+    doc.text(`Name:`, 30, y);
 
     doc.setFont("helvetica", "normal");
-    doc.text(`${name}`, 50, y);
+    doc.text(`${name}`, 60, y);
 
     y += 10;
 
     doc.setFont("helvetica", "bold");
-    doc.text(`DoB:`, 20, y);
+    doc.text(`DoB:`, 30, y);
     doc.setFont("helvetica", "normal");
-    doc.text(`${dob}`, 50, y);
+    doc.text(`${dob}`, 60, y);
 
     y += 10;
 
     doc.setFont("helvetica", "bold");
-    doc.text(`Age:`, 20, y);    
+    doc.text(`Age:`, 30, y);    
     doc.setFont("helvetica", "normal");
-    doc.text(`${age}`, 50, y);
+    doc.text(`${age}`, 60, y);
 
     y += 20;
 
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
-    doc.text("Core Numbers", 20, y);
+    doc.text("Core Numbers", 30, y);
 
     y += 10;
 
@@ -87,24 +87,24 @@ export const createPDF = (
         y = ensurePageSpace(doc, y, blockHeight);
         console.log("Current y:", y);
 
-        doc.text(heading, 20, y);
-        doc.text(`${formatNumbers(core.data)}`, 25 + width, y);
+        doc.text(heading, 30, y);
+        doc.text(`${formatNumbers(core.data)}`, 35 + width, y);
 
         y += 8;
 
         doc.setFont("times", "normal");
-        doc.text(text, 20, y);
+        doc.text(text, 30, y);
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += blockHeight;
     });
 
     doc.addPage();
 
-    y = 20;
+    y = 30;
 
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
-    doc.text("Karmic Lesson Numbers", 20, y);
+    doc.text("Karmic Lesson Numbers", 30, y);
 
     y += 8;
 
@@ -126,24 +126,24 @@ export const createPDF = (
         y = ensurePageSpace(doc, y, blockHeight);
         console.log("Current y:", y);
 
-        doc.text(heading, 20, y);
-        doc.text(`${karmic.num}`, 25 + width, y);
+        doc.text(heading, 30, y);
+        doc.text(`${karmic.num}`, 35 + width, y);
 
         y += 8;
 
         doc.setFont("times", "normal");
-        doc.text(text, 20, y);
+        doc.text(text, 30, y);
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += blockHeight;
     });
 
     doc.addPage();
 
-    y = 20;
+    y = 30;
 
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
-    doc.text("Pinnacle Numbers", 20, y);
+    doc.text("Pinnacle Numbers", 30, y);
 
     y += 8;
 
@@ -163,14 +163,14 @@ export const createPDF = (
         const blockHeight = getBlockHeight(text);
         y = ensurePageSpace(doc, y, blockHeight);
         
-        doc.text(heading, 20, y);
+        doc.text(heading, 30, y);
         doc.setFont("helvetica", "bolditalic");
-        doc.text(`(Age: ${pin.start} - ${pin.end})`, 25 + width, y);
+        doc.text(`(Age: ${pin.start} - ${pin.end})`, 35 + width, y);
 
         y += 8;
 
         doc.setFont("times", "normal");
-        doc.text(text, 20, y);
+        doc.text(text, 30, y);
 
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += text.length * 5 + 10;
@@ -178,11 +178,11 @@ export const createPDF = (
     
     doc.addPage();
 
-    y = 20;
+    y = 30;
 
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
-    doc.text("Challenge Numbers", 20, y);
+    doc.text("Challenge Numbers", 30, y);
     
     y += 8;
 
@@ -201,14 +201,14 @@ export const createPDF = (
         
         y = ensurePageSpace(doc, y, blockHeight);
         
-        doc.text(heading, 20, y);
+        doc.text(heading, 30, y);
         doc.setFont("helvetica", "bolditalic");
-        doc.text(`(Age: ${chall.start} - ${chall.end})`, 25 + width, y);
+        doc.text(`(Age: ${chall.start} - ${chall.end})`, 35 + width, y);
 
         y += 8;
 
         doc.setFont("times", "normal");
-        doc.text(text, 20, y);
+        doc.text(text, 30, y);
 
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += text.length * 5 + 10;
