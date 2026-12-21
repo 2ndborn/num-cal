@@ -41,4 +41,13 @@ export const renderIntroduction = (doc, text, y) => {
     doc.text(lines, 20, y);
 
     return y + height
-}
+};
+
+export const addLogoToPages = (doc, logo) => {
+    const totalPages = doc.internal.getNumberOfPages();
+
+    for (let page = 1; page <= totalPages; page++) {
+        doc.setPage(page);
+        doc.addImage(logo, "PNG", 160, 10, 30, 10);
+    }
+};

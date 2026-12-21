@@ -19,9 +19,15 @@
 </head>
 <body>
     <header>
-        <a href="index.html" class="logo">
-            Num<span>Cal</span>
-        </a>
+        <div class="logo-container">
+            <a href="index.html" class="logo">
+                <img
+                 src="./assets/images/num_logo.png" 
+                 alt="num-cal logo"
+                 id="logo"
+                >
+            </a>
+        </div>
         <nav>
             <ul>
                 <li><a href="index.html" class="active-page">Home</a></li>
@@ -79,7 +85,7 @@
             </div>
             <button id="btn" disabled>Calculate</button>
         </div>
-        <button id="refreshed">Cancel <i class="fa-solid fa-rotate-left"></i></button>
+        <button id="cancel">Cancel <i class="fa-solid fa-rotate-left"></i></button>
     </main>
     <section class="summary results-section">
         <h2>Summary</h2>

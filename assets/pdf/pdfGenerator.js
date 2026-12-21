@@ -1,5 +1,5 @@
 import { formatNumbers } from "../utils/formatters.js";
-import { cleanText, ensurePageSpace, getBlockHeight, renderIntroduction } from "../utils/pdfHelpers.js";
+import { addLogoToPages, cleanText, ensurePageSpace, getBlockHeight, renderIntroduction } from "../utils/pdfHelpers.js";
 const { jsPDF } = window.jspdf;
 
 export const createPDF = (
@@ -12,6 +12,9 @@ export const createPDF = (
     challenges
 ) => {
     const doc = new jsPDF();
+
+    const logo = new Image();
+    logo.src = "assets/images/num_logo.png"
 
     const openings = {
         core: `In numerology, the Core Numbers act like your personal operating
@@ -210,6 +213,8 @@ export const createPDF = (
         // Text length times a 5mm gap between lines + 10mm gap between paragraphs.
         y += text.length * 5 + 10;
     });
+
+    addLogoToPages(doc, logo);
 
     doc.save(`${name}-numerology-report-pdf`);
 };

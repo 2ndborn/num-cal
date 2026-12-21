@@ -38,6 +38,7 @@ const menu = document.getElementById("menu");
 const table = document.getElementById("tables");
 const est = document.getElementById("est");
 const refreshed = document.getElementById("refreshed");
+const cancel = document.getElementById("cancel");
 const share = document.getElementById("share-result");
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -52,7 +53,9 @@ mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }); // moves to year input if max length is reached.
 
+
 refreshed.addEventListener("click", refresh);
+cancel.addEventListener("click", refresh);
 
 const shares = async () => {
     const reading = buildReading(
