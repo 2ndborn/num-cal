@@ -16,7 +16,7 @@ export const alphabet = [
     {name: "o", num: 15, reduced: 6, vowel: true},
     {name: "p", num: 16, reduced: 7, vowel: false},
     {name: "q", num: 17, reduced: 8, vowel: false},
-    {name: "r", num: 18, reduced: 1, vowel: false},
+    {name: "r", num: 18, reduced: 9, vowel: false},
     {name: "s", num: 19, reduced: 1, vowel: false},
     {name: "t", num: 20, reduced: 2, vowel: false},
     {name: "u", num: 21, reduced: 3, vowel: true},
