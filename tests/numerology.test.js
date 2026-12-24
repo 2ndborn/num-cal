@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom'
 import { describe, expect, jest } from "@jest/globals";
-import { dayMonthReduce, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, destiny, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { soulResults } from '../assets/data/soulUrge.js';
+import { getKarmicResults } from '../assets/calculations/buildReading.js';
 
 describe("reduceMinor", () => {
     test('reduces 28 to 1', () => {
@@ -72,10 +73,10 @@ describe("nameNumbers", () => {
         expect(nameNumbers("John Smith")).toEqual({
             major: 8,
             minor: 8,
-            soulU: 6,
-            soulMajor: 6,
-            perso: 2,
-            persoMajor: 11,
+            soulMinor: 6,
+            soulMajor: 15,
+            personMinor: 2,
+            personMajor: 11,
             karmic: [3, 7]
         });
     });
@@ -90,7 +91,7 @@ describe("nameNumbers", () => {
 
     test("returns fallback Soul Urge data when no vowels exist", () => {
         const result = nameNumbers("MC");
-        expect(result.soulU).toBe(0);
+        expect(result.soulMinor).toBe(0);
         expect(result.soulMajor).toBe(0);
     });
     test("returns Not Available for names without vowels", () => {
@@ -120,6 +121,14 @@ describe("karmic lesson", () => {
 
         expect(result).toEqual([3, 4, 5, 6, 7, 8, 9]);
     });
+
+    test("reduces compound number if value is above 78", () => {
+        const result = nameNumbers("iiiiiiiiiirrrrrrrrr");
+
+        expect(result.major).toBe(9);
+        expect(result.soulMajor).toBe(9);
+        expect(result.personMajor).toBe(9);
+    })
 })
 
 describe("getKarmicResults", () => {
@@ -127,7 +136,7 @@ describe("getKarmicResults", () => {
         const result = getKarmicResults([]);
 
         expect(result).toHaveLength(1);
-        expect(result[0].number).toBe(0);
+        expect(result[0].num).toBe(0);
         expect(result[0].title).toBe("Not Available");
     });
 });
