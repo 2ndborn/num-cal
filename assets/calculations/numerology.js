@@ -56,16 +56,16 @@ export const lifePath = (day, month, year) => {
 }
 
 export const nameNumbers = (name) => {
-    const spaces = name.trim().toLowerCase().replace(/\s+/g, "")
-    const array = Array.from(spaces); // changes input to ["a","b"]
+    const names = name.trim().toLowerCase().split(/\s+/g)
+    const array = Array.from(names.join("")); // changes input to ["a","b"]
     console.log("array:", array)
-    const total = destiny(array);
+    const total = destiny(names);
     const soul = soulUrge(array);
     const person = personality(array);
     const karmicResult = karmicNumber(array);
     return {
-        major: reduceMajor(total), 
-        minor: reduceMinor(total),
+        major: total.compound, 
+        minor: total.final,
         soulMajor: reduceMajor(soul), 
         soulU: reduceMinor(soul),
         persoMajor: reduceMajor(person), 
@@ -74,15 +74,28 @@ export const nameNumbers = (name) => {
     }
 }
 
-export const destiny = (input) => {
-    const find = input.map(arr => alphabet.find(a => a.name === arr));
-    // Maps through the object to find letters that match letters in arr
-    console.log("value:", find)
-    const mp = find.map(f => f.num)
-    // Maps those objects to create an array with number values
-    console.log("map:", mp)
-    const total = mp.reduce((acc, num) => acc + num, 0)
-    return total
+export const destiny = (names) => {
+    const totals = names.map(name => {
+        const numbers = Array.from(name)
+        .map(num => alphabet.find(a => a.name === num))
+        .map(obj => obj.reduced)
+        const sum = numbers.reduce((a, b) => a + b, 0)
+        return reduceMajor(sum)
+    })
+
+    const compound = totals.reduce((a, b) => a + b, 0);
+    const final = reduceMinor(compound);
+
+    return {totals, compound, final}
+
+    // const find = input.map(arr => alphabet.find(a => a.name === arr));
+    // // Maps through the object to find letters that match letters in arr
+    // console.log("value:", find)
+    // const mp = find.map(f => f.num)
+    // // Maps those objects to create an array with number values
+    // console.log("map:", mp)
+    // const total = mp.reduce((acc, num) => acc + num, 0)
+    // return total
 }
 
 export const soulUrge = (input) => {
