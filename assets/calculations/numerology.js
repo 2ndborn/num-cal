@@ -29,6 +29,15 @@ export const dayMonthReduce = (n) => {
     return n
 }
 
+export const reduceCompound = (n) => {
+    n = Number(n);
+    while (n > 78) {
+        n = Array.from(String(n), Number)
+            .reduce((a, b) => a + b, 0);
+    }
+    return n
+}
+
 export const getResults = (data, num) => {
     // finds the content that matches the number
     return (
@@ -60,16 +69,16 @@ export const nameNumbers = (name) => {
     const array = Array.from(names.join("")); // changes input to ["a","b"]
     console.log("array:", array)
     const total = destiny(names);
-    const soul = soulUrge(array);
-    const person = personality(array);
+    const soul = soulUrge(names);
+    const person = personality(names);
     const karmicResult = karmicNumber(array);
     return {
         major: total.compound, 
         minor: total.final,
-        soulMajor: reduceMajor(soul), 
-        soulU: reduceMinor(soul),
-        persoMajor: reduceMajor(person), 
-        perso: reduceMinor(person),
+        soulMajor: soul.compound, 
+        soulMinor: soul.final,
+        personMajor: person.compound, 
+        personMinor: person.final,
         karmic: karmicResult
     }
 }
@@ -79,40 +88,60 @@ export const destiny = (names) => {
         const numbers = Array.from(name)
         .map(num => alphabet.find(a => a.name === num))
         .map(obj => obj.reduced)
-        const sum = numbers.reduce((a, b) => a + b, 0)
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        console.log("destinySum:", sum)
         return reduceMajor(sum)
     })
 
-    const compound = totals.reduce((a, b) => a + b, 0);
+    const calculate = totals.reduce((a, b) => a + b, 0);
+    // If totals total is 79 or greater reduce again.
+    const compound = reduceCompound(calculate);
+
     const final = reduceMinor(compound);
 
-    return {totals, compound, final}
-
-    // const find = input.map(arr => alphabet.find(a => a.name === arr));
-    // // Maps through the object to find letters that match letters in arr
-    // console.log("value:", find)
-    // const mp = find.map(f => f.num)
-    // // Maps those objects to create an array with number values
-    // console.log("map:", mp)
-    // const total = mp.reduce((acc, num) => acc + num, 0)
-    // return total
+    return {totals, calculate, compound, final};
 }
 
-export const soulUrge = (input) => {
-    const vowels = input.map(arr => alphabet.find(a => a.name === arr))
-    .filter(obj => obj && obj.vowel).map(v => v.num);
-    console.log("urge:", vowels)
-    const total = vowels.reduce((a, b) => a + b, 0);
-    return total
+export const soulUrge = (names) => {
+    const totals = names.map(name => {
+        const numbers = Array.from(name).map(num =>
+            alphabet.find(a => a.name === num))
+            .filter(v => v.vowel)
+            .map(obj => obj.reduced)
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        console.log("soulSum:", sum)
+        return reduceMajor(sum);
+    })
+
+    const calculate = totals.reduce((a, b) => a + b, 0);
+    // If totals total is 79 or greater reduce again.
+    const compound = reduceCompound(calculate);
+
+    const final = reduceMinor(compound);
+    console.log({totals, compound, final})
+    return {
+        totals, calculate, compound, final
+    }
 }
 
-export const personality = (input) => {
-    const consonants = input.map(arr => alphabet.find(a => a.name === arr))
-    .filter(obj => obj && !obj.vowel).map(v => v.num);
-    console.log("personality:", consonants)
-    const total = consonants.reduce((a, b) => a + b, 0);
-    console.log("num:", total)
-    return total
+export const personality = (names) => {
+    const totals = names.map(name => {
+        const numbers = Array.from(name)
+        .map(num => alphabet.find(a => a.name === num))
+        .filter(v => v && !v.vowel)
+        .map(obj => obj.reduced);
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        console.log("personSum:", sum)
+        return reduceMajor(sum);
+    });
+
+    const calculate = totals.reduce((a, b) => a + b, 0);
+    // If totals total is 79 or greater reduce again.
+    const compound = reduceCompound(calculate);
+
+    const final = reduceMinor(compound);
+
+    return {totals, calculate, compound, final}
 }
 
 export const karmicNumber = (input) => {
