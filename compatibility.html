@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+    name="description"
+    content="Generate a personalised numerology reading based on your name and date of birth. Explore Life Path, Destiny, Soul Urge, Personality, Pinnacle, and Challenge Numbers."
+    >
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://kit.fontawesome.com/23e3b6457b.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link 
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" 
+    rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="index.html" class="logo">
+                <img
+                 src="./assets/images/num_logo.png" 
+                 alt="num-cal logo"
+                 id="logo"
+                >
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active-page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="disclaimer.html">Disclaimer</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div id="ham">
+                <button 
+                    id="ham-bars"
+                    aria-label="Open navigation menu"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div id="menu">
+        <ul>
+            <li><a href="index.html" class="active-page">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <button id="topBtn" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <main class="home-container">
+        <div class="title header">
+            <h1>Compatibility Calculator</h1>
+            <hr>
+        </div>
+        <div class="calculator">
+            <h6>Person one</h6>
+            <div class="names">
+                <input type="text" id="com-input-one" required>
+                <label for="name-input-one">Full Name</label>
+            </div>
+            <div class="dob">
+                <div class="day">
+                    <input type="text" id="com-two-day" inputmode="numeric" maxlength="2" required>
+                    <label for="com-two-day">DD</label>
+                </div>
+                <div class="month">
+                    <input type="text" id="com-two-mon" inputmode="numeric" maxlength="2" required>
+                    <label for="com-two-mon">MM</label>
+                </div>
+                <div class="year">
+                    <input type="text" id="com-two-year" inputmode="numeric" maxlength="4" required>
+                    <label for="com-two-year">YYYY</label>
+                </div>
+            </div>
+            <h6>Person two</h6>
+            <div class="names">
+                <input type="text" id="com-input-two" required>
+                <label for="name-input-two">Full Name</label>
+            </div>
+            <div class="dob">
+                <div class="day">
+                    <input type="text" id="com-two-day" inputmode="numeric" maxlength="2" required>
+                    <label for="com-two-day">DD</label>
+                </div>
+                <div class="month">
+                    <input type="text" id="com-two-mon" inputmode="numeric" maxlength="2" required>
+                    <label for="com-two-mon">MM</label>
+                </div>
+                <div class="year">
+                    <input type="text" id="com-two-year" inputmode="numeric" maxlength="4" required>
+                    <label for="com-two-year">YYYY</label>
+                </div>
+            </div>  
+            <button id="com-btn" disabled>Calculate Compatibility</button>
+        </div>
+        <button id="cancel">Cancel <i class="fa-solid fa-rotate-left"></i></button>
+    </main>
+    <section class="summary results-section">
+        <h2>Summary</h2>
+        <table id="tables" class="summary-table"></table>
+    </section>
+    <hr class="hr">
+    <section class="carousel-section results-section">
+        <div class="slide-header">
+            <h2>Core Numbers</h2>
+            <p>
+                In numerology, the Core Numbers act like your personal operating
+                blueprint, split between what you were born into and who you are
+                becoming.
+            </p>
+        </div>
+        <div id="cards" class="cards core carousel-container"></div>
+        <div class="btns">
+            <button id="prv"><i class="fa-solid fa-angle-left"></i></button>
+            <div id="core-dot"></div>   
+            <button id="nxt"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+    <hr class="hr">
+    <div class="save-section results-section">
+        <div class="save">
+            <button id="save">Save my results</button>
+        </div>
+        <div class="refresh-share">
+            <button id="refreshed">Retry <i class="fa-solid fa-rotate-left"></i></button>
+            <button id="share-result">Share <i class="fa-solid fa-share-nodes"></i></button>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-one">
+            <div>
+                <p>Menu</p>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <p>Contact</p>
+                <table class="footer-table">
+                    <tr>
+                        <td><i class="fa-solid fa-envelope"></i></td>
+                        <td>noemail@calculator.com</td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-phone-flip"></i></td>
+                        <td>07900 121 454</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a 
+                            href="https://github.com/2ndborn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Visit my GitHub profile"
+                            ></a>
+                            <i class="fa-brands fa-github"></i>
+                        </td>
+                        <td>github/2ndborn</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="footer-two">
+            <p>
+                &copy; <span id="est"></span> Numerology Calculator. All rights reversed
+                Numerology is for entertainment and self-exploration purposes only. Not
+                professional advice.
+            </p>
+        </div>
+    </footer>
+    <script type="module" src="assets/js/compatibility.js"></script>
+</body>
+</html>

@@ -53,7 +53,6 @@ mon.addEventListener("input", () => {
     if (mon.value.length === mon.maxLength) year.focus();
 }); // moves to year input if max length is reached.
 
-
 refreshed.addEventListener("click", refresh);
 cancel.addEventListener("click", refresh);
 
