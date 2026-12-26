@@ -356,7 +356,7 @@ footer a:hover {
 }
 
 #btn:disabled,
-#com-btn {
+#com-btn:disabled {
     background-color: #480355b3;
     cursor: not-allowed;
 }

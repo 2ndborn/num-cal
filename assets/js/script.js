@@ -3,7 +3,7 @@ import { createPDF } from "../pdf/pdfGenerator.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { refresh, revealBtn, scrollToTop } from "../ui/scrollBtn.js";
-import { age, yearToDate } from "../utils/dateHelpers.js";
+import { age, isDateValid, yearToDate } from "../utils/dateHelpers.js";
 import { formatNumbers, nameFormat } from "../utils/formatters.js";
 
 const day = document.getElementById("day");
@@ -214,24 +214,6 @@ const allResults = () => {
     createCarousel(
         ChallengeCards, challenges, renderChallenge, challengePrv, challengeNxt, 
         chalDot
-    );
-};
-
-const isDateValid = (day, month, year) => {
-    if (year.length !== 4) {
-        return false
-    }
-    
-    const date = new Date(
-        Number(year), 
-        Number(month) - 1, 
-        Number(day)
-    );
-
-    return (
-        date.getFullYear() === Number(year) &&
-        date.getMonth() === Number(month) - 1 &&
-        date.getDate() === Number(day)
     );
 };
 

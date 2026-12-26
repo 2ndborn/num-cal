@@ -30,6 +30,24 @@ export const age = (day, mon, year, today = new Date()) => {
     return age;
 };
 
+export const isDateValid = (day, month, year) => {
+    if (year.length !== 4) {
+        return false
+    }
+    
+    const date = new Date(
+        Number(year), 
+        Number(month) - 1, 
+        Number(day)
+    );
+
+    return (
+        date.getFullYear() === Number(year) &&
+        date.getMonth() === Number(month) - 1 &&
+        date.getDate() === Number(day)
+    );
+};
+
 export const getSuffix = (day) => {
     day = Number(day);
     const first = [1, 21, 31];
@@ -52,3 +70,4 @@ export const yearToDate = () => {
     const year = current.getFullYear();
     return year;
 };
+
