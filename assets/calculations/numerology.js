@@ -1,5 +1,6 @@
 import { alphabet } from "../data/alphabet.js";
 import { challengeData } from "../data/challengeData.js";
+import { destinyComData } from "../data/destinyComData.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 
 export const reduceMinor = (n) => {
@@ -187,5 +188,27 @@ export const challengeNumber = (day, mon, year) => {
         second: getResults(challengeData, two),
         third: getResults(challengeData, three),
         fourth: getResults(challengeData, four),
+    }
+}
+
+export const getCompatibilityKey = (name1, name2, data) => {
+    const key = [name1, name2]
+    .sort((a, b) => a - b).join("-");
+
+    return data[key] ?? null;
+}
+
+export const getCompatibilityNumbers = (input1, input2) => {
+    const personOne = nameNumbers(input1);
+    const personTwo = nameNumbers(input2);
+
+    const destinyCompatibility = getCompatibilityKey(
+        personOne.minor, 
+        personTwo.minor,
+        destinyComData
+    );
+    
+    return {
+        destinyCompatibility,
     }
 }

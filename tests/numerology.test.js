@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom'
 import { describe, expect, jest } from "@jest/globals";
-import { dayMonthReduce, destiny, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, destiny, getCompatibilityKey, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { soulResults } from '../assets/data/soulUrge.js';
 import { getKarmicResults } from '../assets/calculations/buildReading.js';
+import { destinyComData } from '../assets/data/destinyComData.js';
 
 describe("reduceMinor", () => {
     test('reduces 28 to 1', () => {
@@ -140,3 +141,25 @@ describe("getKarmicResults", () => {
         expect(result[0].title).toBe("Not Available");
     });
 });
+
+describe("getCompatibilityKey", () => {
+    test("returns the correct interpretation regardless of order", () => {
+        const result = getCompatibilityKey(4, 9, destinyComData);
+        const result2 = getCompatibilityKey(9, 4, destinyComData);
+        expect(result.title).toBe("The Practical Humanitarians")
+        expect(result.rating).toEqual(3.5)
+        expect(result).toEqual(result2)
+    })
+
+    test("returns null when no matching interpretation exists", () => {
+        const result = getCompatibilityKey(4, 11, destinyComData);
+
+        expect(result).toBeNull();
+    });
+
+    test("test interpretations with the same number", () => {
+        const result = getCompatibilityKey(4, 4, destinyComData);
+        expect(result.title).toBe("The Foundation Builders");
+        expect(result.rating).toEqual(4.0);
+    })
+})

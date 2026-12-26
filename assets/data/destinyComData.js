@@ -1,4 +1,4 @@
-export const destinyCompatibility = {
+export const destinyComData = {
     "1-1": {
         title: `The Power Couple`,
         rating: 4.0,
