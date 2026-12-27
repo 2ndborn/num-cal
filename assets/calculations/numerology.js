@@ -1,6 +1,7 @@
 import { alphabet } from "../data/alphabet.js";
 import { challengeData } from "../data/challengeData.js";
 import { destinyComData } from "../data/destinyComData.js";
+import {soulComData} from "../data/soulComData.js"
 import { pinnacleData } from "../data/pinnacleData.js";
 
 export const reduceMinor = (n) => {
@@ -214,7 +215,7 @@ export const getCompatibilityNumbers = (input1, input2) => {
     const soulCompatibility = getCompatibilityKey(
         personOne.minor, 
         personTwo.minor,
-        soulCom
+        soulComData
     );
     
     return {

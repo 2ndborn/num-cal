@@ -558,7 +558,7 @@ footer a:hover {
 }
 
 #core-dot, #kar-dot,
-#pin-dot, #chal-dot {
+#pin-dot, #chal-dot, #dot {
     display: flex;
     margin: 10px 0;
 }
