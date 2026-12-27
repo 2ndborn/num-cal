@@ -111,7 +111,7 @@ const allResults = () => {
     );
     console.log(reading)
 
-    const comResults = getCompatibilityResults(reading.destiny, reading.soul)
+    const comResults = getCompatibilityResults(reading.destiny, reading.soul,reading.personality)
     console.log(comResults)
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);

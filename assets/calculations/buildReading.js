@@ -27,9 +27,11 @@ export const getCoreResults = (
 export const getCompatibilityResults = (
     destiny,
     soul,
+    person
 ) => [
         { id: 2, name: "The Destiny Numbers", key: destiny.key, data: destiny.interpretation},
         { id: 3, name: "The Soul Urge Numbers", key: soul.key, data: soul.interpretation},
+        { id: 4, name: "The Soul Urge Numbers", key: person.key, data: person.interpretation},
     ];
 
 export const getPinnacleResults = (pinnacle, lp) => [
@@ -82,9 +84,11 @@ export const buildReading = (name, day, month, year) => {
 export const buildCompatibilityReading = (name1, name2) => {
     const {destinyCompatibility} = getCompatibilityNumbers(name1, name2);
     const {soulCompatibility} = getCompatibilityNumbers(name1, name2);
+    const {personCompatibility} = getCompatibilityNumbers(name1, name2);
 
     return {
         destiny: destinyCompatibility,
-        soul: soulCompatibility
+        soul: soulCompatibility,
+        personality: personCompatibility
     }
 }
