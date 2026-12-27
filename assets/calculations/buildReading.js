@@ -6,7 +6,7 @@ import { mature } from "../data/mature.js";
 import { personNum } from "../data/personNum.js";
 import { soulResults } from "../data/soulUrge.js";
 import { getMonth, getSuffix } from "../utils/dateHelpers.js";
-import { challengeNumber, getResults, lifePath, maturityNumber, nameNumbers, pinnacleNumber } from "./numerology.js";
+import { challengeNumber, getCompatibilityNumbers, getResults, lifePath, maturityNumber, nameNumbers, pinnacleNumber } from "./numerology.js";
 
 export const getCoreResults = (
     life,
@@ -22,6 +22,12 @@ export const getCoreResults = (
         { id: 3, name: "Soul Urge Number", data: soul, },
         { id: 4, name: "Personality Number", data: person, },
         { id: 5, name: "Maturity Number", data: maturity, }
+    ];
+
+export const getCompatibilityResults = (
+    destiny,
+) => [
+        { id: 2, name: "The Destiny Numbers", key: destiny.key, data: destiny.interpretation, },
     ];
 
 export const getPinnacleResults = (pinnacle, lp) => [
@@ -68,5 +74,13 @@ export const buildReading = (name, day, month, year) => {
     return {
         lp, dn, mat, life, birthDate, destiny, dob,
         soul, person, maturity, pinnacle, challenge, karmic
+    }
+}
+
+export const buildCompatibilityReading = (name1, name2) => {
+    const {destinyCompatibility} = getCompatibilityNumbers(name1, name2)
+
+    return {
+        destiny: destinyCompatibility
     }
 }

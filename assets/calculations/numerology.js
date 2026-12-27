@@ -195,7 +195,10 @@ export const getCompatibilityKey = (name1, name2, data) => {
     const key = [name1, name2]
     .sort((a, b) => a - b).join("-");
 
-    return data[key] ?? null;
+    return {
+        key,
+        interpretation: data[key] ?? null
+    };
 }
 
 export const getCompatibilityNumbers = (input1, input2) => {
