@@ -2,7 +2,7 @@ import { buildCompatibilityReading, getCompatibilityResults } from "../calculati
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { revealBtn, scrollToTop } from "../ui/scrollBtn.js";
-import { isDateValid } from "../utils/dateHelpers.js";
+import { isDateValid, yearToDate } from "../utils/dateHelpers.js";
 
 const hamBtn = document.getElementById("ham-bars");
 const menu = document.getElementById("menu");
@@ -23,8 +23,8 @@ const cards = document.getElementById("cards");
 const dots = document.getElementById("dot");
 const prv = document.getElementById("prv");
 const nxt = document.getElementById("nxt");
-const rating = document.getElementById("rating");
-
+const table = document.getElementById("tables");
+const est = document.getElementById("est");
 
 initMobileMenu(hamBtn, menu);
 revealBtn(topBtn);
@@ -78,8 +78,8 @@ const getRatingClass = (rating) => {
 const renderCompatibilityCard = (result) => `
     <div class="card-header">
         <div>
-            <p class="slide-title">${result.name}</p>
-            <p>${result.data.title} ${result.key}</p>
+            <p class="slide-title">${result.name}: ${result.key}</p>
+            <p>${result.data.title}</p>
         </div>
         <div>
             <span id="rating" class="${getRatingClass(result.data.rating)}">
@@ -88,15 +88,22 @@ const renderCompatibilityCard = (result) => `
         </div>
     </div>
     <div class="card-body">
-        <div>
-            <h4>Summary:</h4>
-            <p>${result.data.summary}</p>
-        </div>
-        
-        <h4>Description:</h4>
-        <p>${result.data.strengths}</p>
+        <p><strong>Strengths:</strong> ${result.data.strengths}</p>
+        <p><strong>Challenges:</strong> ${result.data.challenges}</p>
+        <p><strong>Advice:</strong> ${result.data.advice}</p>
+        <p><strong>Summary:</strong> ${result.data.summary}</p>
     </div>
     `;
+
+const summaryRender = (results) => {
+    return results.map(r => `
+        <tr>
+            <td>${r.name}</td>
+            <td>${r.key}</td>
+            <td>${r.data.title}</td>
+        </tr>
+    `).join("");
+};
 
 const allResults = () => {
     const reading = buildCompatibilityReading(
@@ -109,8 +116,7 @@ const allResults = () => {
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);
 
-    // table.innerHTML = `${summaryRender(cores)}`;
-    // createCarousel(cards, cores, renderCoreCard, prv, nxt, coreDot);
+    table.innerHTML = `${summaryRender(comResults)}`;
 };
 
 const showResults = () => {
@@ -135,3 +141,4 @@ const showResults = () => {
 };
 
 comBtn.addEventListener("click", showResults);
+est.innerHTML = yearToDate();

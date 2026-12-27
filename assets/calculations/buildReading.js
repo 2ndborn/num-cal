@@ -78,7 +78,8 @@ export const buildReading = (name, day, month, year) => {
 }
 
 export const buildCompatibilityReading = (name1, name2) => {
-    const {destinyCompatibility} = getCompatibilityNumbers(name1, name2)
+    const {destinyCompatibility} = getCompatibilityNumbers(name1, name2);
+    const {destinyCompatibility} = getCompatibilityNumbers(name1, name2);
 
     return {
         destiny: destinyCompatibility

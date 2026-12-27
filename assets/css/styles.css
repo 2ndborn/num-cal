@@ -374,11 +374,16 @@ footer a:hover {
 
 .summary-table td {
     padding: 0.5rem 0;
+    min-width: 40px;
 }
 
 .summary-table td:nth-child(2) {
     text-align: center;
     padding: 0 20px;
+}
+
+.com-table tr {
+    font-size: 0.95rem!important;
 }
 
 .results-section{

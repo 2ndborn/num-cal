@@ -210,8 +210,15 @@ export const getCompatibilityNumbers = (input1, input2) => {
         personTwo.minor,
         destinyComData
     );
+
+    const soulCompatibility = getCompatibilityKey(
+        personOne.minor, 
+        personTwo.minor,
+        soulCom
+    );
     
     return {
         destinyCompatibility,
+        soulCompatibility
     }
 }
