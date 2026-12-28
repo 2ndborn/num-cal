@@ -80,6 +80,8 @@ const renderCompatibilityCard = (result) => `
         <div>
             <p class="slide-title">${result.name}: ${result.key}</p>
             <p>${result.data.title}</p>
+            <p>${result.firstNameOne}: ${result.numberOne}</p>
+            <p>${result.firstNameTwo}: ${result.numberTwo}</p>
         </div>
         <div>
             <span id="rating" class="${getRatingClass(result.data.rating)}">
@@ -107,12 +109,18 @@ const summaryRender = (results) => {
 
 const allResults = () => {
     const reading = buildCompatibilityReading(
-        nameInputOne.value, nameInputTwo.value
+        nameInputOne.value, nameInputTwo.value,
+        comDayOne.value,
+        comMonOne.value,
+        comYearOne.value,
+
+        comDayTwo.value,
+        comMonTwo.value,
+        comYearTwo.value
     );
     console.log(reading)
 
-    const comResults = getCompatibilityResults(reading.destiny, reading.soul,reading.personality)
-    console.log(comResults)
+    const comResults = getCompatibilityResults(reading);
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);
 

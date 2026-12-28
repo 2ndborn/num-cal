@@ -25,13 +25,58 @@ export const getCoreResults = (
     ];
 
 export const getCompatibilityResults = (
-    destiny,
-    soul,
-    person
+    reading
 ) => [
-        { id: 2, name: "The Destiny Numbers", key: destiny.key, data: destiny.interpretation},
-        { id: 3, name: "The Soul Urge Numbers", key: soul.key, data: soul.interpretation},
-        { id: 4, name: "The Soul Urge Numbers", key: person.key, data: person.interpretation},
+        {
+            id: 0, 
+            name: "The Life Path Numbers", 
+            firstNameOne: reading.firstNameOne,
+            firstNameTwo: reading.firstNameTwo,
+            numberOne: reading.numOne,
+            numberTwo: reading.numTwo,
+            key: reading.life.key, 
+            data: reading.life.interpretation 
+        },
+        {
+            id: 1,
+            name: "The Birth-Day Numbers",
+            firstNameOne: reading.firstNameOne,
+            firstNameTwo: reading.firstNameTwo,
+            numberOne: reading.birthOne,
+            numberTwo: reading.birthTwo,
+            key: reading.birthday.key,
+            data: reading.birthday.interpretation
+        },
+        {
+            id: 2,
+            name: "The Destiny Numbers",
+            firstNameOne: reading.firstNameOne,
+            firstNameTwo: reading.firstNameTwo,
+            numberOne: reading.personOne.minor,
+            numberTwo: reading.personTwo.minor,
+            key: reading.destiny.key,
+            data: reading.destiny.interpretation
+        },
+        {
+            id: 3, 
+            name: "The Soul Urge Numbers", 
+            firstNameOne: reading.firstNameOne,
+            firstNameTwo: reading.firstNameTwo,
+            numberOne: reading.personOne.soulMinor,
+            numberTwo: reading.personTwo.soulMinor,
+            key: reading.soul.key, 
+            data: reading.soul.interpretation 
+        },
+        {
+            id: 4, 
+            name: "The Personality Numbers", 
+            firstNameOne: reading.firstNameOne,
+            firstNameTwo: reading.firstNameTwo,
+            numberOne: reading.personOne.personMinor,
+            numberTwo: reading.personTwo.personMinor,
+            key: reading.personality.key, 
+            data: reading.personality.interpretation 
+        },
     ];
 
 export const getPinnacleResults = (pinnacle, lp) => [
@@ -81,13 +126,43 @@ export const buildReading = (name, day, month, year) => {
     }
 }
 
-export const buildCompatibilityReading = (name1, name2) => {
-    const {destinyCompatibility} = getCompatibilityNumbers(name1, name2);
-    const {soulCompatibility} = getCompatibilityNumbers(name1, name2);
-    const {personCompatibility} = getCompatibilityNumbers(name1, name2);
+export const buildCompatibilityReading = (
+    name1, name2,
+    day1, month1, year1,
+    day2, month2, year2
+) => {
+    const {
+        firstNameOne,
+        firstNameTwo,
+        personOne,
+        personTwo,
+        numOne,
+        numTwo,
+        birthOne,
+        birthTwo,
+        lifePathCompatibility,
+        birthDayCompatibility,
+        destinyCompatibility,
+        soulCompatibility,
+        personCompatibility
+    } = getCompatibilityNumbers(
+        name1, name2,
+        day1, month1, year1,
+        day2, month2, year2
+    );
 
     return {
+        firstNameOne,
+        firstNameTwo,
+        personOne,
+        personTwo,
+        numOne,
+        numTwo,
+        birthOne,
+        birthTwo,
         destiny: destinyCompatibility,
+        life: lifePathCompatibility,
+        birthday: birthDayCompatibility,
         soul: soulCompatibility,
         personality: personCompatibility
     }

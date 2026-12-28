@@ -1,8 +1,10 @@
 import { alphabet } from "../data/alphabet.js";
 import { challengeData } from "../data/challengeData.js";
 import { destinyComData } from "../data/destinyComData.js";
-import {soulComData} from "../data/soulComData.js"
-import {personComData} from "../data/personComData.js"
+import { lifePathComData } from "../data/lifePathComData.js";
+import { birthdayComData } from "../data/birthComData.js";
+import {soulComData} from "../data/soulComData.js";
+import {personComData} from "../data/personComData.js";
 import { pinnacleData } from "../data/pinnacleData.js";
 
 export const reduceMinor = (n) => {
@@ -82,7 +84,8 @@ export const nameNumbers = (name) => {
         soulMinor: soul.final,
         personMajor: person.compound, 
         personMinor: person.final,
-        karmic: karmicResult
+        karmic: karmicResult,
+        firstName: names[0]
     }
 }
 
@@ -193,8 +196,8 @@ export const challengeNumber = (day, mon, year) => {
     }
 }
 
-export const getCompatibilityKey = (name1, name2, data) => {
-    const key = [name1, name2]
+export const getCompatibilityKey = (input1, input2, data) => {
+    const key = [input1, input2]
     .sort((a, b) => a - b).join("-");
 
     return {
@@ -203,14 +206,45 @@ export const getCompatibilityKey = (name1, name2, data) => {
     };
 }
 
-export const getCompatibilityNumbers = (input1, input2) => {
+export const getCompatibilityNumbers = (
+    input1, 
+    input2,
+    day1, month1, year1,
+    day2, month2, year2,
+) => {
     const personOne = nameNumbers(input1);
     const personTwo = nameNumbers(input2);
+    const lifeOne = lifePath(day1, month1, year1,);
+    const lifeTwo = lifePath(day2, month2, year2,);
+    const masterNumbers = [11, 22, 33];
+    const numOne = masterNumbers.includes(lifeOne.major) 
+        ? lifeOne.major : lifeOne.minor;
+    
+    const numTwo = masterNumbers.includes(lifeTwo.major) 
+        ? lifeTwo.major : lifeTwo.minor;
+
+    const birthOne = masterNumbers.includes(lifeOne.dayMajor) 
+        ? lifeOne.dayMajor : lifeOne.dayMinor;
+    
+    const birthTwo = masterNumbers.includes(lifeTwo.dayMajor) 
+        ? lifeTwo.dayMajor : lifeTwo.dayMinor;
 
     const destinyCompatibility = getCompatibilityKey(
         personOne.minor, 
         personTwo.minor,
         destinyComData
+    );
+    
+    const lifePathCompatibility = getCompatibilityKey(
+        numOne,
+        numTwo,
+        lifePathComData
+    );
+
+    const birthDayCompatibility = getCompatibilityKey(
+        birthOne,
+        birthTwo,
+        birthdayComData
     );
 
     const soulCompatibility = getCompatibilityKey(
@@ -226,7 +260,17 @@ export const getCompatibilityNumbers = (input1, input2) => {
     );
     
     return {
+        firstNameOne: personOne.firstName,
+        firstNameTwo: personTwo.firstName,
+        personOne,
+        personTwo,
+        numOne,
+        numTwo,
+        birthOne,
+        birthTwo,
         destinyCompatibility,
+        lifePathCompatibility,
+        birthDayCompatibility,
         soulCompatibility,
         personCompatibility
     }
