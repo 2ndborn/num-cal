@@ -79,9 +79,12 @@ const renderCompatibilityCard = (result) => `
     <div class="card-header">
         <div>
             <p class="slide-title">${result.name}: ${result.key}</p>
+            <p class="com-names">
+                ${result.firstNameOne.charAt(0).toUpperCase() + result.firstNameOne.slice(1)}: ${result.numberOne}
+                &
+                ${result.firstNameTwo.charAt(0).toUpperCase() + result.firstNameTwo.slice(1)}: ${result.numberTwo}
+            </p>
             <p>${result.data.title}</p>
-            <p>${result.firstNameOne}: ${result.numberOne}</p>
-            <p>${result.firstNameTwo}: ${result.numberTwo}</p>
         </div>
         <div>
             <span id="rating" class="${getRatingClass(result.data.rating)}">
