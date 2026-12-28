@@ -1,7 +1,7 @@
 export const destinyComData = {
     "1-1": {
         title: `The Power Couple`,
-        rating: 4.0,
+        rating: 3.5,
         summary: `Two independent, ambitious individuals create a relationship driven 
         by determination, confidence and a shared desire to succeed. Both partners value 
         personal achievement and naturally understand each other's need for independence.`,
@@ -75,7 +75,7 @@ export const destinyComData = {
 
     "1-6": {
         title: `The Protector and the Provider`,
-        rating: 4.5,
+        rating: 4.0,
         summary: `This pairing brings together personal ambition and devotion to loved ones. The independence 
         of 1 can complement the nurturing and responsible qualities of 6.`,
         strengths: `Loyalty, determination and a shared desire to create security can support a committed 
@@ -101,7 +101,7 @@ export const destinyComData = {
 
     "1-8": {
         title: `The Ambitious Alliance`,
-        rating: 4.0,
+        rating: 3.5,
         summary: `A powerful pairing associated with leadership, achievement and material success. Both numbers 
         possess determination and a strong desire to influence their circumstances.`,
         strengths: `Shared ambition, resilience and practical determination can help this couple achieve significant 
@@ -539,7 +539,7 @@ export const destinyComData = {
 
     "7-9": {
         title: `The Enlightened Hearts`,
-        rating: 4.5,
+        rating: 4.0,
         summary: `A reflective relationship combining intellectual curiosity with compassion and broader ideals.`,
         strengths: `Thoughtfulness, empathy and shared interest in meaningful questions can encourage personal growth.`,
         challenges: `Emotional withdrawal, unrealistic expectations or differences in social engagement may create distance.`,
@@ -549,7 +549,7 @@ export const destinyComData = {
 
     "8-8": {
         title: `The Power Partners`,
-        rating: 4.0,
+        rating: 3.5,
         summary: `An ambitious relationship between two determined individuals who value achievement, 
         security and personal influence.`,
         strengths: `Resilience, confidence and shared ambition can support substantial achievements and 
