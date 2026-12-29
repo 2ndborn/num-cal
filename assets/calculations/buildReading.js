@@ -65,7 +65,8 @@ export const getCompatibilityResults = (
             numberOne: reading.personOne.soulMinor,
             numberTwo: reading.personTwo.soulMinor,
             key: reading.soul.key, 
-            data: reading.soul.interpretation 
+            data: reading.soul.interpretation,
+            status: reading.soul.status
         },
         {
             id: 4, 
@@ -75,7 +76,7 @@ export const getCompatibilityResults = (
             numberOne: reading.personOne.personMinor,
             numberTwo: reading.personTwo.personMinor,
             key: reading.personality.key, 
-            data: reading.personality.interpretation 
+            data: reading.personality.interpretation,
         },
     ];
 
@@ -150,7 +151,6 @@ export const buildCompatibilityReading = (
         day1, month1, year1,
         day2, month2, year2
     );
-
     return {
         firstNameOne,
         firstNameTwo,

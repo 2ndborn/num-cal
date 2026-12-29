@@ -75,7 +75,23 @@ const getRatingClass = (rating) => {
     return "rating-green";
 }
 
-const renderCompatibilityCard = (result) => `
+const renderCompatibilityCard = (result) => {
+    if (!result.data) {
+        return `<div class="card-header">
+                <p class="slide-title">${result.name}</p>
+            </div>
+
+            <div class="card-body">
+                <h4>Compatibility Reading Unavailable</h4>
+                <p>
+                    A Soul Urge compatibility reading cannot be calculated
+                    because one or both names contain no vowels.
+                    This does not indicate incompatibility.
+                </p>
+            </div>
+        `
+    }
+    return`
     <div class="card-header">
         <div>
             <p class="slide-title">${result.name}: ${result.key}</p>
@@ -99,13 +115,14 @@ const renderCompatibilityCard = (result) => `
         <p><strong>Summary:</strong> ${result.data.summary}</p>
     </div>
     `;
+}
 
 const summaryRender = (results) => {
     return results.map(r => `
         <tr>
             <td>${r.name}</td>
-            <td>${r.key}</td>
-            <td>${r.data.title}</td>
+            <td>${r?.key ?? "N/A"}</td>
+            <td>${r.data?.title ?? "Not available"}</td>
         </tr>
     `).join("");
 };
@@ -121,9 +138,10 @@ const allResults = () => {
         comMonTwo.value,
         comYearTwo.value
     );
-    console.log(reading)
+    console.log(reading.soul)
 
     const comResults = getCompatibilityResults(reading);
+    console.log("reading:", comResults)
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);
 

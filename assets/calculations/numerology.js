@@ -200,9 +200,13 @@ export const getCompatibilityKey = (input1, input2, data) => {
     const key = [input1, input2]
     .sort((a, b) => a - b).join("-");
 
+    const interpretation = data[key] ?? null;
+    const status = interpretation === null ? "missing" : "success";
+
     return {
         key,
-        interpretation: data[key] ?? null
+        interpretation,
+        status
     };
 }
 
@@ -247,17 +251,31 @@ export const getCompatibilityNumbers = (
         birthdayComData
     );
 
-    const soulCompatibility = getCompatibilityKey(
-        personOne.soulMinor, 
-        personTwo.soulMinor,
-        soulComData
-    );
-
+    const soulCompatibility =
+        personOne.soulMinor === 0 || personTwo.soulMinor === 0 ?
+            {
+                key: null,
+                interpretation: null,
+                status: "unavailable"
+            } 
+            : getCompatibilityKey(
+                personOne.soulMinor,
+                personTwo.soulMinor,
+                soulComData
+            );
+    
     const personCompatibility = getCompatibilityKey(
         personOne.personMinor, 
         personTwo.personMinor,
         personComData
     );
+
+    console.log("Soul Urge numbers:", {
+        personOne: personOne.soulMinor,
+        personTwo: personTwo.soulMinor
+    });
+
+    console.log("Soul compatibility:", soulCompatibility);
     
     return {
         firstNameOne: personOne.firstName,
