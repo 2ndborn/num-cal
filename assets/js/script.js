@@ -45,6 +45,10 @@ document.addEventListener("DOMContentLoaded", () => {
     nameInput.focus();
 });
 
+nameInput.addEventListener("input", () => {
+    cancel.classList.remove("hide")
+});
+
 day.addEventListener("input", () => {
     if (day.value.length === day.maxLength) mon.focus();
 }); // moves to month input if max length is reached
