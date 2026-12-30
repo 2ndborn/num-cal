@@ -124,7 +124,7 @@ footer a:hover {
 
 #menu a.active-page {
     color: #9d59aa; 
-    font-size: 1.35rem;
+    font-size: 1.48rem;
 }
 
 #menu li, .core-list li {
@@ -201,7 +201,7 @@ footer a:hover {
 
 .active-page {
     color: #9d59aa;
-    font-size: 1.48rem;
+    font-size: 1.35rem;
 }
 
 #topBtn.show {
@@ -374,7 +374,7 @@ footer a:hover {
 
 .summary-table td {
     padding: 0.5rem 0;
-    min-width: 40px;
+    min-width: 50px;
 }
 
 .summary-table td:nth-child(2) {

@@ -1,9 +1,11 @@
 import '@testing-library/jest-dom'
 import { describe, expect, jest } from "@jest/globals";
-import { dayMonthReduce, destiny, getCompatibilityKey, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
+import { dayMonthReduce, destiny, getCompatibilityKey, getCompatibilityNumbers, getResults, karmicNumber, lifePath, nameNumbers, reduceMajor, reduceMinor } from "../assets/calculations/numerology.js";
 import { soulResults } from '../assets/data/soulUrge.js';
 import { getKarmicResults } from '../assets/calculations/buildReading.js';
 import { destinyComData } from '../assets/data/destinyComData.js';
+import { soulComData } from '../assets/data/soulComData.js';
+import { lifePathComData } from '../assets/data/lifePathComData.js';
 
 describe("reduceMinor", () => {
     test('reduces 28 to 1', () => {
@@ -78,7 +80,8 @@ describe("nameNumbers", () => {
             soulMajor: 15,
             personMinor: 2,
             personMajor: 11,
-            karmic: [3, 7]
+            karmic: [3, 7],
+            firstName: "john"
         });
     });
     
@@ -146,20 +149,41 @@ describe("getCompatibilityKey", () => {
     test("returns the correct interpretation regardless of order", () => {
         const result = getCompatibilityKey(4, 9, destinyComData);
         const result2 = getCompatibilityKey(9, 4, destinyComData);
-        expect(result.title).toBe("The Practical Humanitarians")
-        expect(result.rating).toEqual(3.5)
-        expect(result).toEqual(result2)
+        expect(result.key).toBe("4-9")
+        expect(result2.key).toBe("4-9")
+        expect(result.interpretation.rating).toEqual(3.5)
+        expect(result.key).toBe(result2.key)
     })
 
-    test("returns null when no matching interpretation exists", () => {
+    test("returns missing when no matching interpretation exists", () => {
         const result = getCompatibilityKey(4, 11, destinyComData);
 
-        expect(result).toBeNull();
+        expect(result.status).toBe("missing");
+    });
+
+    test("returns success when a master number exists for lifePath", () => {
+        const result = getCompatibilityKey(4, 11, lifePathComData);
+
+        expect(result.status).toBe("success");
     });
 
     test("test interpretations with the same number", () => {
         const result = getCompatibilityKey(4, 4, destinyComData);
-        expect(result.title).toBe("The Foundation Builders");
-        expect(result.rating).toEqual(4.0);
+        expect(result.key).toBe("4-4");
+        expect(result.interpretation.rating).toBe(4.0);
+        expect(result.interpretation.title).toBe("The Foundation Builders");
+        expect(result.status).toBe("success")
     })
+
+    test("test returns the first name only", () => {
+        const result = getCompatibilityNumbers("john smith", "jane smith", destinyComData);
+        expect(result.firstNameOne).toBe("john");
+        expect(result.firstNameTwo).toBe("jane");
+    })
+
+    test("returns unavailable for missing Soul Urge numbers", () => {
+        const result = getCompatibilityNumbers("jhn", "jn", soulComData);
+
+        expect(result.soulCompatibility.status).toBe("unavailable");
+    });
 })

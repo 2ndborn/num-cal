@@ -65,7 +65,7 @@ export const getCompatibilityResults = (
             numberOne: reading.personOne.soulMinor,
             numberTwo: reading.personTwo.soulMinor,
             key: reading.soul.key, 
-            data: reading.soul.interpretation,
+            data: reading.soul.interpretation,  
             status: reading.soul.status
         },
         {

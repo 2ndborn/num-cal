@@ -1,8 +1,9 @@
 import { buildCompatibilityReading, getCompatibilityResults } from "../calculations/buildReading.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
-import { revealBtn, scrollToTop } from "../ui/scrollBtn.js";
+import { refresh, revealBtn, scrollToTop } from "../ui/scrollBtn.js";
 import { isDateValid, yearToDate } from "../utils/dateHelpers.js";
+import { nameFormat } from "../utils/formatters.js";
 
 const hamBtn = document.getElementById("ham-bars");
 const menu = document.getElementById("menu");
@@ -25,6 +26,9 @@ const prv = document.getElementById("prv");
 const nxt = document.getElementById("nxt");
 const table = document.getElementById("tables");
 const est = document.getElementById("est");
+const refreshed = document.getElementById("refreshed");
+const cancel = document.getElementById("cancel");
+const share = document.getElementById("share-result");
 
 initMobileMenu(hamBtn, menu);
 revealBtn(topBtn);
@@ -53,6 +57,45 @@ comDayTwo.addEventListener("input", () => {
 comMonTwo.addEventListener("input", () => {
     if (comMonTwo.value.length === comMonTwo.maxLength) comYearTwo.focus();
 }); // moves to year input if max length is reached.
+
+refreshed.addEventListener("click", refresh);
+cancel.addEventListener("click", refresh);
+
+const shares = async () => {
+    const reading = buildCompatibilityReading(
+       nameInputOne.value, nameInputTwo.value,
+        comDayOne.value,
+        comMonOne.value,
+        comYearOne.value,
+        comDayTwo.value,
+        comMonTwo.value,
+        comYearTwo.value
+    );
+
+    const message = `
+    Compatibility Readings for ${nameFormat(nameInputOne.value)} & ${nameFormat(nameInputTwo.value)} 
+
+    The Life Path Numbers: ${reading.numOne} & ${reading.numTwo} - Rating ${reading.life.interpretation.rating}
+    The Birth-Day Numbers: ${reading.birthOne} & ${reading.birthTwo} - Rating ${reading.birthday.interpretation.rating}
+    The Destiny Numbers: ${reading.personOne.minor} & ${reading.personTwo.minor} - Rating ${reading.destiny.interpretation.rating}
+    The Soul Urge Numbers: ${reading.personOne.soulMinor} & ${reading.personTwo.soulMinor} - Rating ${reading.soul.interpretation.rating}
+    The Personality Numbers: ${reading.personOne.personMinor} & ${reading.personTwo.personMinor} - Rating ${reading.personality.interpretation.rating}
+    
+    Calculate yours at: ${window.location.href}
+    `;
+
+    if (navigator.share) {
+        await navigator.share({
+            title: "Numerology reading",
+            text: message
+        })
+    } else {
+        await navigator.clipboard.writeText(message);
+        alert("Results copied to clipboard");
+    }
+};
+
+share.addEventListener("click", shares);
 
 const validForm = () => {
     const valid = 
@@ -94,7 +137,7 @@ const renderCompatibilityCard = (result) => {
     return`
     <div class="card-header">
         <div>
-            <p class="slide-title">${result.name}: ${result.key}</p>
+            <p class="slide-title">${result.name}</p>
             <p class="com-names">
                 ${result.firstNameOne.charAt(0).toUpperCase() + result.firstNameOne.slice(1)}: ${result.numberOne}
                 &
@@ -121,7 +164,7 @@ const summaryRender = (results) => {
     return results.map(r => `
         <tr>
             <td>${r.name}</td>
-            <td>${r?.key ?? "N/A"}</td>
+            <td>${r?.numberOne ?? "N/A"} - ${r?.numberTwo ?? "N/A"}</td>
             <td>${r.data?.title ?? "Not available"}</td>
         </tr>
     `).join("");
@@ -170,4 +213,13 @@ const showResults = () => {
 };
 
 comBtn.addEventListener("click", showResults);
+
+inputs.forEach(input => {
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !comBtn.disabled) {
+            showResults();
+        }
+    })
+})
+
 est.innerHTML = yearToDate();
