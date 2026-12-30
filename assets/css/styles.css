@@ -386,6 +386,14 @@ footer a:hover {
     font-size: 0.95rem!important;
 }
 
+#final-rating {
+    text-align: center;
+}
+
+#final-rating p {
+    font-style: italic;
+}
+
 .results-section{
     display: none;
     opacity: 0;

@@ -167,3 +167,13 @@ export const buildCompatibilityReading = (
         personality: personCompatibility
     }
 }
+
+export const meanRating = (data) => {
+    const ratings = data
+    .filter(com => typeof com.data?.rating === "number")
+    .map(com => com.data.rating)
+
+    if (ratings === 0) return null;
+
+    return ratings.reduce((a, b) => a + b, 0) / ratings.length;
+}

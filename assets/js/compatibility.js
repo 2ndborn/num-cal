@@ -1,4 +1,4 @@
-import { buildCompatibilityReading, getCompatibilityResults } from "../calculations/buildReading.js";
+import { buildCompatibilityReading, getCompatibilityResults, meanRating } from "../calculations/buildReading.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { refresh, revealBtn, scrollToTop } from "../ui/scrollBtn.js";
@@ -29,6 +29,7 @@ const est = document.getElementById("est");
 const refreshed = document.getElementById("refreshed");
 const cancel = document.getElementById("cancel");
 const share = document.getElementById("share-result");
+const finalRating = document.getElementById("final-rating");
 
 initMobileMenu(hamBtn, menu);
 revealBtn(topBtn);
@@ -170,25 +171,51 @@ const summaryRender = (results) => {
     `).join("");
 };
 
+const renderFinalResult = (rating, count, total) => {
+    return `
+    <h3>
+        Overall rating: ${rating === null ? "N/A" : rating.toFixed(1)}
+    </h3>
+    <p>
+        <strong>${count}</strong> of 
+        <strong>${total}</strong> 
+        compatibility readings were used to calculate this score.
+    </p>
+    `
+}
+
 const allResults = () => {
     const reading = buildCompatibilityReading(
         nameInputOne.value, nameInputTwo.value,
         comDayOne.value,
         comMonOne.value,
         comYearOne.value,
-
+        
         comDayTwo.value,
         comMonTwo.value,
         comYearTwo.value
     );
     console.log(reading.soul)
-
+    
     const comResults = getCompatibilityResults(reading);
     console.log("reading:", comResults)
+    
+    table.innerHTML = `${summaryRender(comResults)}`;
+    
+    const validRatings = comResults
+    .filter(com => typeof com.data?.rating === "number")
+    
+    const overall = meanRating(comResults)
+    console.log("Overall:", overall)
+    console.log("Type:", typeof overall)
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);
-
-    table.innerHTML = `${summaryRender(comResults)}`;
+    
+    finalRating.innerHTML = renderFinalResult(
+        overall,
+        validRatings.length,
+        comResults.length
+    );
 };
 
 const showResults = () => {
