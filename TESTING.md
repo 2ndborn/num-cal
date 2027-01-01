@@ -38,6 +38,7 @@ Visit the deployed site: https://2ndborn.github.io/num-cal/
 ### JavaScript Validator
 JSHint identified several ES6 syntax warnings relating to imports, arrow functions, template literals, and const declarations. These warnings were resolved by configuring JSHint to analyse the project using ES6+ syntax. One warning concerning a redefinition of `screen` was addressed by renaming the variable to a more specific identifier.
 * [script.js](./readme_assets/images/script.webp)
+* [compatibility.js](./readme_assets/images/compatibility.webp)
 * [about.js](./readme_assets/images/about.webp)
 * [disclaimer.js](./readme_assets/images/disclaimer.webp)
 * [contact.js](./readme_assets/images/contact.webp)

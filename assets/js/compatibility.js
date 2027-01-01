@@ -1,4 +1,7 @@
-import { buildCompatibilityReading, getCompatibilityResults, meanRating } from "../calculations/buildReading.js";
+import { 
+    buildCompatibilityReading, 
+    getCompatibilityResults, 
+    meanRating } from "../calculations/buildReading.js";
 import { createCarousel } from "../ui/carousel.js";
 import { initMobileMenu } from "../ui/mobileMenu.js";
 import { refresh, revealBtn, scrollToTop } from "../ui/scrollBtn.js";
@@ -40,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 nameInputOne.addEventListener("input", () => {
-    cancel.classList.remove("hide")
+    cancel.classList.remove("hide");
 });
 
 comDayOne.addEventListener("input", () => {
@@ -93,7 +96,7 @@ const shares = async () => {
         await navigator.share({
             title: "Numerology reading",
             text: message
-        })
+        });
     } else {
         await navigator.clipboard.writeText(message);
         alert("Results copied to clipboard");
@@ -121,7 +124,7 @@ const getRatingClass = (rating) => {
     if (rating < 4) return "rating-amber";
 
     return "rating-green";
-}
+};
 
 const renderCompatibilityCard = (result) => {
     if (!result.data) {
@@ -137,7 +140,7 @@ const renderCompatibilityCard = (result) => {
                     This does not indicate incompatibility.
                 </p>
             </div>
-        `
+        `;
     }
     return`
     <div class="card-header">
@@ -163,7 +166,7 @@ const renderCompatibilityCard = (result) => {
         <p><strong>Summary:</strong> ${result.data.summary}</p>
     </div>
     `;
-}
+};
 
 const summaryRender = (results) => {
     return results.map(r => `
@@ -185,8 +188,8 @@ const renderFinalResult = (rating, count, total) => {
         <strong>${total}</strong> 
         compatibility readings were used to calculate this score.
     </p>
-    `
-}
+    `;
+};
 
 const allResults = () => {
     const reading = buildCompatibilityReading(
@@ -199,19 +202,19 @@ const allResults = () => {
         comMonTwo.value,
         comYearTwo.value
     );
-    console.log(reading.soul)
+    console.log(reading.soul);
     
     const comResults = getCompatibilityResults(reading);
-    console.log("reading:", comResults)
+    console.log("reading:", comResults);
     
     table.innerHTML = `${summaryRender(comResults)}`;
     
     const validRatings = comResults
-    .filter(com => typeof com.data?.rating === "number")
+    .filter(com => typeof com.data?.rating === "number");
     
-    const overall = meanRating(comResults)
-    console.log("Overall:", overall)
-    console.log("Type:", typeof overall)
+    const overall = meanRating(comResults);
+    console.log("Overall:", overall);
+    console.log("Type:", typeof overall);
 
     createCarousel(cards, comResults, renderCompatibilityCard, prv, nxt, dots);
     
@@ -250,7 +253,7 @@ inputs.forEach(input => {
         if (e.key === "Enter" && !comBtn.disabled) {
             showResults();
         }
-    })
-})
+    });
+});
 
 est.innerHTML = yearToDate();
