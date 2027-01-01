@@ -6,6 +6,8 @@ import { getKarmicResults } from '../assets/calculations/buildReading.js';
 import { destinyComData } from '../assets/data/destinyComData.js';
 import { soulComData } from '../assets/data/soulComData.js';
 import { lifePathComData } from '../assets/data/lifePathComData.js';
+import { personComData } from '../assets/data/personComData.js';
+import { birthdayComData } from '../assets/data/birthComData.js';
 
 describe("reduceMinor", () => {
     test('reduces 28 to 1', () => {
@@ -152,7 +154,7 @@ describe("getCompatibilityKey", () => {
         expect(result.key).toBe("4-9")
         expect(result2.key).toBe("4-9")
         expect(result.interpretation.rating).toEqual(3.5)
-        expect(result.key).toBe(result2.key)
+        expect(result.key).toEqual(result2.key)
     })
 
     test("returns missing when no matching interpretation exists", () => {
@@ -182,8 +184,69 @@ describe("getCompatibilityKey", () => {
     })
 
     test("returns unavailable for missing Soul Urge numbers", () => {
-        const result = getCompatibilityNumbers("jhn", "jn", soulComData);
+        const result = getCompatibilityNumbers(
+            "jhn smth", "jn smth", soulComData
+        );
+
+        expect(result.personOne.soulMinor).toBe(0);
+        expect(result.personTwo.soulMinor).toBe(0);
+        expect(result.soulCompatibility.status).toBe("unavailable");
+    });
+
+    test("returns unavailable when only one name has no vowels", () => {
+        const result = getCompatibilityNumbers(
+            "john smith", "jn smth", soulComData
+        );
 
         expect(result.soulCompatibility.status).toBe("unavailable");
     });
+})
+
+describe("compatibility dataset", () => {
+    const datasets = [
+        ["Life Path", lifePathComData],
+        ["Birthday", birthdayComData],
+        ["Destiny", destinyComData],
+        ["Soul Urge", soulComData],
+        ["Personaliy", personComData],
+    ]
+
+    test.each(datasets)(
+        "%s contains valid interpretations", 
+        (name, dataset) => {
+            Object.values(dataset).forEach(data => {
+                expect(data).toHaveProperty("title");
+                expect(data).toHaveProperty("rating");
+                expect(data).toHaveProperty("summary");
+                expect(data).toHaveProperty("strengths");
+                expect(data).toHaveProperty("challenges");
+                expect(data).toHaveProperty("advice");
+                expect(typeof data.rating).toBe("number");
+                expect(data.rating).toBeGreaterThanOrEqual(0);
+                expect(data.rating).toBeLessThanOrEqual(5);
+                ["title", "summary", "strengths", "challenges", "advice"]
+                    .forEach(property => {
+                        expect(typeof data[property]).toBe("string");
+                        expect(data[property].trim().length).toBeGreaterThan(0);
+                    });
+            })
+        }
+    )
+})
+
+describe("Compatibility Dataset Coverage", () => {
+    const datasets = [
+        ["Destiny", destinyComData, 45],
+        ["Soul Urge", soulComData, 45],
+        ["Personality", personComData, 45],
+        ["Life Path", lifePathComData, 78],
+        ["Birthday", birthdayComData, 66]
+    ];
+
+    test.each(datasets)(
+        "%s contains %i combinations",
+        (name, dataset, expectedCount) => {
+            expect(Object.keys(dataset)).toHaveLength(expectedCount)
+        }
+    )
 })
