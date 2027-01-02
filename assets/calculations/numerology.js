@@ -51,6 +51,22 @@ export const getResults = (data, num) => {
     )
 }
 
+export const isVowel = (name, index) => {
+    const letter = name[index];
+
+    if ("aeiou".includes(letter)) return true;
+
+    if (letter !== "y") return false;
+
+    const previous = name[index - 1];
+    const next = name[index + 1];
+
+    const vowels = "aeiou";
+
+    return !vowels.includes(previous) &&
+           !vowels.includes(next);
+};
+
 export const lifePath = (day, month, year) => {
     const dayTotal = dayMonthReduce(day)// reduces day except 11, 22
     const dayTot = Array.from(String(day), Number).reduce((acc, num) => acc + num, 0); // used for the ternary operator in allResult()
@@ -110,10 +126,10 @@ export const destiny = (names) => {
 
 export const soulUrge = (names) => {
     const totals = names.map(name => {
-        const numbers = Array.from(name).map(num =>
-            alphabet.find(a => a.name === num))
-            .filter(v => v.vowel)
-            .map(obj => obj.reduced)
+        const numbers = Array.from(name)
+        .filter((_, index) => isVowel(name, index))
+        .map(letter => alphabet.find(a => a.name === letter))
+        .map(obj => obj.reduced)
         const sum = numbers.reduce((a, b) => a + b, 0);
         console.log("soulSum:", sum)
         return reduceMajor(sum);
@@ -133,8 +149,8 @@ export const soulUrge = (names) => {
 export const personality = (names) => {
     const totals = names.map(name => {
         const numbers = Array.from(name)
-        .map(num => alphabet.find(a => a.name === num))
-        .filter(v => v && !v.vowel)
+        .filter((_, index) => !isVowel(name, index))
+        .map(letter => alphabet.find(a => a.name === letter))
         .map(obj => obj.reduced);
         const sum = numbers.reduce((a, b) => a + b, 0);
         console.log("personSum:", sum)
